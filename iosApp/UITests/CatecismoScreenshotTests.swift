@@ -86,9 +86,11 @@ final class CatecismoScreenshotTests: XCTestCase {
         require(app.staticTexts["catechism-paragraph-355"].firstMatch, "paragraph-355")
         capture("tools-03-reference")
 
-        let actions = app.buttons.matching(identifier: "paragraph-actions").firstMatch
-        scrollDown(until: actions)
-        actions.tap()
+        // Paragraphs above the target are also in the tree; pick one that is on screen.
+        let actions = app.buttons.matching(identifier: "paragraph-actions").allElementsBoundByIndex
+            .first { $0.isHittable && $0.frame.minY > 130 }
+        XCTAssertNotNil(actions, "No paragraph menu on screen")
+        actions?.tap()
         let share = app.buttons["Compartilhar como imagem"].firstMatch
         require(share, "share-menu")
         capture("tools-04-menu")

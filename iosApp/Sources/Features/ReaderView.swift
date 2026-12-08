@@ -559,7 +559,11 @@ private struct ChapterListView: View {
                 }
                 .scrollContentBackground(.hidden)
                 .background(CatecismoTheme.canvas)
-                .onAppear { proxy.scrollTo(selectedChapter, anchor: .center) }
+                .task {
+                    // The rows do not exist yet while the sheet is still being presented.
+                    try? await Task.sleep(nanoseconds: 250_000_000)
+                    proxy.scrollTo(selectedChapter, anchor: .center)
+                }
             }
             .navigationTitle(L10n.string("Capítulos", locale))
             .navigationBarTitleDisplayMode(.inline)

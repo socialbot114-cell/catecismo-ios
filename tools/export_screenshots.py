@@ -16,10 +16,13 @@ with tempfile.TemporaryDirectory() as folder:
     for test in json.loads((root / "manifest.json").read_text(encoding="utf-8")):
         for attachment in test.get("attachments", []):
             source = root / attachment["exportedFileName"]
-            # Screenshots, plus the element trees kept when a UI test fails.
-            if source.suffix.lower() not in {".png", ".txt"}:
-                continue
             stem = Path(attachment.get("suggestedHumanReadableName", source.name)).stem
             stem = re.sub(r"_\d+_[0-9A-Fa-f-]+$", "", stem)
+            # Screenshots, plus the element trees kept when a UI test fails (Xcode adds other text files).
+            suffix = source.suffix.lower()
+            if suffix != ".png" and not (suffix == ".txt" and stem.startswith("failure-")):
+                continue
+            # Artifact uploads reject quotes and other punctuation in file names.
+            stem = re.sub(r"[^\w.-]+", "-", stem)
             shutil.copy2(source, destination / f"{stem}{source.suffix}")
 print(f"{len(list(destination.glob('*.png')))} screenshots in {destination}")
