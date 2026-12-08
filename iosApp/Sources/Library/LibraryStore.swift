@@ -1,0 +1,246 @@
+import Combine
+import Foundation
+
+enum LibraryLoadState: Equatable {
+    case loading
+    case loaded
+    case failed(String)
+}
+
+/// Bundled content plus the reader's own data, which never leaves the device.
+final class LibraryViewModel: ObservableObject {
+    @Published private(set) var guides: [Guide] = []
+    @Published private(set) var prayerBook = PrayerBook()
+    @Published private(set) var completedChapters: [String: Set<Int>] = [:]
+    @Published private(set) var favorites: Set<String> = []
+    @Published private(set) var quotes: [Quote] = []
+    @Published private(set) var positions: [String: ReadingPosition] = [:]
+    @Published private(set) var readingSeconds: TimeInterval = 0
+    @Published private(set) var readingDays: Set<String> = []
+    @Published private(set) var lastReadKey: String?
+    /// Incremented whenever a new set of guides is loaded (for example after a language change).
+    @Published private(set) var contentVersion = 0
+    @Published private(set) var loadState = LibraryLoadState.loading
+    private(set) var searchIndex = LibrarySearchIndex(guides: [])
+
+    private let defaults: UserDefaults
+    private let repository: BundleGuideRepository
+    private var loadGeneration = 0
+    /// Fractions saved by versions before 2.0.0, converted to chapters when first needed.
+    private var legacyProgress: [String: Double] = [:]
+
+    private enum Keys {
+        static let legacyProgress = "catecismo.progress"
+        static let completedChapters = "catecismo.completedChapters"
+        static let favorites = "catecismo.favorites"
+        static let quotes = "catecismo.quotes"
+        static let positions = "catecismo.positions"
+        static let readingSeconds = "catecismo.readingSeconds"
+        static let readingDays = "catecismo.readingDays"
+        static let lastRead = "catecismo.lastRead"
+    }
+
+    init(defaults: UserDefaults = .standard, repository: BundleGuideRepository = BundleGuideRepository()) {
+        self.defaults = defaults
+        self.repository = repository
+        restoreUserData()
+    }
+
+    // MARK: - Content
+
+    func guide(withID id: String) -> Guide? { guides.first { $0.id == id } }
+
+    /// Where a Catechism paragraph number lives.
+    func location(ofParagraph number: Int) -> (guide: Guide, position: ReadingPosition)? {
+        guard let location = searchIndex.location(ofParagraph: number),
+              let guide = guide(withID: location.guideID) else { return nil }
+        return (guide, ReadingPosition(chapter: location.chapter, paragraph: location.paragraph))
+    }
+
+    /// Decodes the bundled texts off the main thread; only the latest request is applied.
+    func load(languageCode: String = "pt-BR") {
+        loadGeneration += 1
+        let generation = loadGeneration
+        if guides.isEmpty { loadState = .loading }
+        let repository = repository
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = Result {
+                let guides = try repository.loadGuides(languageCode: languageCode)
+                let prayers = try repository.loadPrayerBook(languageCode: languageCode)
+                return (guides, prayers, LibrarySearchIndex(guides: guides))
+            }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, generation == self.loadGeneration else { return }
+                switch result {
+                case .success(let (guides, prayers, index)):
+                    self.searchIndex = index
+                    self.guides = guides
+                    self.prayerBook = prayers
+                    self.contentVersion += 1
+                    self.loadState = .loaded
+                case .failure(let error):
+                    self.guides = []
+                    self.searchIndex = LibrarySearchIndex(guides: [])
+                    self.loadState = .failed(error.localizedDescription)
+                }
+            }
+        }
+    }
+
+    // MARK: - Progress
+
+    func completedChapters(for guide: Guide) -> Set<Int> {
+        if let stored = completedChapters[guide.storageKey] {
+            return stored.filter { guide.chapters.indices.contains($0) }
+        }
+        guard let fraction = legacyProgress[guide.storageKey], fraction > 0 else { return [] }
+        // Translated guides had only two chapters before 2.0.0, except the one added in 1.2.3.
+        let wasShort = guide.contentLanguage != "pt-BR" && guide.id != "esperanca-que-sustenta"
+        let previousCount = wasShort ? 2 : guide.chapterCount
+        let finished = min(Int((fraction * Double(previousCount)).rounded()), guide.chapterCount)
+        return Set(0..<max(finished, 0))
+    }
+
+    func completion(for guide: Guide) -> Double {
+        guard guide.chapterCount > 0 else { return 0 }
+        return Double(completedChapters(for: guide).count) / Double(guide.chapterCount)
+    }
+
+    func completeChapter(at index: Int, in guide: Guide, on date: Date = Date()) {
+        guard guide.chapters.indices.contains(index) else { return }
+        var completed = completedChapters(for: guide)
+        completed.insert(index)
+        completedChapters[guide.storageKey] = completed
+        readingDays.insert(Self.dayKey(date))
+        save()
+    }
+
+    /// Counts today towards the streak (for example after praying the Rosary).
+    func markActiveDay(_ date: Date = Date()) {
+        readingDays.insert(Self.dayKey(date))
+        save()
+    }
+
+    var startedGuideCount: Int { guides.filter { completion(for: $0) > 0 }.count }
+    var readingMinutes: Int { Int(readingSeconds / 60) }
+
+    /// Consecutive days with reading, counting back from today (or from yesterday, before today's reading).
+    func streak(on date: Date = Date(), calendar: Calendar = .current) -> Int {
+        var day = calendar.startOfDay(for: date)
+        if !readingDays.contains(Self.dayKey(day, calendar: calendar)) {
+            guard let yesterday = calendar.date(byAdding: .day, value: -1, to: day) else { return 0 }
+            day = yesterday
+        }
+        var count = 0
+        while readingDays.contains(Self.dayKey(day, calendar: calendar)) {
+            count += 1
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = previous
+        }
+        return count
+    }
+
+    static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
+    /// The guide the reader opened most recently, falling back to any guide that is started but not finished.
+    var continueReadingGuide: Guide? {
+        if let lastReadKey, let guide = guides.first(where: { $0.storageKey == lastReadKey }), completion(for: guide) < 1 {
+            return guide
+        }
+        return guides.first { completion(for: $0) > 0 && completion(for: $0) < 1 }
+    }
+
+    // MARK: - Reading position
+
+    func position(for guide: Guide) -> ReadingPosition? {
+        guard let position = positions[guide.storageKey], guide.chapters.indices.contains(position.chapter) else { return nil }
+        let paragraphCount = guide.chapters[position.chapter].paragraphs.count
+        return ReadingPosition(chapter: position.chapter, paragraph: min(max(position.paragraph, 0), max(paragraphCount - 1, 0)))
+    }
+
+    func savePosition(_ position: ReadingPosition, for guide: Guide) {
+        guard guide.chapters.indices.contains(position.chapter) else { return }
+        guard positions[guide.storageKey] != position || lastReadKey != guide.storageKey else { return }
+        positions[guide.storageKey] = position
+        lastReadKey = guide.storageKey
+        save()
+    }
+
+    /// Adds wall-clock time spent reading. Long idle sessions are capped so a forgotten screen does not inflate the total.
+    func addReadingTime(_ seconds: TimeInterval, on date: Date = Date()) {
+        guard seconds >= 1 else { return }
+        readingSeconds += min(seconds, 2 * 60 * 60)
+        if seconds >= 20 { readingDays.insert(Self.dayKey(date)) }
+        save()
+    }
+
+    // MARK: - Favorites and quotes
+
+    func isFavorite(_ id: String) -> Bool { favorites.contains(id) }
+    func toggleFavorite(_ id: String) {
+        favorites.formSymmetricDifference([id])
+        save()
+    }
+
+    func hasQuote(guideID: String, text: String) -> Bool { quotes.contains { $0.matches(guideID: guideID, text: text) } }
+
+    /// Returns false when the same passage was already saved.
+    @discardableResult
+    func addQuote(guideID: String, text: String, chapterIndex: Int? = nil, paragraphIndex: Int? = nil) -> Bool {
+        guard !hasQuote(guideID: guideID, text: text) else { return false }
+        quotes.append(Quote(id: UUID().uuidString, guideID: guideID, text: text, date: Date(), chapterIndex: chapterIndex, paragraphIndex: paragraphIndex))
+        save()
+        return true
+    }
+
+    func removeQuote(_ quote: Quote) {
+        quotes.removeAll { $0.id == quote.id }
+        save()
+    }
+
+    func removeQuote(guideID: String, text: String) {
+        quotes.removeAll { $0.matches(guideID: guideID, text: text) }
+        save()
+    }
+
+    /// Where a saved quote sits today, even if it was saved by an earlier version without a location.
+    func position(of quote: Quote, in guide: Guide) -> ReadingPosition? {
+        for (chapterIndex, chapter) in guide.chapters.enumerated() {
+            if let paragraph = chapter.paragraphs.firstIndex(where: { quote.matches(guideID: guide.id, text: $0) }) {
+                return ReadingPosition(chapter: chapterIndex, paragraph: paragraph)
+            }
+        }
+        return nil
+    }
+
+    // MARK: - Persistence
+
+    private func restoreUserData() {
+        legacyProgress = ((defaults.dictionary(forKey: Keys.legacyProgress) as? [String: Double]) ?? [:])
+            .compactMapValues { value in value > 0 ? min(value, 1) : nil }
+        completedChapters = decode([String: Set<Int>].self, Keys.completedChapters) ?? [:]
+        favorites = Set(defaults.stringArray(forKey: Keys.favorites) ?? [])
+        quotes = decode([Quote].self, Keys.quotes) ?? []
+        positions = decode([String: ReadingPosition].self, Keys.positions) ?? [:]
+        readingSeconds = max(defaults.double(forKey: Keys.readingSeconds), 0)
+        readingDays = Set(defaults.stringArray(forKey: Keys.readingDays) ?? [])
+        lastReadKey = defaults.string(forKey: Keys.lastRead)
+    }
+
+    private func decode<Value: Decodable>(_ type: Value.Type, _ key: String) -> Value? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
+    }
+
+    private func save() {
+        defaults.set(try? JSONEncoder().encode(completedChapters), forKey: Keys.completedChapters)
+        defaults.set(Array(favorites), forKey: Keys.favorites)
+        defaults.set(try? JSONEncoder().encode(quotes), forKey: Keys.quotes)
+        defaults.set(try? JSONEncoder().encode(positions), forKey: Keys.positions)
+        defaults.set(readingSeconds, forKey: Keys.readingSeconds)
+        defaults.set(Array(readingDays), forKey: Keys.readingDays)
+        defaults.set(lastReadKey, forKey: Keys.lastRead)
+    }
+}

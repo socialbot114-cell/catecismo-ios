@@ -1,0 +1,97 @@
+{
+  "_comment": "Erros de digitação e tabelas em colunas do PDF de origem, conferidos página a página. 'rewrite' substitui o corpo do parágrafo.",
+  "rewrite": {
+    "184": "\"A fé é um antegozo do conhecimento que nos tornará bem-aventurados na vida futura\".\n\nSímbolo dos Apóstolos\nCreio em Deus, Pai todo-poderoso, Criador do Céu e da Terra.\nE em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos Céus; está sentado à direita de Deus Pai todo-poderoso, de onde há-de vir a julgar os vivos e os mortos.\nCreio no Espírito Santo; na santa Igreja Católica; na comunhão dos Santos; na remissão dos pecados; na ressurreição da carne; e na vida eterna.\nAmen\n\nCredo Niceno-Constantinopolitano\nCreio em um só Deus, Pai todo-poderoso, Criador do Céu e da Terra, de todas as coisas visíveis e invisíveis.\nCreio em um só Senhor, Jesus Cristo, Filho Unigénito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, luz da luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por Ele todas as coisas foram feitas. E por nós homens e para nossa salvação desceu dos Céus. E encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado. Ressuscitou ao terceiro dia, conforme as Escrituras; e subiu aos Céus, onde está sentado à direita do Pai. De novo há-de vir em sua glória para julgar os vivos e os mortos; e o seu Reino não terá fim.\nCreio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: Ele que falou pelos profetas.\nCreio na Igreja una, santa, católica e apostólica. Professo um só Baptismo para a remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há-de vir. Ámen.",
+    "2051": "A infalibilidade do magistério dos pastores se estende a todos os elementos de doutrina, incluindo a moral. Sem esses elementos, as verdades salutares da fé não podem ser guardadas, expostas ou observadas.\n\nOS DEZ MANDAMENTOS\n\nFórmula Catequética\nPrimeiro: Adorar a Deus e amá-Lo sobre todas as coisas.\nSegundo: Não invocar o santo nome de Deus em vão.\nTerceiro: Santificar os domingos e festas de guarda.\nQuarto: Honrar pai e mãe (e os outros legítimos superiores).\nQuinto: Não matar (nem causar outro dano, no corpo ou na alma, a si mesmo ou ao próximo).\nSexto: Guardar castidade nas palavras e nas obras.\nSétimo: Não furtar (nem injustamente reter ou danificar os bens do próximo).\nOitavo: Não levantar falsos testemunhos (nem de qualquer outro modo faltar à verdade ou difamar o próximo).\nNono: Guardar castidade nos pensamentos e nos desejos.\nDécimo: Não cobiçar coisas alheias.\nEstes dez mandamentos resumem-se em dois que são: Amar a Deus sobre todas as coisas, e ao próximo como a nós mesmos.\n\nÊxodo 20, 2-17\nEu sou o Senhor teu Deus, que te tirei da terra do Egipto, dessa casa da escravidão.\nNão terás outros deuses perante Mim. Não farás de ti nenhuma imagem esculpida, nem figura que existe lá no alto do céu ou cá em baixo, na terra ou nas águas debaixo da terra. Não te prostrarás diante delas nem lhes prestarás culto porque eu, o Senhor teu Deus, sou um Deus cioso: castigo a ofensa dos pais nos filhos até à terceira e quarta geração daqueles que Me ofendem; mas uso de misericórdia até à milésima geração com aqueles que Me amam e guardam os meus mandamentos.\nNão invocarás em vão o Nome do Senhor teu Deus, porque o Senhor não deixa sem castigo quem invocar o seu Nome em vão.\nLembrar-te do dia do Sábado para o santificar. Durante seis dias trabalharás e farás todos os trabalhos. Mas o sétimo dia é sábado do Senhor teu Deus. Não farás nele nenhum trabalho, nem tu, nem teu filho ou tua filha, nem o teu servo nem a tua serva, nem o teu gado, nem o estrangeiro que vive em tua cidade. Porque em seis dias o Senhor fez o céu e a terra, o mar e tudo o que eles contêm: mas ao sétimo dia descansou. Por isso o Senhor abençoou o dia de sábado e o consagrou.\nHonra pai e mãe, a fim de prolongares os teus dias na terra que o Senhor teu Deus te vai dar.\nNão matarás.\nNão cometerás adultério.\nNão roubarás.\nNão levantarás falso testemunho contra o teu próximo.\nNão cobiçarás a casa do teu próximo.\nNão desejarás a mulher do próximo, nem o seu servo nem a sua serva, o seu boi ou o seu jumento, nem nada que lhe pertença.\n\nDeuteronómio 5, 6-21\nEu sou o Senhor teu Deus, que te tirei da terra do Egipto, dessa casa da escravidão.\nNão terás outros deuses diante de Mim...\nNão invocarás em vão o Nome do Senhor teu Deus...\nGuarda o dia do sábado para o santificar.\nHonra teu pai e tua mãe...\nNão matarás.\nNão cometerás adultério.\nNão roubarás.\nNão levantarás falso testemunho contra o teu próximo.\nNão desejarás a mulher do teu próximo;\nNão cobiçarás… nada que pertença ao teu próximo."
+  },
+  "replace": {
+    "147": [
+      [
+        "Hb11,40",
+        "Hb 11,40"
+      ]
+    ],
+    "308": [
+      [
+        "4ignidade",
+        "dignidade"
+      ]
+    ],
+    "311": [
+      [
+        "próprio ma1.",
+        "próprio mal."
+      ]
+    ],
+    "396": [
+      [
+        "Gn 2,l7",
+        "Gn 2,17"
+      ]
+    ],
+    "640": [
+      [
+        "1ugar",
+        "lugar"
+      ]
+    ],
+    "1131": [
+      [
+        "sacra-mentos",
+        "sacramentos"
+      ]
+    ],
+    "1181": [
+      [
+        "1ugar",
+        "lugar"
+      ]
+    ],
+    "1381": [
+      [
+        "«Adoro te devote, latens Deitas, Quae",
+        "«Adoro te devote, latens Deitas,\nQuae"
+      ],
+      [
+        "Quia.Te",
+        "Quia Te"
+      ]
+    ],
+    "1510": [
+      [
+        "Tg 5,14-l5",
+        "Tg 5,14-15"
+      ]
+    ],
+    "1899": [
+      [
+        "Rm l3,l-2",
+        "Rm 13,1-2"
+      ]
+    ],
+    "2121": [
+      [
+        "rece1 bestes",
+        "recebestes"
+      ]
+    ],
+    "2167": [
+      [
+        "Ex 20,8-l0",
+        "Ex 20,8-10"
+      ]
+    ],
+    "2729": [
+      [
+        "(1itúrgica",
+        "(litúrgica"
+      ]
+    ],
+    "2808": [
+      [
+        "santificad9",
+        "santificado"
+      ]
+    ]
+  }
+}

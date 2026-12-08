@@ -1,0 +1,89 @@
+{
+  "id": "credo-em-caminho",
+  "title": "El Credo como camino",
+  "author": "Equipo de Catequesis",
+  "year": 2026,
+  "category": "Credo",
+  "description": "Un recorrido meditativo por las palabras centrales de la profesión de fe.",
+  "context": "Resumen original para una lectura inicial, organizado en pequeños pasos.",
+  "status": "guide",
+  "sourceUrl": "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html",
+  "chapters": [
+    {
+      "title": "El Dios que llama",
+      "paragraphs": [
+        "Decir que creemos en Dios es reconocer un origen de amor y confiar en que la creación no es un accidente sin sentido.",
+        "El Padre sostiene la vida y llama a cada persona a cuidar responsablemente del mundo, de los demás y de sí misma.",
+        "El lenguaje de la fe es humilde: señala un misterio que podemos acoger, pero nunca reducir a nuestra medida."
+      ],
+      "reflectionQuestions": [
+        "¿Qué te pide Dios que cuides en este momento?",
+        "¿Qué cambia cuando miras tu propia vida como un don?"
+      ]
+    },
+    {
+      "title": "Cristo y el Espíritu",
+      "paragraphs": [
+        "En Jesucristo, la fe cristiana contempla a Dios cercano, solidario con la humanidad y comprometido con la vida plena.",
+        "El Espíritu Santo despierta, reúne y fortalece. Inspira el valor para hacer el bien incluso cuando el camino es difícil.",
+        "Profesar la fe es permitir que estas verdades se conviertan en decisiones concretas de justicia, esperanza y reconciliación."
+      ],
+      "reflectionQuestions": [
+        "¿Dónde necesitas el valor que inspira el Espíritu Santo?",
+        "¿Qué gesto de reconciliación está a tu alcance?"
+      ]
+    },
+    {
+      "title": "El Credo: fe recibida y profesada",
+      "paragraphs": [
+        "El Credo es una síntesis de la fe cristiana, recibida de los Apóstoles y profesada por la Iglesia. Sus palabras no sustituyen la vida: ayudan a recordar lo que creen los cristianos y a orientar la respuesta de cada día (cf. §§185-197).",
+        "Decir «creo» es una respuesta personal; decir «creemos» recuerda que la fe se vive en comunidad. La Iglesia enseña, celebra y transmite la misma fe a lo largo de las generaciones (cf. §§166-175).",
+        "El Catecismo organiza la exposición de la fe en cuatro partes: la profesión de la fe, la celebración del misterio cristiano, la vida en Cristo y la oración cristiana. Esta estructura acompaña la unidad de la vida del discípulo (cf. §§13-17).",
+        "Rezar el Credo despacio permite percibir cada afirmación. En lugar de pasar deprisa por las palabras, detente en una frase y pregúntate qué revela sobre Dios, sobre la Iglesia y sobre tu vida."
+      ],
+      "reflectionQuestions": [
+        "¿Qué frase del Credo quieres rezar más despacio?",
+        "¿Con quién puedes decir «creemos»?"
+      ]
+    },
+    {
+      "title": "Creo en Dios Padre y Creador",
+      "paragraphs": [
+        "La profesión de fe comienza por Dios Padre, todopoderoso y Creador. La creación es obra libre de la bondad divina: el mundo no es fruto de un azar sin sentido ni rival de Dios (cf. §§198-301).",
+        "Dios sostiene a las criaturas y conduce la creación hacia su plenitud. La providencia no elimina la libertad humana; invita a cada persona a colaborar con el bien y a cuidar el mundo recibido (cf. §§302-324).",
+        "El ser humano es creado a imagen de Dios, capaz de conocer y amar. Esa dignidad fundamenta el respeto a cada persona y la responsabilidad de cuidar la creación (cf. §§355-373).",
+        "La existencia del mal no significa que Dios lo haya creado. El Catecismo relaciona el mal con el pecado y presenta la esperanza de que Dios puede sacar el bien incluso de situaciones heridas (cf. §§309-314)."
+      ],
+      "reflectionQuestions": [
+        "¿Cómo cuidas la creación en tus decisiones diarias?",
+        "¿Hay alguien cuya dignidad necesitas reconocer mejor?"
+      ]
+    },
+    {
+      "title": "Creo en Jesucristo",
+      "paragraphs": [
+        "Jesucristo es el centro de la profesión de fe. El Padre envía al Hijo para la salvación del mundo; en Jesús, Dios se acerca a nosotros y revela plenamente su amor (cf. §§422-429).",
+        "El Hijo de Dios asumió la naturaleza humana. La encarnación no es una apariencia: Cristo es verdadero Dios y verdadero hombre, y su humanidad se convierte en camino de salvación (cf. §§456-483).",
+        "La pasión, la muerte, el descenso a los infiernos y la resurrección forman el misterio pascual. La cruz manifiesta el amor de Cristo; la resurrección inaugura la victoria de la vida (cf. §§571-658).",
+        "La ascensión y la promesa de su venida gloriosa apuntan a la esperanza cristiana. Los discípulos viven entre la presencia de Cristo y la espera del Reino en plenitud (cf. §§659-682)."
+      ],
+      "reflectionQuestions": [
+        "¿Qué rasgo de Jesús deseas más aprender?",
+        "¿Cómo ilumina la esperanza de la resurrección una dificultad actual?"
+      ]
+    },
+    {
+      "title": "Creo en el Espíritu Santo y en la Iglesia",
+      "paragraphs": [
+        "El Espíritu Santo da vida y guía a la Iglesia. Actúa en la Escritura, en la liturgia y en el corazón de los fieles, haciendo posible la vida nueva en Cristo (cf. §§683-747).",
+        "La Iglesia es Pueblo de Dios, Cuerpo de Cristo y templo del Espíritu Santo. Su misión nace de Cristo y continúa en el anuncio del Evangelio y en el servicio (cf. §§748-776).",
+        "La Iglesia es una, santa, católica y apostólica. Estas notas expresan su identidad y su vocación, aun cuando sus miembros todavía necesitan conversión y renovación (cf. §§811-870).",
+        "La comunión de los santos une a los fieles en la oración y en la caridad. La fe proclama también el perdón de los pecados, la resurrección de la carne y la vida eterna (cf. §§946-975, 976-1065)."
+      ],
+      "reflectionQuestions": [
+        "¿Dónde percibes hoy la acción del Espíritu Santo?",
+        "¿Por quién quieres rezar en la comunión de los santos?"
+      ]
+    }
+  ]
+}

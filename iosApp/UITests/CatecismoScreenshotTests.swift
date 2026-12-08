@@ -1,215 +1,190 @@
 import XCTest
 
+/// Walks through the app in every language and keeps a screenshot of each screen.
+@MainActor
 final class CatecismoScreenshotTests: XCTestCase {
     private struct LocaleCase {
         let slug: String
-        let languagePreference: String
-        let appleLanguage: String
+        let language: String
         let appleLocale: String
-        let homeTitle: String
+        let tabs: [String: String]
+        let homeHeading: String
         let guideTitle: String
-        let myLibraryTitle: String
-        let quotesTitle: String
+        let saveQuote: String
+
+        static let all = [
+            LocaleCase(slug: "pt", language: "pt-BR", appleLocale: "pt_BR",
+                       tabs: ["home": "Início", "library": "Biblioteca", "prayers": "Orações", "saved": "Minha biblioteca"],
+                       homeHeading: "Para hoje", guideTitle: "O dom da fé", saveQuote: "Salvar como citação"),
+            LocaleCase(slug: "en", language: "en", appleLocale: "en_US",
+                       tabs: ["home": "Home", "library": "Library", "prayers": "Prayers", "saved": "My Library"],
+                       homeHeading: "For today", guideTitle: "The Gift of Faith", saveQuote: "Save as quote"),
+            LocaleCase(slug: "es", language: "es", appleLocale: "es_ES",
+                       tabs: ["home": "Inicio", "library": "Biblioteca", "prayers": "Oraciones", "saved": "Mi biblioteca"],
+                       homeHeading: "Para hoy", guideTitle: "El don de la fe", saveQuote: "Guardar como cita"),
+            LocaleCase(slug: "fr", language: "fr", appleLocale: "fr_FR",
+                       tabs: ["home": "Accueil", "library": "Bibliothèque", "prayers": "Prières", "saved": "Ma bibliothèque"],
+                       homeHeading: "Pour aujourd’hui", guideTitle: "Le don de la foi", saveQuote: "Enregistrer comme citation"),
+        ]
     }
 
-    private let locales = [
-        LocaleCase(slug: "pt", languagePreference: "pt-BR", appleLanguage: "pt-BR", appleLocale: "pt_BR", homeTitle: "Comece a ler", guideTitle: "O dom da fé", myLibraryTitle: "Minha biblioteca", quotesTitle: "Citações"),
-        LocaleCase(slug: "en", languagePreference: "en", appleLanguage: "en", appleLocale: "en_US", homeTitle: "Start reading", guideTitle: "The Gift of Faith", myLibraryTitle: "My Library", quotesTitle: "Quotes"),
-        LocaleCase(slug: "es", languagePreference: "es", appleLanguage: "es", appleLocale: "es_ES", homeTitle: "Empieza a leer", guideTitle: "El don de la fe", myLibraryTitle: "Mi biblioteca", quotesTitle: "Citas"),
-        LocaleCase(slug: "fr", languagePreference: "fr", appleLanguage: "fr", appleLocale: "fr_FR", homeTitle: "Commencer la lecture", guideTitle: "Le don de la foi", myLibraryTitle: "Ma bibliothèque", quotesTitle: "Citations"),
-    ]
+    private let app = XCUIApplication()
 
-    func testAllScreenshotsInAllLanguages() {
-        let app = XCUIApplication()
-        for locale in locales {
-            app.launchArguments = [
-                "-ui-testing",
-                "-catecismo.language", locale.languagePreference,
-                "-AppleLanguages", "(\(locale.appleLanguage))",
-                "-AppleLocale", locale.appleLocale,
-            ]
-            app.launch()
-            if locale.slug == "pt" { seedSavedContent(in: app) }
-            audit(locale, in: app)
-            app.terminate()
-        }
+    func testPortuguese() { walkThrough(LocaleCase.all[0]) }
+    func testEnglish() { walkThrough(LocaleCase.all[1]) }
+    func testSpanish() { walkThrough(LocaleCase.all[2]) }
+    func testFrench() { walkThrough(LocaleCase.all[3]) }
+
+    /// The language chosen inside the app must win over the language of the device.
+    func testInAppLanguageOverridesDeviceLanguage() {
+        let portuguese = LocaleCase.all[0]
+        launch(language: portuguese.language, deviceLanguage: "en", deviceLocale: "en_US")
+        XCTAssertTrue(app.staticTexts[portuguese.homeHeading].firstMatch.waitForExistence(timeout: 20))
+        selectSection("library", portuguese)
+        XCTAssertTrue(app.staticTexts[portuguese.guideTitle].firstMatch.waitForExistence(timeout: 10))
+        capture("override-pt-on-english-device")
     }
 
-    private func audit(_ locale: LocaleCase, in app: XCUIApplication) {
-        selectSection("section-saved", in: app)
-        waitForScreen("screen-saved", in: app)
-        XCTAssertTrue(app.staticTexts[locale.myLibraryTitle].firstMatch.waitForExistence(timeout: 10))
-        capture(named: "\(locale.slug)-my-library")
+    func testDarkAppearance() {
+        let portuguese = LocaleCase.all[0]
+        launch(portuguese, appearance: "dark")
+        waitForScreen("screen-home")
+        capture("dark-home")
+        selectSection("library", portuguese)
+        openGuide("o-dom-da-fe")
+        capture("dark-reader")
+        launch(portuguese, appearance: "dark")
+        selectSection("prayers", portuguese)
+        capture("dark-prayers")
+    }
 
-        let quoteHeading = app.staticTexts[locale.quotesTitle].firstMatch
-        scrollDownUntilHittable(quoteHeading, in: app)
-        capture(named: "\(locale.slug)-my-library-quotes")
+    private func walkThrough(_ locale: LocaleCase) {
+        launch(locale)
+        waitForScreen("screen-home")
+        XCTAssertTrue(app.staticTexts[locale.homeHeading].firstMatch.waitForExistence(timeout: 10))
+        capture("\(locale.slug)-01-home")
 
-        selectSection("section-home", in: app)
-        waitForScreen("screen-home", in: app)
-        XCTAssertTrue(app.staticTexts[locale.homeTitle].waitForExistence(timeout: 10))
-        capture(named: "\(locale.slug)-home")
-        let offlineText = app.descendants(matching: .any).matching(identifier: "home-catechism-section").firstMatch
-        scrollDownUntilHittable(offlineText, in: app)
-        capture(named: "\(locale.slug)-home-offline-catechism")
+        selectSection("library", locale)
+        waitForScreen("screen-library")
+        capture("\(locale.slug)-02-library")
 
-        selectSection("section-library", in: app)
-        waitForScreen("screen-library", in: app)
-        let clearSearch = app.buttons["library-clear-search"]
-        if clearSearch.exists { clearSearch.tap() }
-        let search = app.textFields["library-search-field"]
-        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        openGuide("o-dom-da-fe")
         XCTAssertTrue(app.staticTexts[locale.guideTitle].firstMatch.waitForExistence(timeout: 5))
-        capture(named: "\(locale.slug)-library")
-
-        selectSection("section-topics", in: app)
-        waitForScreen("screen-topics", in: app)
-        capture(named: "\(locale.slug)-topics")
-        let topicCards = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "topic-category-"))
-        let topic = topicCards.allElementsBoundByIndex.first { $0.identifier != "topic-category-Catecismo" }
-        XCTAssertNotNil(topic, "Expected an authorial topic card for \(locale.slug)")
-        topic?.tap()
-        waitForScreen("screen-topic-detail", in: app)
-        capture(named: "\(locale.slug)-topic-detail")
-
-        selectSection("section-library", in: app)
-        waitForScreen("screen-library", in: app)
-        if clearSearch.exists { clearSearch.tap() }
-        let guide = app.staticTexts[locale.guideTitle].firstMatch
-        XCTAssertTrue(guide.waitForExistence(timeout: 5))
-        guide.tap()
-        waitForScreen("screen-reader", in: app)
-        capture(named: "\(locale.slug)-guide-reader")
-
-        selectSection("section-home", in: app)
-        selectSection("section-library", in: app)
-        waitForScreen("screen-library", in: app)
-        let catechismSearch = app.textFields["library-search-field"]
-        XCTAssertTrue(catechismSearch.waitForExistence(timeout: 5))
-        catechismSearch.tap()
-        catechismSearch.typeText("Parte III\n")
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
-        let thirdPart = app.staticTexts["Parte III — A Vida em Cristo"].firstMatch
-        XCTAssertTrue(thirdPart.waitForExistence(timeout: 5))
-        capture(named: "\(locale.slug)-catechism-search")
-        thirdPart.tap()
-        waitForScreen("screen-reader", in: app)
-        capture(named: "\(locale.slug)-catechism-reader")
-
-        let chapterPicker = app.buttons["chapter-picker-button"].firstMatch
-        scrollUpUntilHittable(chapterPicker, in: app)
-        chapterPicker.tap()
-        capture(named: "\(locale.slug)-chapter-picker")
-        selectChapter("O quarto mandamento", in: app)
-        captureParagraph(2217, named: "\(locale.slug)-paragraph-2217", in: app)
-
-        scrollUpUntilHittable(chapterPicker, in: app)
-        chapterPicker.tap()
-        selectChapter("O sétimo mandamento", in: app)
-        let chapterTitle = app.descendants(matching: .any).matching(identifier: "selected-chapter-title").firstMatch
-        XCTAssertTrue(chapterTitle.waitForExistence(timeout: 5))
-        XCTAssertEqual(chapterTitle.label, "O sétimo mandamento")
-        scrollUpUntilHittable(chapterPicker, in: app)
-        capture(named: "\(locale.slug)-reader-seventh-commandment")
-        captureParagraph(2439, named: "\(locale.slug)-paragraph-2439", in: app)
-    }
-
-    private func seedSavedContent(in app: XCUIApplication) {
-        selectSection("section-library", in: app)
-        waitForScreen("screen-library", in: app)
-        let guide = app.staticTexts[locales[0].guideTitle].firstMatch
-        XCTAssertTrue(guide.waitForExistence(timeout: 10))
-        guide.tap()
-        waitForScreen("screen-reader", in: app)
-        let favorite = app.buttons["guide-favorite-button"]
-        XCTAssertTrue(favorite.waitForExistence(timeout: 5))
-        favorite.tap()
-        let quote = app.buttons.matching(identifier: "save-quote-button").firstMatch
-        scrollDownUntilHittable(quote, in: app)
-        quote.tap()
+        capture("\(locale.slug)-03-reader")
+        app.buttons["guide-favorite-button"].firstMatch.tap()
+        let actions = app.buttons.matching(identifier: "paragraph-actions").firstMatch
+        scrollDown(until: actions)
+        actions.tap()
+        let save = app.buttons[locale.saveQuote].firstMatch
+        // The quote may already exist from an earlier run on this simulator.
+        if save.waitForExistence(timeout: 3) { save.tap() } else { app.tap() }
         let complete = app.buttons["complete-chapter-button"]
-        scrollDownUntilHittable(complete, in: app)
+        scrollDown(until: complete)
+        capture("\(locale.slug)-04-reflection")
         complete.tap()
-        selectSection("section-saved", in: app)
-        waitForScreen("screen-saved", in: app)
+
+        launch(locale)
+        selectSection("library", locale)
+        let search = app.textFields["library-search-field"]
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        search.tap()
+        search.typeText("2217")
+        let hit = app.buttons.matching(identifier: "search-hit").firstMatch
+        XCTAssertTrue(hit.waitForExistence(timeout: 10))
+        capture("\(locale.slug)-05-search")
+        hit.tap()
+        let paragraph = app.staticTexts["catechism-paragraph-2217"].firstMatch
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10))
+        capture("\(locale.slug)-06-catechism")
+        let chapterList = app.buttons["chapter-picker-button"].firstMatch
+        scrollUp(until: chapterList)
+        chapterList.tap()
+        XCTAssertTrue(app.buttons["O quarto mandamento"].firstMatch.waitForExistence(timeout: 5))
+        capture("\(locale.slug)-07-chapters")
+
+        launch(locale)
+        selectSection("prayers", locale)
+        waitForScreen("screen-prayers")
+        capture("\(locale.slug)-08-prayers")
+        app.buttons["prayers-rosary"].firstMatch.tap()
+        let next = app.buttons["rosary-next"].firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        for _ in 0..<9 { next.tap() }
+        capture("\(locale.slug)-09-rosary")
+
+        launch(locale)
+        selectSection("saved", locale)
+        waitForScreen("screen-saved")
+        capture("\(locale.slug)-10-my-library")
+        app.buttons["settings-button"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["settings-close"].firstMatch.waitForExistence(timeout: 5))
+        capture("\(locale.slug)-11-settings")
     }
 
-    private func waitForScreen(_ identifier: String, in app: XCUIApplication) {
-        let screen = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
-        XCTAssertTrue(screen.waitForExistence(timeout: 10), "Missing screen: \(identifier)")
+    private func launch(_ locale: LocaleCase, appearance: String = "light") {
+        launch(language: locale.language, deviceLanguage: locale.language, deviceLocale: locale.appleLocale, appearance: appearance)
     }
 
-    private func captureParagraph(_ number: Int, named name: String, in app: XCUIApplication) {
-        let paragraph = app.descendants(matching: .any)
-            .matching(identifier: "catechism-paragraph-\(number)")
-            .firstMatch
-        scrollDownUntilHittable(paragraph, in: app)
-        capture(named: name)
+    private func launch(language: String, deviceLanguage: String, deviceLocale: String, appearance: String = "light") {
+        continueAfterFailure = false
+        app.terminate()
+        app.launchArguments = [
+            "-catecismo.language", language,
+            "-catecismo.appearance", appearance,
+            "-catecismo.rosary", "",
+            "-AppleLanguages", "(\(deviceLanguage))",
+            "-AppleLocale", deviceLocale,
+        ]
+        app.launch()
     }
 
-    private func selectChapter(_ title: String, in app: XCUIApplication) {
-        let chapter = app.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
-        let visibleChapterOptions = app.buttons.matching(NSPredicate(format: "label CONTAINS[cd] %@", "mandamento"))
-        XCTAssertTrue(visibleChapterOptions.firstMatch.waitForExistence(timeout: 5), "Chapter menu did not open")
-        for _ in 0..<20 {
-            if chapter.isHittable {
-                chapter.tap()
-                return
-            }
-            let visibleOptions = visibleChapterOptions.allElementsBoundByIndex
-            if let lastVisibleOption = visibleOptions.last, lastVisibleOption.isHittable {
-                lastVisibleOption.swipeUp()
-            } else {
-                app.swipeUp()
-            }
+    private func openGuide(_ id: String) {
+        let card = app.buttons["guide-card-\(id)"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 10), "Missing guide card: \(id)")
+        scrollDown(until: card)
+        card.tap()
+        waitForScreen("screen-reader")
+    }
+
+    /// iPhone shows a tab bar; iPad shows a sidebar.
+    private func selectSection(_ section: String, _ locale: LocaleCase) {
+        let tab = app.tabBars.buttons[locale.tabs[section]!].firstMatch
+        if tab.waitForExistence(timeout: 5) {
+            tab.tap()
+            return
         }
-        XCTAssertTrue(chapter.waitForExistence(timeout: 5), "Missing chapter option: \(title)")
-        chapter.tap()
+        let row = app.descendants(matching: .any).matching(identifier: "section-\(section)").firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Missing section: \(section)")
+        row.tap()
     }
 
-    private func scrollDownUntilHittable(_ element: XCUIElement, in app: XCUIApplication) {
-        for _ in 0..<48 {
-            if element.isHittable { return }
-            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.8))
-            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.48))
+    private func waitForScreen(_ identifier: String) {
+        let screen = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        XCTAssertTrue(screen.waitForExistence(timeout: 20), "Missing screen: \(identifier)")
+    }
+
+    private func scrollDown(until element: XCUIElement) {
+        for _ in 0..<24 {
+            if element.exists && element.isHittable { return }
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.75))
+            let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.45))
             start.press(forDuration: 0.05, thenDragTo: end)
         }
-        XCTAssertTrue(element.isHittable, "Could not scroll to \(element.identifier)")
+        XCTAssertTrue(element.isHittable, "Could not scroll to \(element)")
     }
 
-    private func scrollUpUntilHittable(_ element: XCUIElement, in app: XCUIApplication) {
+    private func scrollUp(until element: XCUIElement) {
         for _ in 0..<24 {
-            if element.isHittable { return }
+            if element.exists && element.isHittable { return }
             app.swipeDown()
         }
-        XCTAssertTrue(element.isHittable, "Could not scroll back to \(element.identifier)")
+        XCTAssertTrue(element.isHittable, "Could not scroll back to \(element)")
     }
 
-    private func capture(named name: String) {
+    private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
-    }
-
-    private func selectSection(_ identifier: String, in app: XCUIApplication) {
-        let button = app.buttons.matching(identifier: identifier).firstMatch
-        if button.waitForExistence(timeout: 2) {
-            button.tap()
-            return
-        }
-
-        let cell = app.cells.matching(identifier: identifier).firstMatch
-        if cell.waitForExistence(timeout: 2) {
-            cell.tap()
-            return
-        }
-
-        let section = app.descendants(matching: .any)
-            .matching(identifier: identifier)
-            .matching(NSPredicate(format: "isHittable == true"))
-            .firstMatch
-        XCTAssertTrue(section.waitForExistence(timeout: 10), "Missing section: \(identifier)")
-        section.tap()
     }
 }

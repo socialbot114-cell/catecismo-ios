@@ -1,12 +1,35 @@
 # Catecismo iOS App
 
-Independent and unofficial SwiftUI reader for eight authored guides in Portuguese (Brazil), English, Spanish, and French, plus four Portuguese parts transcribed from the Catechism edition in the Diocese of Miracema PDF. The app follows the device language by default and includes a saved language selector. All 2,865 numbered paragraphs (§§1–2865), including §§2217 and 2439, are bundled for offline reading; no external reading links are included. Bundle identifier: `br.com.CATECISMO.DAIGREJACAToLICA`. Planned version: 1.2.2.
+Independent and unofficial SwiftUI app (iPhone and iPad, iOS 17+), fully offline:
 
-The Catechism text is reproduced from the Portuguese edition in the Diocese of Miracema PDF and originates in the publication of the Libreria Editrice Vaticana. Attribution is included with the bundled text; permission to redistribute the full text in an App Store release must be confirmed before release.
+- nine authored faith guides with reflection questions, in Portuguese (Brazil), English, Spanish and French;
+- twelve traditional prayers and a guided Rosary in the same four languages;
+- the Catechism of the Catholic Church, §§1–2865, in the Portuguese edition only (part titles are translated);
+- narration, search, favorites, quotes, reading progress, light and dark appearance.
+
+Bundle identifier: `br.com.CATECISMO.DAIGREJACAToLICA`. The version lives in `project.yml`.
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `Sources/App` | entry point, navigation (`RootView`, `Route`) |
+| `Sources/Design` | theme, shared components, language and localization helpers |
+| `Sources/Library` | models, content loading, search, progress, Rosary and daily content |
+| `Sources/Features` | one file per screen |
+| `Sources/Audio` | narration |
+| `Resources/Content` | bundled texts, one folder per language |
+
+Interface strings live in `Resources/Localizable.xcstrings`; each key needs all four languages
+(`python3 tools/validate_ios_assets.py` enforces it). Use `L10n` for strings built outside of `Text`.
+
+## Build
 
 ```bash
 xcodegen generate --spec iosApp/project.yml
 xcodebuild -project iosApp/Catecismo.xcodeproj -scheme Catecismo -sdk iphonesimulator build
 ```
 
-The app is not an official Vatican publication and does not replace ecclesial or pastoral guidance.
+The Catechism text is reproduced from the Portuguese edition in the Diocese of Miracema PDF and originates in the
+publication of the Libreria Editrice Vaticana. The app is not an official Vatican publication and does not replace
+ecclesial or pastoral guidance.

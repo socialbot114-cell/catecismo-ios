@@ -9,8 +9,9 @@ settings:
   base:
     PRODUCT_BUNDLE_IDENTIFIER: br.com.CATECISMO.DAIGREJACAToLICA
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.2.2"
-    CURRENT_PROJECT_VERSION: "32"
+    # Single source of truth for the version: CI and the release scripts read these two lines.
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "50"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     GENERATE_INFOPLIST_FILE: NO
     INFOPLIST_FILE: Info.plist
@@ -26,52 +27,23 @@ targets:
       - path: Resources/Images
         type: folder
         buildPhase: resources
-      - path: Resources/catalog.json
+      # Folder reference: every file under Content is bundled, keeping its language folder.
+      - path: Resources/Content
+        type: folder
         buildPhase: resources
       - path: Resources/Localizable.xcstrings
         buildPhase: resources
       - path: Resources/PrivacyInfo.xcprivacy
         buildPhase: resources
-      - path: Resources/Texts/o-dom-da-fe.json
-        buildPhase: resources
-      - path: Resources/Texts/credo-em-caminho.json
-        buildPhase: resources
-      - path: Resources/Texts/sinais-da-graca.json
-        buildPhase: resources
-      - path: Resources/Texts/liberdade-e-amor.json
-        buildPhase: resources
-      - path: Resources/Texts/escola-da-oracao.json
-        buildPhase: resources
-      - path: Resources/Texts/a-igreja-viva.json
-        buildPhase: resources
-      - path: Resources/Texts/maria-e-o-sim.json
-        buildPhase: resources
-      - path: Resources/Texts/conversao-diaria.json
-        buildPhase: resources
-      - path: Resources/Texts/catecismo-parte-1.json
-        buildPhase: resources
-      - path: Resources/Texts/catecismo-parte-2.json
-        buildPhase: resources
-      - path: Resources/Texts/catecismo-parte-3.json
-        buildPhase: resources
-      - path: Resources/Texts/catecismo-parte-4.json
-        buildPhase: resources
-      - path: ../app/src/main/assets/texts/locales/en.json
-        buildPhase: resources
-      - path: ../app/src/main/assets/texts/locales/es.json
-        buildPhase: resources
-      - path: ../app/src/main/assets/texts/locales/fr.json
-        buildPhase: resources
     info:
       path: Info.plist
       properties:
-        CFBundleShortVersionString: "1.2.2"
-        CFBundleVersion: "32"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Catecismo
         CFBundleIconName: AppIcon
         CFBundleLocalizations: [pt-BR, en, es, fr]
         UIBackgroundModes: [audio]
-        UIUserInterfaceStyle: Light
         UILaunchScreen:
           UIColorName: LaunchBackground
         LSRequiresIPhoneOS: true
@@ -85,8 +57,6 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        MARKETING_VERSION: "1.2.2"
-        CURRENT_PROJECT_VERSION: "32"
         INFOPLIST_KEY_CFBundleDisplayName: Catecismo
         INFOPLIST_KEY_CFBundleIconName: AppIcon
         PRIVACY_MANIFEST_FILE: Resources/PrivacyInfo.xcprivacy

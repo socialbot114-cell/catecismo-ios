@@ -1,0 +1,243 @@
+{
+  "prayers": [
+    {
+      "id": "sign-of-cross",
+      "group": "essential",
+      "title": "Signe de la Croix",
+      "paragraphs": [
+        "Au nom du Père, et du Fils, et du Saint-Esprit. Amen."
+      ]
+    },
+    {
+      "id": "our-father",
+      "group": "essential",
+      "title": "Notre Père",
+      "paragraphs": [
+        "Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel.",
+        "Donne-nous aujourd’hui notre pain de ce jour. Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés. Et ne nous laisse pas entrer en tentation, mais délivre-nous du Mal. Amen."
+      ]
+    },
+    {
+      "id": "hail-mary",
+      "group": "essential",
+      "title": "Je vous salue Marie",
+      "paragraphs": [
+        "Je vous salue, Marie, pleine de grâce ; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni.",
+        "Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Amen."
+      ]
+    },
+    {
+      "id": "glory-be",
+      "group": "essential",
+      "title": "Gloire au Père",
+      "paragraphs": [
+        "Gloire au Père, et au Fils, et au Saint-Esprit.",
+        "Comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Amen."
+      ]
+    },
+    {
+      "id": "apostles-creed",
+      "group": "essential",
+      "title": "Symbole des Apôtres",
+      "paragraphs": [
+        "Je crois en Dieu, le Père tout-puissant, créateur du ciel et de la terre.",
+        "Et en Jésus-Christ, son Fils unique, notre Seigneur, qui a été conçu du Saint-Esprit, est né de la Vierge Marie, a souffert sous Ponce Pilate, a été crucifié, est mort et a été enseveli, est descendu aux enfers ; le troisième jour est ressuscité des morts, est monté aux cieux, est assis à la droite de Dieu le Père tout-puissant, d’où il viendra juger les vivants et les morts.",
+        "Je crois en l’Esprit Saint, à la sainte Église catholique, à la communion des saints, à la rémission des péchés, à la résurrection de la chair, à la vie éternelle. Amen."
+      ]
+    },
+    {
+      "id": "come-holy-spirit",
+      "group": "daily",
+      "title": "Viens, Esprit Saint",
+      "paragraphs": [
+        "Viens, Esprit Saint, remplis le cœur de tes fidèles et allume en eux le feu de ton amour.",
+        "Envoie ton Esprit et tout sera créé, et tu renouvelleras la face de la terre.",
+        "Prions : Ô Dieu, qui as instruit le cœur des fidèles par la lumière de l’Esprit Saint, donne-nous, par ce même Esprit, de goûter ce qui est droit et de jouir sans cesse de sa consolation. Par le Christ notre Seigneur. Amen."
+      ]
+    },
+    {
+      "id": "act-of-contrition",
+      "group": "daily",
+      "title": "Acte de contrition",
+      "paragraphs": [
+        "Mon Dieu, j’ai un très grand regret de vous avoir offensé, parce que vous êtes infiniment bon, infiniment aimable, et que le péché vous déplaît.",
+        "Je prends la ferme résolution, avec le secours de votre sainte grâce, de ne plus vous offenser et de faire pénitence. Amen."
+      ]
+    },
+    {
+      "id": "guardian-angel",
+      "group": "daily",
+      "title": "Ange de Dieu",
+      "paragraphs": [
+        "Ange de Dieu, qui es mon gardien, à qui la bonté divine m’a confié, éclaire-moi, garde-moi, dirige-moi et gouverne-moi aujourd’hui. Amen."
+      ]
+    },
+    {
+      "id": "hail-holy-queen",
+      "group": "marian",
+      "title": "Salve Regina",
+      "paragraphs": [
+        "Salut, ô Reine, Mère de miséricorde ; notre vie, notre douceur et notre espérance, salut.",
+        "Enfants d’Ève, exilés, nous crions vers vous. Vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes.",
+        "Ô vous, notre avocate, tournez vers nous vos regards miséricordieux. Et, après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie.",
+        "Priez pour nous, sainte Mère de Dieu, afin que nous soyons rendus dignes des promesses du Christ. Amen."
+      ]
+    },
+    {
+      "id": "memorare",
+      "group": "marian",
+      "title": "Souvenez-vous",
+      "paragraphs": [
+        "Souvenez-vous, ô très miséricordieuse Vierge Marie, qu’on n’a jamais entendu dire qu’aucun de ceux qui ont eu recours à votre protection, imploré votre assistance ou réclamé vos suffrages, ait été abandonné.",
+        "Animé d’une pareille confiance, ô Vierge des vierges, ô ma Mère, je cours vers vous et, gémissant sous le poids de mes péchés, je me prosterne à vos pieds.",
+        "Ô Mère du Verbe incarné, ne méprisez pas mes prières, mais écoutez-les favorablement et daignez les exaucer. Amen."
+      ]
+    },
+    {
+      "id": "angelus",
+      "group": "marian",
+      "title": "L’Angélus",
+      "paragraphs": [
+        "L’ange du Seigneur apporta l’annonce à Marie. Et elle conçut du Saint-Esprit. Je vous salue Marie…",
+        "Voici la servante du Seigneur. Qu’il me soit fait selon votre parole. Je vous salue Marie…",
+        "Et le Verbe s’est fait chair. Et il a habité parmi nous. Je vous salue Marie…",
+        "Priez pour nous, sainte Mère de Dieu. Afin que nous soyons rendus dignes des promesses du Christ.",
+        "Prions : Que ta grâce, Seigneur, se répande en nos cœurs. Par le message de l’ange, tu nous as fait connaître l’incarnation de ton Fils bien-aimé ; conduis-nous, par sa passion et par sa croix, jusqu’à la gloire de la résurrection. Par le Christ, notre Seigneur. Amen."
+      ]
+    },
+    {
+      "id": "fatima",
+      "group": "marian",
+      "title": "Ô mon Jésus",
+      "paragraphs": [
+        "Ô mon Jésus, pardonnez-nous nos péchés, préservez-nous du feu de l’enfer et conduisez au ciel toutes les âmes, surtout celles qui ont le plus besoin de votre miséricorde. Amen."
+      ]
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "joyful",
+      "title": "Mystères joyeux",
+      "items": [
+        {
+          "title": "L’Annonciation",
+          "meditation": "Accueillir avec confiance la volonté de Dieu.",
+          "reference": "Lc 1,26-38"
+        },
+        {
+          "title": "La Visitation",
+          "meditation": "Porter la joie et le service à qui en a besoin.",
+          "reference": "Lc 1,39-56"
+        },
+        {
+          "title": "La naissance de Jésus à Bethléem",
+          "meditation": "Reconnaître Dieu dans la simplicité.",
+          "reference": "Lc 2,1-20"
+        },
+        {
+          "title": "La Présentation de Jésus au Temple",
+          "meditation": "Offrir à Dieu ce que l’on aime.",
+          "reference": "Lc 2,22-40"
+        },
+        {
+          "title": "Le recouvrement de Jésus au Temple",
+          "meditation": "Chercher le Seigneur avec persévérance.",
+          "reference": "Lc 2,41-52"
+        }
+      ]
+    },
+    {
+      "id": "sorrowful",
+      "title": "Mystères douloureux",
+      "items": [
+        {
+          "title": "L’agonie de Jésus au jardin",
+          "meditation": "Prier en vérité dans l’angoisse.",
+          "reference": "Lc 22,39-46"
+        },
+        {
+          "title": "La flagellation",
+          "meditation": "Se souvenir de ceux qui souffrent dans leur corps.",
+          "reference": "Jn 19,1"
+        },
+        {
+          "title": "Le couronnement d’épines",
+          "meditation": "Répondre à l’humiliation par la douceur.",
+          "reference": "Mt 27,27-31"
+        },
+        {
+          "title": "Le portement de la croix",
+          "meditation": "Aider à porter le fardeau d’autrui.",
+          "reference": "Lc 23,26-32"
+        },
+        {
+          "title": "La crucifixion et la mort de Jésus",
+          "meditation": "Contempler l’amour qui va jusqu’au bout.",
+          "reference": "Lc 23,33-46"
+        }
+      ]
+    },
+    {
+      "id": "glorious",
+      "title": "Mystères glorieux",
+      "items": [
+        {
+          "title": "La Résurrection",
+          "meditation": "Vivre dans l’espérance de la vie nouvelle.",
+          "reference": "Mt 28,1-10"
+        },
+        {
+          "title": "L’Ascension",
+          "meditation": "Chercher le Royaume sans délaisser la terre.",
+          "reference": "Ac 1,6-11"
+        },
+        {
+          "title": "La Pentecôte",
+          "meditation": "Demander le courage de témoigner.",
+          "reference": "Ac 2,1-13"
+        },
+        {
+          "title": "L’Assomption de Marie",
+          "meditation": "Attendre la plénitude promise.",
+          "reference": "§966"
+        },
+        {
+          "title": "Le couronnement de Marie",
+          "meditation": "Persévérer dans l’humble service.",
+          "reference": "§966"
+        }
+      ]
+    },
+    {
+      "id": "luminous",
+      "title": "Mystères lumineux",
+      "items": [
+        {
+          "title": "Le baptême de Jésus au Jourdain",
+          "meditation": "Se rappeler sa vocation d’enfant de Dieu.",
+          "reference": "Mt 3,13-17"
+        },
+        {
+          "title": "Les noces de Cana",
+          "meditation": "Faire tout ce que Jésus dira.",
+          "reference": "Jn 2,1-12"
+        },
+        {
+          "title": "L’annonce du Royaume de Dieu",
+          "meditation": "Convertir son cœur aujourd’hui.",
+          "reference": "Mc 1,14-15"
+        },
+        {
+          "title": "La Transfiguration",
+          "meditation": "Écouter le Fils bien-aimé.",
+          "reference": "Mt 17,1-8"
+        },
+        {
+          "title": "L’institution de l’Eucharistie",
+          "meditation": "Faire de sa vie un don partagé.",
+          "reference": "Mt 26,26-29"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "escola-da-oracao",
+  "title": "Escuela de oración",
+  "author": "Equipo de Catequesis",
+  "year": 2026,
+  "category": "Oración",
+  "description": "Prácticas sencillas para abrir espacio al silencio, la gratitud y el diálogo con Dios.",
+  "context": "Guía original inspirada en las grandes formas de oración cristiana.",
+  "status": "guide",
+  "sourceUrl": "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html",
+  "chapters": [
+    {
+      "title": "Hacer espacio",
+      "paragraphs": [
+        "Orar es volvernos hacia Dios con todo lo que somos: alegrías, temores, preguntas y esperanza.",
+        "Un minuto de silencio atento ya puede ser una puerta. La constancia vale más que la duración o la apariencia de perfección.",
+        "La gratitud educa la mirada para reconocer señales de cuidado que la prisa suele ocultar."
+      ],
+      "reflectionQuestions": [
+        "¿En qué momento del día puedes reservar un minuto de silencio?",
+        "¿Por qué tres cosas quieres dar gracias hoy?"
+      ]
+    },
+    {
+      "title": "Pedir y escuchar",
+      "paragraphs": [
+        "En la oración de petición aprendemos a presentar nuestras necesidades sin convertir a Dios en instrumento de nuestros planes.",
+        "Escuchar exige paciencia. Una respuesta puede nacer como paz, claridad, valor o una llamada al servicio.",
+        "Cuando faltan las palabras, respirar serenamente y estar presentes con sinceridad también puede ser oración."
+      ],
+      "reflectionQuestions": [
+        "¿Qué necesidad quieres presentar a Dios con confianza?",
+        "¿Qué suele estorbar tu escucha?"
+      ]
+    },
+    {
+      "title": "La oración como encuentro",
+      "paragraphs": [
+        "La oración es una relación viva con Dios. Antes de nuestras palabras están la llamada de Dios y el deseo de responder (cf. §§2558-2567).",
+        "La oración de Jesús revela la confianza filial. Él enseña a sus discípulos a buscar al Padre con sencillez y perseverancia (cf. §§2598-2607).",
+        "Orar no es huir de los problemas. Es presentarlos a Dios y dejar que la Palabra ilumine las decisiones y las relaciones (cf. §§2564-2565).",
+        "Una rutina modesta puede ayudar: elegir un horario, leer un breve pasaje de la Escritura y reservar unos minutos para el silencio."
+      ],
+      "reflectionQuestions": [
+        "¿Cómo es hoy tu conversación con Dios: qué falta y qué ya existe?",
+        "¿Qué problema puedes llevar a la oración antes de decidir?"
+      ]
+    },
+    {
+      "title": "La Escritura y los salmos",
+      "paragraphs": [
+        "La Biblia es una fuente esencial de la oración cristiana. En los salmos, la Iglesia encuentra palabras de alabanza, súplica, confianza, lamento y acción de gracias (cf. §§2585-2589).",
+        "La oración de los salmos enseña a presentar a Dios la vida entera, sin fingir que todo está bien. La confianza puede convivir con el dolor (cf. §§2586-2589).",
+        "La liturgia alimenta la oración personal. La celebración comunitaria y la lectura en casa se fortalecen mutuamente (cf. §§2655-2658).",
+        "Elige un salmo, léelo despacio y observa qué palabra toca la situación que vives. La oración comienza con atención y honestidad."
+      ],
+      "reflectionQuestions": [
+        "¿Qué salmo o pasaje de la Escritura expresa lo que vives?",
+        "¿Qué no te has atrevido todavía a decirle a Dios con sinceridad?"
+      ]
+    },
+    {
+      "title": "Alabanza, petición e intercesión",
+      "paragraphs": [
+        "La oración cristiana adopta diversas formas: bendición, petición, intercesión, acción de gracias y alabanza (cf. §§2626-2643).",
+        "En la petición, la persona presenta necesidades propias y ajenas. Pedir también educa la confianza y abre el corazón a la voluntad de Dios (cf. §§2629-2633).",
+        "La intercesión vuelve la mirada hacia otras personas. Puede ser una manera sencilla de acompañar a quien sufre, está solo o necesita ánimo (cf. §§2634-2636).",
+        "La acción de gracias reconoce los dones recibidos; la alabanza se dirige a Dios por lo que Él es, no solo por lo que nos concede (cf. §§2637-2643)."
+      ],
+      "reflectionQuestions": [
+        "¿Por quién quieres interceder esta semana?",
+        "¿Por qué puedes alabar a Dios, más allá de lo que has recibido?"
+      ]
+    },
+    {
+      "title": "Perseverar en la oración",
+      "paragraphs": [
+        "La oración pide constancia, pero no depende de sentir siempre consuelo. La distracción, la aridez y el desánimo son dificultades conocidas de la vida espiritual (cf. §§2725-2733).",
+        "Cuando la mente se dispersa, retomar con paciencia una palabra o un gesto puede ayudar. No hace falta convertir la oración en una prueba de rendimiento (cf. §§2700-2704).",
+        "La comunidad y los sacramentos sostienen la perseverancia. La oración personal no sustituye la liturgia; encuentra en ella alimento y dirección (cf. §§2655-2662).",
+        "Para profundizar, lee los §§2558-2565 y elige un horario realista para la semana. Empieza con pocos minutos y mantén el compromiso sin culparte por las imperfecciones."
+      ],
+      "reflectionQuestions": [
+        "¿Qué dificultad aparece más cuando rezas?",
+        "¿Qué compromiso pequeño y realista puedes asumir?"
+      ]
+    }
+  ]
+}

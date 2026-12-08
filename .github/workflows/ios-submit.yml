@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_app_review_submission:
-        description: Submit processed build 32 to App Review and release automatically after approval
+        description: Submit the processed build to App Review and release automatically after approval
         type: boolean
         required: true
         default: false
@@ -12,7 +12,6 @@ on:
         description: Processed App Store Connect build number
         type: string
         required: true
-        default: '32'
 
 permissions:
   contents: read
@@ -24,6 +23,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read version
+        run: python3 tools/ios_version.py
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -61,7 +63,7 @@ jobs:
             deliver
             --api_key_path "$RUNNER_TEMP/app-store-connect-api-key.json"
             --app_identifier 'br.com.CATECISMO.DAIGREJACAToLICA'
-            --app_version '1.2.2'
+            --app_version "$VERSION"
             --build_number "$BUILD_NUMBER"
             --metadata_path 'store-kit/metadata'
             --skip_binary_upload

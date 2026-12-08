@@ -1,0 +1,89 @@
+{
+  "id": "credo-em-caminho",
+  "title": "The Creed as a Journey",
+  "author": "Catechism Team",
+  "year": 2026,
+  "category": "Creed",
+  "description": "A meditative journey through the central words of the profession of faith.",
+  "context": "An original introductory summary arranged in short steps.",
+  "status": "guide",
+  "sourceUrl": "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html",
+  "chapters": [
+    {
+      "title": "The God who calls",
+      "paragraphs": [
+        "To say that we believe in God is to recognize a loving origin and to trust that creation is not a meaningless accident.",
+        "The Father sustains life and calls each person to care responsibly for the world, for others, and for oneself.",
+        "The language of faith is humble: it points to a mystery we can welcome but never reduce to our own measure."
+      ],
+      "reflectionQuestions": [
+        "What is God asking you to care for at this moment?",
+        "What changes when you see your own life as a gift?"
+      ]
+    },
+    {
+      "title": "Christ and the Spirit",
+      "paragraphs": [
+        "In Jesus Christ, Christian faith sees God drawing near, sharing in human life, and committed to its fullness.",
+        "The Holy Spirit awakens, gathers, and strengthens. The Spirit inspires courage to do what is good when the way is difficult.",
+        "To profess the faith is to let these truths become concrete choices for justice, hope, and reconciliation."
+      ],
+      "reflectionQuestions": [
+        "Where do you need the courage the Holy Spirit inspires?",
+        "What gesture of reconciliation is within your reach?"
+      ]
+    },
+    {
+      "title": "The Creed: faith received and professed",
+      "paragraphs": [
+        "The Creed is a summary of Christian faith, received from the Apostles and professed by the Church. Its words do not replace life: they help recall what Christians believe and guide their daily response (cf. §§185-197).",
+        "To say \"I believe\" is a personal response; to say \"we believe\" recalls that faith is lived in community. The Church teaches, celebrates, and hands on the same faith across the generations (cf. §§166-175).",
+        "The Catechism presents the faith in four parts: the profession of faith, the celebration of the Christian mystery, life in Christ, and Christian prayer. This structure follows the unity of a disciple's life (cf. §§13-17).",
+        "Praying the Creed slowly lets you notice each affirmation. Instead of passing quickly over the words, pause at one phrase and ask what it reveals about God, about the Church, and about your life."
+      ],
+      "reflectionQuestions": [
+        "Which phrase of the Creed would you like to pray more slowly?",
+        "With whom can you say \"we believe\"?"
+      ]
+    },
+    {
+      "title": "I believe in God the Father and Creator",
+      "paragraphs": [
+        "The profession of faith begins with God the Father, almighty and Creator. Creation is the free work of divine goodness: the world is neither the product of meaningless chance nor a rival of God (cf. §§198-301).",
+        "God sustains his creatures and leads creation toward its fulfilment. Providence does not remove human freedom; it invites each person to cooperate with the good and to care for the world received (cf. §§302-324).",
+        "Human beings are created in the image of God, able to know and to love. This dignity is the foundation of respect for every person and of the responsibility to care for creation (cf. §§355-373).",
+        "The existence of evil does not mean that God created it. The Catechism relates evil to sin and presents the hope that God can bring good even out of wounded situations (cf. §§309-314)."
+      ],
+      "reflectionQuestions": [
+        "How do you care for creation in your daily choices?",
+        "Is there someone whose dignity you need to recognize more fully?"
+      ]
+    },
+    {
+      "title": "I believe in Jesus Christ",
+      "paragraphs": [
+        "Jesus Christ is the centre of the profession of faith. The Father sends the Son for the salvation of the world; in Jesus, God draws near to us and fully reveals his love (cf. §§422-429).",
+        "The Son of God took on human nature. The incarnation is not an appearance: Christ is true God and true man, and his humanity becomes a way of salvation (cf. §§456-483).",
+        "The passion, death, descent into hell, and resurrection form the paschal mystery. The cross shows the love of Christ; the resurrection opens the victory of life (cf. §§571-658).",
+        "The ascension and the promise of his coming in glory point to Christian hope. Disciples live between the presence of Christ and the expectation of the Kingdom in its fullness (cf. §§659-682)."
+      ],
+      "reflectionQuestions": [
+        "Which quality of Jesus do you most wish to learn?",
+        "How does the hope of the resurrection shed light on a present difficulty?"
+      ]
+    },
+    {
+      "title": "I believe in the Holy Spirit and the Church",
+      "paragraphs": [
+        "The Holy Spirit gives life and guides the Church. He acts in Scripture, in the liturgy, and in the hearts of the faithful, making new life in Christ possible (cf. §§683-747).",
+        "The Church is the People of God, the Body of Christ, and the temple of the Holy Spirit. Her mission is born of Christ and continues in proclaiming the Gospel and in service (cf. §§748-776).",
+        "The Church is one, holy, catholic, and apostolic. These marks express her identity and vocation, even while her members still need conversion and renewal (cf. §§811-870).",
+        "The communion of saints unites the faithful in prayer and charity. The faith also proclaims the forgiveness of sins, the resurrection of the body, and life everlasting (cf. §§946-975, 976-1065)."
+      ],
+      "reflectionQuestions": [
+        "Where do you see the Holy Spirit at work today?",
+        "For whom would you like to pray within the communion of saints?"
+      ]
+    }
+  ]
+}

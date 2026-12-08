@@ -1,0 +1,207 @@
+import SwiftUI
+
+struct HomeView: View {
+    @EnvironmentObject private var library: LibraryViewModel
+    @Environment(\.locale) private var locale
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var today = Date()
+    @State private var showsSettings = false
+
+    let onOpenLibrary: () -> Void
+    let onOpenPrayers: () -> Void
+
+    private var catechismParts: [Guide] { library.guides.filter(\.isCatechism) }
+    private var authoredGuides: [Guide] { library.guides.filter { !$0.isCatechism } }
+    private var isPortuguese: Bool { AppLanguage.contentTag(for: locale) == "pt-BR" }
+
+    private var greeting: LocalizedStringKey {
+        switch Calendar.current.component(.hour, from: today) {
+        case 5..<12: return "Bom dia"
+        case 12..<18: return "Boa tarde"
+        default: return "Boa noite"
+        }
+    }
+
+    var body: some View {
+        ScreenScroll {
+            hero
+
+            if let guide = library.continueReadingGuide {
+                VStack(alignment: .leading, spacing: 12) {
+                    SectionHeading(title: "Continue sua leitura", subtitle: "Retome de onde você parou")
+                    NavigationLink(value: Route.guide(guide.id, nil)) {
+                        GuideCard(guide: guide)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home-continue-reading")
+                }
+            }
+
+            todaySection
+            devotionShortcuts
+
+            if !catechismParts.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    SectionHeading(title: "Catecismo em quatro partes", subtitle: "Edição em português · leitura offline")
+                    GuideGrid(guides: catechismParts)
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("home-catechism-section")
+            }
+
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .firstTextBaseline) {
+                    SectionHeading(title: "Comece a ler", subtitle: "Guias breves para refletir no seu ritmo")
+                    Spacer(minLength: 8)
+                    Button("Ver todos", action: onOpenLibrary)
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityIdentifier("home-see-all-guides")
+                }
+                GuideGrid(guides: Array(authoredGuides.prefix(3)))
+            }
+
+            Text("Aplicativo independente e não oficial. Todo o conteúdo funciona offline.")
+                .font(.footnote)
+                .foregroundStyle(CatecismoTheme.muted)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+        }
+        .accessibilityIdentifier("screen-home")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsButton(isPresented: $showsSettings)
+            }
+        }
+        .sheet(isPresented: $showsSettings) { SettingsView() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { today = Date() }
+        }
+    }
+
+    private var hero: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
+                Eyebrow(text: Text(greeting), color: CatecismoTheme.gold)
+                Text("Catecismo")
+                    .font(CatecismoTheme.display(horizontalSizeClass == .regular ? 38 : 32))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+                Text("Conheça a fé, um passo por vez.")
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.88))
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(action: onOpenLibrary) {
+                    Label("Explorar a biblioteca", systemImage: "arrow.right")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 15)
+                        .padding(.vertical, 11)
+                        .background(CatecismoTheme.gold, in: Capsule())
+                        .foregroundStyle(CatecismoTheme.navyDeep)
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            ComponentArtwork(name: "component-book")
+                .frame(width: horizontalSizeClass == .regular ? 220 : 120, height: horizontalSizeClass == .regular ? 210 : 160)
+                .accessibilityHidden(true)
+        }
+        .padding(horizontalSizeClass == .regular ? 28 : 20)
+        .background(CatecismoTheme.heroGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: CatecismoTheme.navyDeep.opacity(0.18), radius: 18, x: 0, y: 10)
+    }
+
+    @ViewBuilder private var todaySection: some View {
+        let reflection = Daily.reflection(on: today, guides: library.guides)
+        // The Catechism is in Portuguese, so its paragraph of the day is offered only in that language.
+        let number = Daily.paragraphNumber(on: today)
+        let location = isPortuguese ? library.location(ofParagraph: number) : nil
+
+        if reflection != nil || location != nil {
+            VStack(alignment: .leading, spacing: 12) {
+                SectionHeading(title: "Para hoje")
+
+                if let location {
+                    let text = location.guide.chapters[location.position.chapter].paragraphs[location.position.paragraph]
+                    NavigationLink(value: Route.paragraph(number)) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Eyebrow(text: Text(verbatim: "§\(number)"))
+                            Text(verbatim: CatechismText.displayText(of: text))
+                                .font(.system(.body, design: .serif))
+                                .foregroundStyle(CatecismoTheme.ink)
+                                .lineSpacing(5)
+                                .lineLimit(5)
+                                .multilineTextAlignment(.leading)
+                            Label("Ler no Catecismo", systemImage: "arrow.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(CatecismoTheme.accent)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home-daily-paragraph")
+                }
+
+                if let reflection {
+                    NavigationLink(value: Route.guide(reflection.guide.id, ReadingPosition(chapter: reflection.chapter, paragraph: 0))) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Eyebrow(text: Text("Para refletir"))
+                            Text(verbatim: reflection.question)
+                                .font(.system(.title3, design: .serif))
+                                .foregroundStyle(CatecismoTheme.ink)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Label(reflection.guide.title, systemImage: "arrow.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(CatecismoTheme.accent)
+                        }
+                        .card()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home-daily-reflection")
+                }
+            }
+        }
+    }
+
+    private var devotionShortcuts: some View {
+        HStack(alignment: .top, spacing: 12) {
+            NavigationLink(value: Route.rosary) {
+                shortcut(
+                    artwork: "component-rosary",
+                    title: "Santo Terço",
+                    detail: library.prayerBook.mysterySet(Rosary.mysterySetID(on: today))?.title ?? ""
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("home-rosary")
+
+            Button(action: onOpenPrayers) {
+                shortcut(artwork: "component-dove", title: "Orações", detail: L10n.string("As preces de sempre", locale))
+            }
+            .buttonStyle(.plain)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func shortcut(artwork: String, title: LocalizedStringKey, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ComponentArtwork(name: artwork)
+                .frame(height: 76)
+                .frame(maxWidth: .infinity)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.system(.headline, design: .serif))
+                .foregroundStyle(CatecismoTheme.ink)
+            Text(verbatim: detail)
+                .font(.footnote)
+                .foregroundStyle(CatecismoTheme.muted)
+                .multilineTextAlignment(.leading)
+        }
+        .frame(maxHeight: .infinity, alignment: .top)
+        .card(padding: 14, radius: 22)
+    }
+}

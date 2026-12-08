@@ -1,8 +1,8 @@
-Novidades da versão 1.2.2:
-• Retome a leitura exatamente de onde parou, no capítulo e no parágrafo.
-• Busca mais rápida, que ignora acentos, mostra os trechos encontrados e abre o parágrafo direto (ex.: §1691).
-• Narração aprimorada: voz em português para o Catecismo, controles na tela bloqueada, pausa em ligações, velocidade e escolha de voz, além de destaque do parágrafo lido.
-• Ajuste do tamanho do texto no leitor e suporte ao tamanho de fonte do sistema.
-• Citações sem duplicatas, com a origem do trecho, atalho para o leitor e compartilhamento.
-• Tempo de leitura medido de verdade e progresso separado por idioma.
-• Correções de aparência no modo escuro e melhorias de desempenho.
+Catecismo 2.0 — a maior atualização até aqui.
+
+• Orações: 12 preces tradicionais e o Santo Terço guiado, conta por conta.
+• Para hoje: um parágrafo do Catecismo e uma pergunta para refletir a cada dia.
+• Guias completos em português, inglês, espanhol e francês, todos com seis capítulos e perguntas de reflexão.
+• Catecismo revisado: trechos que apareciam incompletos foram restaurados, os Credos e os Dez Mandamentos estão organizados e as referências entre parágrafos abrem com um toque.
+• Leitor renovado, com lista de capítulos, player de narração e citações compartilháveis como imagem.
+• Modo escuro, tela de ajustes e busca com palavras destacadas.

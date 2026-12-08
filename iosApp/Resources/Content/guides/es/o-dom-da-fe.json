@@ -1,0 +1,89 @@
+{
+  "id": "o-dom-da-fe",
+  "title": "El don de la fe",
+  "author": "Equipo de Catequesis",
+  "year": 2026,
+  "category": "Fundamentos",
+  "description": "Una introducción sencilla a la respuesta humana ante Dios, que se revela.",
+  "context": "Guía original de lectura y reflexión inspirada en la estructura del Catecismo de la Iglesia Católica.",
+  "status": "guide",
+  "sourceUrl": "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html",
+  "chapters": [
+    {
+      "title": "Escuchar y responder",
+      "paragraphs": [
+        "La fe comienza cuando la persona se abre a una presencia mayor que ella y acoge una palabra de amor.",
+        "Creer no significa abandonar la razón. Es confiar libremente, buscar comprender y dejar que la verdad transforme la vida.",
+        "La fe es un don recibido y una respuesta ofrecida. Crece cuando se celebra, se estudia y se vive cada día."
+      ],
+      "reflectionQuestions": [
+        "¿Dónde has percibido una invitación a confiar más en Dios?",
+        "¿Qué palabra de amor necesitas acoger hoy?"
+      ]
+    },
+    {
+      "title": "Un camino compartido",
+      "paragraphs": [
+        "Nadie tiene que caminar a solas. La comunidad guarda la memoria de la fe y ayuda a cada persona a discernir sus pasos.",
+        "La oración, la escucha de la Palabra y el servicio a quienes lo necesitan hacen visible una fe que no se encierra en ideas.",
+        "Preguntar con sinceridad también forma parte del camino. Dios acompaña la búsqueda y educa el corazón con paciencia."
+      ],
+      "reflectionQuestions": [
+        "¿Quién te ha ayudado a caminar en la fe?",
+        "¿Qué pregunta sincera puedes llevar a la oración o a una conversación?"
+      ]
+    },
+    {
+      "title": "El deseo de Dios y la búsqueda humana",
+      "paragraphs": [
+        "El Catecismo comienza reconociendo una experiencia común: el ser humano busca la verdad, el bien y una felicidad que no pasa. Esa búsqueda apunta a Dios, de quien recibimos la vida y hacia quien caminamos (cf. §§27-30).",
+        "La pregunta sobre Dios aparece de muchas maneras: en el asombro ante la creación, en la búsqueda de justicia, en el amor recibido y también en el dolor. Ninguna respuesta borra el misterio, pero la fe ayuda a mirar la vida con esperanza (cf. §§31-35).",
+        "La razón puede conocer que Dios existe a partir de las criaturas. La revelación, sin embargo, permite conocer a Dios mismo y su designio de amor, algo que no se alcanza solo con el esfuerzo humano (cf. §§36-38, 50-53).",
+        "La búsqueda no exige tener todas las respuestas. El primer paso puede ser una pregunta sincera, una oración breve o la decisión de escuchar con atención la experiencia de otra persona."
+      ],
+      "reflectionQuestions": [
+        "¿En qué momentos se hace más fuerte tu búsqueda de sentido?",
+        "¿Qué te dicen sobre Dios la creación o el amor que has recibido?"
+      ]
+    },
+    {
+      "title": "Dios se revela en la historia",
+      "paragraphs": [
+        "La revelación cristiana sucede mediante palabras y acontecimientos unidos entre sí. Dios llama a Abrahán, forma un pueblo y prepara la venida de Cristo; la historia se convierte en lugar de encuentro y de promesa (cf. §§54-64).",
+        "Jesucristo es la plenitud de la revelación. En él, Dios no solo comunica un mensaje: se entrega y muestra el rostro del Padre. Por eso la fe cristiana tiene como centro a una persona, no una idea abstracta (cf. §§65-67).",
+        "La transmisión de la fe se realiza por la Escritura y por la Tradición viva de la Iglesia. Ambas brotan de la misma fuente y son acogidas por el pueblo de Dios con la ayuda del Magisterio (cf. §§74-100).",
+        "Leer la Biblia pide atención al conjunto de la Escritura, a la Tradición viva y a la coherencia de la fe. Un pasaje adquiere un sentido más profundo cuando se lee en comunión con toda la Palabra (cf. §§101-114)."
+      ],
+      "reflectionQuestions": [
+        "¿Qué acontecimiento de tu historia relees hoy a la luz de la fe?",
+        "¿Cómo cambia la persona de Jesús tu manera de imaginar a Dios?"
+      ]
+    },
+    {
+      "title": "La respuesta de la fe",
+      "paragraphs": [
+        "Creer es responder libremente a Dios que se revela. Esa respuesta implica a toda la persona: inteligencia, voluntad y vida. La fe no se impone; crece como confianza ofrecida a quien es digno de ella (cf. §§142-150).",
+        "La fe es don de Dios y también acto humano. Por eso pedir ayuda, estudiar y perseverar forman parte del camino. La duda puede llevarse a la oración y a una conversación honesta, sin vergüenza de buscar comprender (cf. §§153-165).",
+        "Nadie cree solo. El bautismo, la comunidad y la profesión común de la fe sostienen la respuesta personal. La Iglesia guarda y transmite la fe recibida de los Apóstoles (cf. §§166-175).",
+        "El Credo reúne los fundamentos de esa fe en palabras que atraviesan generaciones. Rezar cada artículo con calma transforma una fórmula conocida en una profesión personal y comunitaria (cf. §§185-197)."
+      ],
+      "reflectionQuestions": [
+        "¿Qué significa para ti confiar libremente?",
+        "¿Qué duda merece estudiarse con calma en lugar de silenciarse?"
+      ]
+    },
+    {
+      "title": "La fe en la vida diaria",
+      "paragraphs": [
+        "La fe no se limita al momento de la oración. Orienta decisiones, relaciones y responsabilidades; se hace visible cuando la persona busca la verdad, practica la justicia y sirve al prójimo (cf. §§1814-1816).",
+        "La oración, la celebración y el estudio alimentan la fe. Un ritmo posible, como unos minutos de silencio, un pasaje de la Escritura y la participación en la comunidad, ayuda a sostener el camino (cf. §§162-165).",
+        "La fe también aprende a esperar. Hay épocas de entusiasmo y épocas de aridez; en ambas, la perseverancia se apoya en la fidelidad de Dios y en la compañía de la Iglesia (cf. §§162-164).",
+        "Para profundizar, lee los §§27-35, 50-53 y 142-165 en el Catecismo incluido (edición en portugués). Elige una pregunta que acompañe tu vida y anota cómo estos párrafos iluminan tu búsqueda."
+      ],
+      "reflectionQuestions": [
+        "¿Qué decisión de esta semana puede hacer visible tu fe?",
+        "¿Qué ritmo sencillo de oración y estudio cabe en tu rutina?"
+      ]
+    }
+  ]
+}

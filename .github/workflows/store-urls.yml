@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_store_url_update:
-        description: Prepare version 1.2.2 metadata and set its privacy and support URLs
+        description: Prepare the current version and set its privacy and support URLs
         type: boolean
         required: true
         default: false
@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read version
+        run: python3 tools/ios_version.py
 
       - uses: ruby/setup-ruby@v1
         with:

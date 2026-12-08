@@ -4,11 +4,13 @@ import argparse
 import json
 import re
 import subprocess
+import tempfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_ANDROID = ROOT / "app" / "src" / "main" / "assets" / "texts"
-OUT_IOS = ROOT / "iosApp" / "Resources" / "Texts"
+OUT_IOS = ROOT / "iosApp" / "Resources" / "Content" / "catechism"
 SOURCE_URL = "https://diocesedemiracemato.org.br/upload/arquivos/214.pdf"
 SOURCE_NAME = "Catecismo da Igreja Católica — edição portuguesa no PDF da Diocese de Miracema"
 
@@ -131,125 +133,135 @@ WORKS = [
 EXPECTED_SECTIONS = set(range(1, 2866))
 
 
-PARAGRAPH_MARKER = re.compile(r"^\s{0,5}(\d{1,4})\.\s*(.*\S.*)$")
-ROMAN_HEADING = re.compile(r"^(?:[IVXLCDM]+\.?\s+)[A-ZÁÉÍÓÚÂÊÔÃÕÇ]", re.I)
-NAMED_HEADING = re.compile(
-    r"^(?:CAP[IÍ]TULO\b|ARTIGO\b|INTRODU[CÇ][AÃ]O\b|CONCLUS[AÃ]O\b|"
-    r"(?:PRIMEIRA|SEGUNDA|TERCEIRA|QUARTA) PARTE\s*:)",
-    re.I,
-)
+PARAGRAPH_MARKER = re.compile(r"^\s*(\d{1,4})\s*\.\s*(.*)$", re.S)
+BODY_RIGHT_EDGE = 813  # right margin of a justified line in pdftohtml units
+CORRECTIONS = Path(__file__).with_name("catecismo_corrections.json")
 
 
-def run_pdftotext(pdf_path):
-    try:
-        result = subprocess.run(
-            ["pdftotext", "-layout", "-enc", "UTF-8", str(pdf_path), "-"],
-            check=True,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
-    except FileNotFoundError as error:
-        raise RuntimeError("pdftotext is required (install Poppler utils)") from error
-    return result.stdout.split("\n")
+def run_pdftohtml(pdf_path):
+    with tempfile.TemporaryDirectory() as directory:
+        target = Path(directory) / "catecismo.xml"
+        try:
+            subprocess.run(
+                ["pdftohtml", "-xml", "-i", "-q", "-enc", "UTF-8", str(pdf_path), str(target)],
+                check=True,
+                capture_output=True,
+            )
+        except FileNotFoundError as error:
+            raise RuntimeError("pdftohtml is required (install Poppler utils)") from error
+        return ElementTree.parse(target).getroot()
 
 
-def is_heading(line):
-    line = line.strip()
-    if not line:
+def visual_lines(root):
+    """One dict per printed line, with the typography needed to tell headings from body."""
+    sizes = {font.get("id"): int(font.get("size")) for font in root.iter("fontspec")}
+    for page in root.findall("page"):
+        rows = []
+        for node in page.findall("text"):
+            text = "".join(node.itertext())
+            if not text.strip():
+                continue
+            top, left = int(node.get("top")), int(node.get("left"))
+            right = left + int(node.get("width"))
+            size = sizes[node.get("font")]
+            # Headings are bold-italic or large bold; upright bold is body text (quotes, cross references).
+            heading_style = node.find(".//b") is not None and (node.find(".//i") is not None or size >= 21)
+            if rows and abs(rows[-1]["top"] - top) <= 5:
+                row = rows[-1]
+                row["text"] += " " + text
+                row["left"] = min(row["left"], left)
+                row["right"] = max(row["right"], right)
+                row["size"] = max(row["size"], size)
+                row["heading_style"] = row["heading_style"] and heading_style
+            else:
+                rows.append({"top": top, "left": left, "right": right, "size": size, "text": text, "heading_style": heading_style})
+        yield from rows
+
+
+def is_heading(line, paragraph):
+    text = line["text"].strip()
+    # Two lines that look like headings in this edition but are part of the paragraph.
+    if paragraph == 254 and text.startswith("A Unidade divina"):
+        return False
+    if paragraph == 826 and "QUE ELE" in text:
+        return False
+    if line["heading_style"] or re.match(r"(ARTIGO|CAP[IÍ]TULO|PAR[AÁ]GRAFO) ", text):
         return True
-    if re.fullmatch(r"\d{1,3}", line):
+    if re.fullmatch(r"\d{1,3}", text) and line["left"] > 300:  # page number
         return True
-    if ROMAN_HEADING.match(line) or NAMED_HEADING.match(line):
+    if re.match(r"(Primeira|Segunda|Terceira|Quarta) Parte:", text):
         return True
-    letters = re.sub(r"[^A-Za-zÀ-ÿ]", "", line)
+    letters = re.sub(r"[^A-Za-zÀ-ÿ]", "", text)
     return len(letters) >= 4 and letters.isupper()
 
 
-def clean_paragraph_lines(lines):
-    cleaned = []
-    for raw_line in lines:
-        line = raw_line.replace("\f", " ").strip()
-        if not is_heading(line):
-            cleaned.append(line)
+def tidy(text):
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"(\w)- (\w)", r"\1-\2", text)
+    text = re.sub(r"\s+([,.;:!?»])", r"\1", text)
+    text = re.sub(r"([«(])\s+", r"\1", text)
+    return re.sub(r"\s+([)])", r"\1", text)
 
-    # Short section headings are set as their own final line before the next
-    # numbered paragraph in this edition; remove only title-like trailing lines.
-    while len(cleaned) > 1:
-        line = cleaned[-1]
-        title_like = (
-            len(line) <= 100
-            and len(line.split()) <= 10
-            and re.match(r"^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]", line)
-            and not re.search(r"[.!?;»”)]$", line)
-            and not any(quote in line for quote in ('"', "“", "”", "«", "»"))
-            and "Summa Theologica" not in line
+
+def join_lines(lines):
+    """Rebuilds the paragraph, keeping the line breaks that the printed edition has inside it."""
+    blocks, previous = [], None
+    for line in lines:
+        text = line["text"].strip()
+        if not text:
+            continue
+        new_block = previous is None or line["size"] != previous["size"] or text.startswith("- ") or (
+            previous["right"] < BODY_RIGHT_EDGE - 30 and re.search(r"""[.:!?"'»)]\s*$""", previous["text"])
         )
-        if not title_like:
-            break
-        cleaned.pop()
-
-    joined = ""
-    for line in cleaned:
-        if not joined:
-            joined = line
-        elif joined.endswith("-") and line[:1].islower():
-            joined += line
+        if new_block:
+            blocks.append(text)
+        elif blocks[-1].endswith("-"):
+            blocks[-1] += text
         else:
-            joined += " " + line
-    joined = re.sub(r"\s+", " ", joined).strip()
-    joined = re.sub(r"\s+([,.;:!?»])", r"\1", joined)
-    joined = re.sub(r"([«(])\s+", r"\1", joined)
-    return re.sub(r"\s+([)])", r"\1", joined)
+            blocks[-1] += " " + text
+        previous = line
+    return "\n".join(tidy(block) for block in blocks)
+
+
+def apply_corrections(paragraphs):
+    corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+    for number, text in corrections["rewrite"].items():
+        paragraphs[int(number)] = text
+    for number, pairs in corrections["replace"].items():
+        for find, replace in pairs:
+            if find not in paragraphs[int(number)]:
+                raise RuntimeError(f"Correction for §{number} no longer matches: {find!r}")
+            paragraphs[int(number)] = paragraphs[int(number)].replace(find, replace)
 
 
 def extract_paragraphs(pdf_path):
-    lines = run_pdftotext(pdf_path)
-    markers = []
-    expected = 1
-    started = False
-
-    for index, raw_line in enumerate(lines):
-        match = PARAGRAPH_MARKER.match(raw_line.replace("\f", " "))
-        if not match:
-            continue
-        number = int(match.group(1))
-        text = match.group(2).strip()
-        if not started:
-            if number == 1 and text.startswith("Deus, infinitamente"):
-                started = True
-            else:
-                continue
-        if number == expected:
-            markers.append((number, index, text))
+    lines_by_paragraph, expected, current = {}, 1, None
+    for line in visual_lines(run_pdftohtml(pdf_path)):
+        match = PARAGRAPH_MARKER.match(line["text"])
+        if match and int(match.group(1)) == expected and (current or match.group(2).startswith("Deus, infinitamente")):
+            current = expected
+            lines_by_paragraph[current] = [{**line, "text": match.group(2)}]
             expected += 1
-            if number == 2865:
-                break
+            continue
+        if current is None:
+            continue
+        if current == 2865 and ("Índice Geral" in line["text"] or line["text"].strip() == "Catecismo da Igreja Católica"):
+            break
+        if not is_heading(line, current):
+            lines_by_paragraph[current].append(line)
 
-    if expected != 2866 or len(markers) != 2865:
-        raise RuntimeError(
-            f"PDF coverage invalid: extracted {len(markers)} sequential paragraphs; "
-            f"next expected §{expected}"
-        )
+    if expected != 2866:
+        raise RuntimeError(f"PDF coverage invalid: next expected §{expected}")
 
-    contents_start = next(
-        (index for index in range(markers[-1][1] + 1, len(lines)) if "Índice Geral" in lines[index]),
-        None,
-    )
-    if contents_start is None:
-        raise RuntimeError("Could not locate the table of contents after §2865")
-
-    paragraphs = {}
-    for position, (number, index, initial_text) in enumerate(markers):
-        end = markers[position + 1][1] if position + 1 < len(markers) else contents_start
-        body = clean_paragraph_lines([initial_text, *lines[index + 1:end]])
+    paragraphs = {number: join_lines(lines) for number, lines in lines_by_paragraph.items()}
+    apply_corrections(paragraphs)
+    for number, body in paragraphs.items():
         if not body:
             raise RuntimeError(f"Empty text in §{number}")
-        paragraphs[number] = f"{number}. {body}"
-
-    if set(paragraphs) != EXPECTED_SECTIONS:
+    result = {number: f"{number}. {body}" for number, body in paragraphs.items()}
+    if set(result) != EXPECTED_SECTIONS:
         raise RuntimeError("PDF paragraph coverage is not exactly §§1–2865")
-    return paragraphs
+    return result
 
 
 def build(pdf_path):

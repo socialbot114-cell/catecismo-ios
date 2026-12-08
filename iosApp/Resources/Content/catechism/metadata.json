@@ -1,0 +1,68 @@
+{
+  "en": {
+    "catecismo-parte-1": {
+      "title": "Part I — The Profession of Faith",
+      "description": "Prologue and Profession of Faith (§§1–1065).",
+      "context": "Catechism of the Catholic Church, Portuguese edition, transcribed from the PDF published by the Diocese of Miracema. The text is shown in Portuguese."
+    },
+    "catecismo-parte-2": {
+      "title": "Part II — The Celebration of the Christian Mystery",
+      "description": "Liturgy and sacraments (§§1066–1690).",
+      "context": "Catechism of the Catholic Church, Portuguese edition, transcribed from the PDF published by the Diocese of Miracema. The text is shown in Portuguese."
+    },
+    "catecismo-parte-3": {
+      "title": "Part III — Life in Christ",
+      "description": "Human dignity, the commandments, and Christian life (§§1691–2557).",
+      "context": "Catechism of the Catholic Church, Portuguese edition, transcribed from the PDF published by the Diocese of Miracema. The text is shown in Portuguese."
+    },
+    "catecismo-parte-4": {
+      "title": "Part IV — Christian Prayer",
+      "description": "Prayer and the Our Father (§§2558–2865).",
+      "context": "Catechism of the Catholic Church, Portuguese edition, transcribed from the PDF published by the Diocese of Miracema. The text is shown in Portuguese."
+    }
+  },
+  "es": {
+    "catecismo-parte-1": {
+      "title": "Parte I — La profesión de la fe",
+      "description": "Prólogo y profesión de fe (§§1–1065).",
+      "context": "Catecismo de la Iglesia Católica, edición en portugués, transcrita del PDF publicado por la Diócesis de Miracema. El texto se muestra en portugués."
+    },
+    "catecismo-parte-2": {
+      "title": "Parte II — La celebración del misterio cristiano",
+      "description": "Liturgia y sacramentos (§§1066–1690).",
+      "context": "Catecismo de la Iglesia Católica, edición en portugués, transcrita del PDF publicado por la Diócesis de Miracema. El texto se muestra en portugués."
+    },
+    "catecismo-parte-3": {
+      "title": "Parte III — La vida en Cristo",
+      "description": "Dignidad humana, mandamientos y vida cristiana (§§1691–2557).",
+      "context": "Catecismo de la Iglesia Católica, edición en portugués, transcrita del PDF publicado por la Diócesis de Miracema. El texto se muestra en portugués."
+    },
+    "catecismo-parte-4": {
+      "title": "Parte IV — La oración cristiana",
+      "description": "La oración y el Padrenuestro (§§2558–2865).",
+      "context": "Catecismo de la Iglesia Católica, edición en portugués, transcrita del PDF publicado por la Diócesis de Miracema. El texto se muestra en portugués."
+    }
+  },
+  "fr": {
+    "catecismo-parte-1": {
+      "title": "Partie I — La profession de la foi",
+      "description": "Prologue et profession de foi (§§1–1065).",
+      "context": "Catéchisme de l’Église catholique, édition portugaise, transcrite du PDF publié par le diocèse de Miracema. Le texte est affiché en portugais."
+    },
+    "catecismo-parte-2": {
+      "title": "Partie II — La célébration du mystère chrétien",
+      "description": "Liturgie et sacrements (§§1066–1690).",
+      "context": "Catéchisme de l’Église catholique, édition portugaise, transcrite du PDF publié par le diocèse de Miracema. Le texte est affiché en portugais."
+    },
+    "catecismo-parte-3": {
+      "title": "Partie III — La vie dans le Christ",
+      "description": "Dignité humaine, commandements et vie chrétienne (§§1691–2557).",
+      "context": "Catéchisme de l’Église catholique, édition portugaise, transcrite du PDF publié par le diocèse de Miracema. Le texte est affiché en portugais."
+    },
+    "catecismo-parte-4": {
+      "title": "Partie IV — La prière chrétienne",
+      "description": "La prière et le Notre Père (§§2558–2865).",
+      "context": "Catéchisme de l’Église catholique, édition portugaise, transcrite du PDF publié par le diocèse de Miracema. Le texte est affiché en portugais."
+    }
+  }
+}

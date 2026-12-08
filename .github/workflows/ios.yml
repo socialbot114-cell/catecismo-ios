@@ -3,9 +3,9 @@ name: Catecismo iOS CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, revamp/catecismo-ios-1.1, socialbot114-cell/pufferfish]
+    branches: [main, 'release/**']
   pull_request:
-    branches: [main, revamp/catecismo-ios-1.1, socialbot114-cell/pufferfish]
+    branches: [main, 'release/**']
 
 permissions:
   contents: read
@@ -15,23 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate local content and identity
-        run: |
-          python3 tools/validate_ios_assets.py
-          python3 - <<'PY'
-          import plistlib
-          from pathlib import Path
-          root = Path('iosApp')
-          info = plistlib.loads((root / 'Info.plist').read_bytes())
-          assert info['CFBundleDisplayName'] == 'Catecismo'
-          assert info['CFBundleShortVersionString'] == '1.2.2'
-          assert info['CFBundleVersion'] == '32'
-          assert 'CATECISMO.DAIGREJACAToLICA' in (root / 'project.yml').read_text()
-          plistlib.loads((root / 'Resources/PrivacyInfo.xcprivacy').read_bytes())
-          PY
+      - name: Validate content, translations and configuration
+        run: python3 tools/validate_ios_assets.py
 
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     needs: validate
     steps:
       - uses: actions/checkout@v4
@@ -56,10 +44,11 @@ jobs:
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
             -resultBundlePath "$RUNNER_TEMP/catecismo-ci.xcresult" \
             CODE_SIGNING_ALLOWED=NO
-          xcrun xcresulttool export attachments \
-            --path "$RUNNER_TEMP/catecismo-ci.xcresult" \
-            --output-path "$RUNNER_TEMP/catecismo-ci-screenshots"
+      - name: Export screenshots
+        if: always()
+        run: python3 tools/export_screenshots.py "$RUNNER_TEMP/catecismo-ci.xcresult" "$RUNNER_TEMP/catecismo-ci-screenshots"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: catecismo-ios-ci-screenshots
           path: ${{ runner.temp }}/catecismo-ci-screenshots

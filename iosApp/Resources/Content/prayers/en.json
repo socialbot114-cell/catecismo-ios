@@ -1,0 +1,243 @@
+{
+  "prayers": [
+    {
+      "id": "sign-of-cross",
+      "group": "essential",
+      "title": "Sign of the Cross",
+      "paragraphs": [
+        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen."
+      ]
+    },
+    {
+      "id": "our-father",
+      "group": "essential",
+      "title": "Our Father",
+      "paragraphs": [
+        "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven.",
+        "Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."
+      ]
+    },
+    {
+      "id": "hail-mary",
+      "group": "essential",
+      "title": "Hail Mary",
+      "paragraphs": [
+        "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+        "Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."
+      ]
+    },
+    {
+      "id": "glory-be",
+      "group": "essential",
+      "title": "Glory Be",
+      "paragraphs": [
+        "Glory be to the Father, and to the Son, and to the Holy Spirit.",
+        "As it was in the beginning, is now, and ever shall be, world without end. Amen."
+      ]
+    },
+    {
+      "id": "apostles-creed",
+      "group": "essential",
+      "title": "The Apostles’ Creed",
+      "paragraphs": [
+        "I believe in God, the Father almighty, Creator of heaven and earth;",
+        "and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from thence he shall come to judge the living and the dead.",
+        "I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."
+      ]
+    },
+    {
+      "id": "come-holy-spirit",
+      "group": "daily",
+      "title": "Come, Holy Spirit",
+      "paragraphs": [
+        "Come, Holy Spirit, fill the hearts of thy faithful and kindle in them the fire of thy love.",
+        "Send forth thy Spirit and they shall be created, and thou shalt renew the face of the earth.",
+        "Let us pray: O God, who didst instruct the hearts of the faithful by the light of the Holy Spirit, grant us in the same Spirit to be truly wise and ever to rejoice in his consolation. Through Christ our Lord. Amen."
+      ]
+    },
+    {
+      "id": "act-of-contrition",
+      "group": "daily",
+      "title": "Act of Contrition",
+      "paragraphs": [
+        "O my God, I am heartily sorry for having offended thee, and I detest all my sins because I dread the loss of heaven and the pains of hell, but most of all because they offend thee, my God, who art all good and deserving of all my love.",
+        "I firmly resolve, with the help of thy grace, to confess my sins, to do penance, and to amend my life. Amen."
+      ]
+    },
+    {
+      "id": "guardian-angel",
+      "group": "daily",
+      "title": "Angel of God",
+      "paragraphs": [
+        "Angel of God, my guardian dear, to whom God’s love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen."
+      ]
+    },
+    {
+      "id": "hail-holy-queen",
+      "group": "marian",
+      "title": "Hail, Holy Queen",
+      "paragraphs": [
+        "Hail, holy Queen, Mother of mercy, our life, our sweetness, and our hope.",
+        "To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears.",
+        "Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.",
+        "Pray for us, O holy Mother of God, that we may be made worthy of the promises of Christ. Amen."
+      ]
+    },
+    {
+      "id": "memorare",
+      "group": "marian",
+      "title": "Memorare",
+      "paragraphs": [
+        "Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided.",
+        "Inspired by this confidence, I fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and sorrowful.",
+        "O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen."
+      ]
+    },
+    {
+      "id": "angelus",
+      "group": "marian",
+      "title": "The Angelus",
+      "paragraphs": [
+        "The Angel of the Lord declared unto Mary. And she conceived of the Holy Spirit. Hail Mary…",
+        "Behold the handmaid of the Lord. Be it done unto me according to thy word. Hail Mary…",
+        "And the Word was made flesh. And dwelt among us. Hail Mary…",
+        "Pray for us, O holy Mother of God. That we may be made worthy of the promises of Christ.",
+        "Let us pray: Pour forth, we beseech thee, O Lord, thy grace into our hearts, that we, to whom the incarnation of Christ, thy Son, was made known by the message of an angel, may by his passion and cross be brought to the glory of his resurrection. Through the same Christ our Lord. Amen."
+      ]
+    },
+    {
+      "id": "fatima",
+      "group": "marian",
+      "title": "O My Jesus",
+      "paragraphs": [
+        "O my Jesus, forgive us our sins, save us from the fires of hell, and lead all souls to heaven, especially those in most need of thy mercy. Amen."
+      ]
+    }
+  ],
+  "mysteries": [
+    {
+      "id": "joyful",
+      "title": "Joyful Mysteries",
+      "items": [
+        {
+          "title": "The Annunciation",
+          "meditation": "Welcome God’s will with trust.",
+          "reference": "Lk 1:26-38"
+        },
+        {
+          "title": "The Visitation",
+          "meditation": "Bring joy and service to those in need.",
+          "reference": "Lk 1:39-56"
+        },
+        {
+          "title": "The Nativity of Jesus",
+          "meditation": "Recognize God in simplicity.",
+          "reference": "Lk 2:1-20"
+        },
+        {
+          "title": "The Presentation in the Temple",
+          "meditation": "Offer to God what you love.",
+          "reference": "Lk 2:22-40"
+        },
+        {
+          "title": "The Finding of Jesus in the Temple",
+          "meditation": "Seek the Lord with perseverance.",
+          "reference": "Lk 2:41-52"
+        }
+      ]
+    },
+    {
+      "id": "sorrowful",
+      "title": "Sorrowful Mysteries",
+      "items": [
+        {
+          "title": "The Agony in the Garden",
+          "meditation": "Pray honestly in times of distress.",
+          "reference": "Lk 22:39-46"
+        },
+        {
+          "title": "The Scourging at the Pillar",
+          "meditation": "Remember those who suffer in body.",
+          "reference": "Jn 19:1"
+        },
+        {
+          "title": "The Crowning with Thorns",
+          "meditation": "Meet humiliation with meekness.",
+          "reference": "Mt 27:27-31"
+        },
+        {
+          "title": "The Carrying of the Cross",
+          "meditation": "Help carry another’s burden.",
+          "reference": "Lk 23:26-32"
+        },
+        {
+          "title": "The Crucifixion",
+          "meditation": "Contemplate a love that goes to the end.",
+          "reference": "Lk 23:33-46"
+        }
+      ]
+    },
+    {
+      "id": "glorious",
+      "title": "Glorious Mysteries",
+      "items": [
+        {
+          "title": "The Resurrection",
+          "meditation": "Live in the hope of new life.",
+          "reference": "Mt 28:1-10"
+        },
+        {
+          "title": "The Ascension",
+          "meditation": "Seek the Kingdom without neglecting the earth.",
+          "reference": "Acts 1:6-11"
+        },
+        {
+          "title": "The Descent of the Holy Spirit",
+          "meditation": "Ask for courage to bear witness.",
+          "reference": "Acts 2:1-13"
+        },
+        {
+          "title": "The Assumption of Mary",
+          "meditation": "Await the promised fullness.",
+          "reference": "§966"
+        },
+        {
+          "title": "The Coronation of Mary",
+          "meditation": "Persevere in humble service.",
+          "reference": "§966"
+        }
+      ]
+    },
+    {
+      "id": "luminous",
+      "title": "Luminous Mysteries",
+      "items": [
+        {
+          "title": "The Baptism in the Jordan",
+          "meditation": "Remember your calling as God’s child.",
+          "reference": "Mt 3:13-17"
+        },
+        {
+          "title": "The Wedding at Cana",
+          "meditation": "Do whatever Jesus tells you.",
+          "reference": "Jn 2:1-12"
+        },
+        {
+          "title": "The Proclamation of the Kingdom",
+          "meditation": "Turn your heart today.",
+          "reference": "Mk 1:14-15"
+        },
+        {
+          "title": "The Transfiguration",
+          "meditation": "Listen to the beloved Son.",
+          "reference": "Mt 17:1-8"
+        },
+        {
+          "title": "The Institution of the Eucharist",
+          "meditation": "Make your life a shared gift.",
+          "reference": "Mt 26:26-29"
+        }
+      ]
+    }
+  ]
+}

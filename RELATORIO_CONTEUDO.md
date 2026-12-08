@@ -4,16 +4,16 @@ Gerado automaticamente por `tools/validate_assets.py`.
 
 - **Obras:** 12
 - **Seções:** 114
-- **Palavras:** 217.769
+- **Palavras:** 217.760
 - **Fontes:** guias autorais (Equipe Catecismo) + edição em português do Catecismo transcrita do PDF da Diocese de Miracema.
 - **Cobertura:** todos os 2.865 parágrafos (§§1–2865) estão incluídos, inclusive §§2217 e 2439.
 
 | Obra | ID | Seções | Palavras |
 |---|---|---:|---:|
-| Parte I — A Profissão da Fé | `catecismo-parte-1` | 18 | 84.489 |
-| Parte II — A Celebração do Mistério Cristão | `catecismo-parte-2` | 13 | 48.096 |
-| Parte III — A Vida em Cristo | `catecismo-parte-3` | 26 | 57.215 |
-| Parte IV — A Oração Cristã | `catecismo-parte-4` | 9 | 23.748 |
+| Parte I — A Profissão da Fé | `catecismo-parte-1` | 18 | 84.473 |
+| Parte II — A Celebração do Mistério Cristão | `catecismo-parte-2` | 13 | 48.114 |
+| Parte III — A Vida em Cristo | `catecismo-parte-3` | 26 | 57.199 |
+| Parte IV — A Oração Cristã | `catecismo-parte-4` | 9 | 23.753 |
 | O Credo em caminho | `credo-em-caminho` | 6 | 638 |
 | O dom da fé | `o-dom-da-fe` | 6 | 658 |
 | A Igreja viva | `a-igreja-viva` | 6 | 470 |

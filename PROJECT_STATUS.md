@@ -2,29 +2,50 @@
 
 ## Versão em preparação
 
-- iOS: 1.2.2 (build 32) submetido à App Review em 2026-10-02 (run `36942565155`), com lançamento automático após aprovação. Inclui as correções da auditoria de código (leitor, narração, busca, citações, Info.plist). A versão em produção é 1.2.1 (build 31).
+- iOS: **2.0.0 (build 50)**, em preparação na branch `release/2.0.0`. Ainda não enviada ao TestFlight nem à App Review.
+- Versão de referência anterior: 1.2.2 (build 32).
 - Bundle ID: `br.com.CATECISMO.DAIGREJACAToLICA`.
-- O escopo de publicação desta revisão é iOS. O versionamento Android permanece separado.
+- O escopo de publicação é iOS. O versionamento Android permanece separado.
+- A versão fica definida somente em `iosApp/project.yml`; os workflows a leem com `tools/ios_version.py`.
 
-## Conteúdo local
+## O que muda na 2.0.0
 
-- Oito guias autorais, preservando os capítulos originais e acrescentando quatro seções revisadas por guia.
-- Quatro assets do Catecismo em português, transcritos do PDF da Diocese de Miracema, com §§1–2865 e leitura offline.
-- §§2217 e 2439 estão presentes nos assets, copiados da mesma edição em português do PDF.
-- O texto é atribuído à Libreria Editrice Vaticana. Atribuição está no app; o responsável pelo projeto confirmou que a autorização formal para redistribuição integral está obtida.
-- A interface permanece disponível em português, inglês, espanhol e francês. O texto oficial embarcado é a edição em português.
+- Aba **Orações**: 12 orações tradicionais e Santo Terço guiado, nos 4 idiomas.
+- Guias completos em português, inglês, espanhol e francês: 9 guias × 6 capítulos, todos com perguntas de reflexão. Antes, 8 guias traduzidos tinham só 2 capítulos.
+- Texto do Catecismo reextraído do PDF: parágrafos que terminavam no meio da frase ou perdiam linhas foram restaurados, as tabelas dos Credos (§184) e dos Dez Mandamentos (§2051) foram reorganizadas e as quebras de parágrafo foram preservadas.
+- Referências entre parágrafos clicáveis; "Para hoje" na tela inicial; leitor com lista de capítulos, player fixo e citações compartilháveis como imagem.
+- Modo escuro, tela de Ajustes, barra de abas nativa e sequência de dias de leitura.
 
-## Validação e evidências
+## Pendências antes de publicar
 
-- `python3 tools/validate_assets.py`: assets Android e conteúdo do catálogo.
-- `python3 tools/validate_ios_assets.py`: recursos, catálogo e arquivos empacotados do iOS.
+- Revisão doutrinal/pastoral do conteúdo novo: traduções dos capítulos 3–6, perguntas de reflexão, textos das orações e meditações do Terço.
+- Revisar as correções do texto do Catecismo listadas em `tools/catecismo_corrections.json`.
+- O texto do Catecismo continua apenas em português; edições em outros idiomas exigem autorização própria.
+- O responsável pelo projeto confirmou, em versões anteriores, a autorização para redistribuição integral da edição em português (Libreria Editrice Vaticana).
+
+## Estrutura
+
+```
+iosApp/Sources/   App · Design · Library (dados e regras) · Features (telas) · Audio
+iosApp/Resources/Content/
+  catechism/      4 partes (§§1–2865) e títulos traduzidos
+  guides/<idioma>/  9 guias por idioma
+  prayers/<idioma>.json  orações e mistérios do Terço
+store-kit/metadata/<locale>/  textos da App Store (pt-BR, en-US, es-ES, fr-FR)
+```
+
+## Validação
+
+- `python3 tools/validate_ios_assets.py`: conteúdo, traduções, textos da loja e configuração iOS.
+- `python3 tools/validate_assets.py`: assets Android.
 - `./gradlew testDebugUnitTest lintDebug`: testes/lint Android.
-- `.github/workflows/ios-screenshots.yml`: capturas de auditoria em simuladores iPhone e iPad.
-- `.github/workflows/ios-release.yml`: build IPA, atualização dos URLs em português no App Store Connect e submissão opcional para App Review com lançamento automático após aprovação.
-- `.github/workflows/pages.yml`: publicação das páginas de suporte e privacidade via GitHub Pages.
+- `.github/workflows/ios.yml`: compila e testa (unitários e interface, com capturas) em `main` e `release/**`.
+- `.github/workflows/ios-screenshots.yml`: capturas em iPhone e iPad.
+- `.github/workflows/ios-release.yml`: gera o IPA e envia ao TestFlight; a submissão para App Review é opcional.
+- `.github/workflows/pages.yml`: páginas de suporte e privacidade (GitHub Pages).
 
-## Pipelines
+## Pipelines de conteúdo
 
-- `python3 tools/fetch_catecismo.py /caminho/para/214.pdf`: extrai os 2.865 parágrafos do PDF e gera os quatro assets locais. Requer `pdftotext` (Poppler).
-- `python3 tools/build_guides.py`: combina os guias-base preservados com as expansões revisadas e atualiza os catálogos.
+- `python3 tools/fetch_catecismo.py /caminho/para/214.pdf`: extrai os 2.865 parágrafos e grava os assets iOS e Android. Requer `pdftohtml` (Poppler). Correções manuais em `tools/catecismo_corrections.json`.
+- `python3 tools/build_guides.py`: gera apenas os guias em português do Android. Os guias iOS são editados direto em `iosApp/Resources/Content/guides/`.
 - O PDF-fonte é insumo de manutenção e não é dependência do aplicativo instalado.

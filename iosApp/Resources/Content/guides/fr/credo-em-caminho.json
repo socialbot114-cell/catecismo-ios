@@ -1,0 +1,89 @@
+{
+  "id": "credo-em-caminho",
+  "title": "Le Credo en chemin",
+  "author": "Équipe Catéchisme",
+  "year": 2026,
+  "category": "Credo",
+  "description": "Un parcours méditatif à travers les paroles essentielles de la profession de foi.",
+  "context": "Résumé original pour une première lecture, organisé en petites étapes.",
+  "status": "guide",
+  "sourceUrl": "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html",
+  "chapters": [
+    {
+      "title": "Le Dieu qui appelle",
+      "paragraphs": [
+        "Dire que nous croyons en Dieu, c’est reconnaître une origine aimante et faire confiance au fait que la création n’est pas un accident sans sens.",
+        "Le Père soutient la vie et appelle chacun à prendre soin du monde, des autres et de soi-même avec responsabilité.",
+        "Le langage de la foi est humble : il indique un mystère que nous pouvons accueillir, mais jamais réduire à notre mesure."
+      ],
+      "reflectionQuestions": [
+        "De quoi Dieu vous demande-t-il de prendre soin en ce moment ?",
+        "Qu’est-ce qui change lorsque vous regardez votre vie comme un don ?"
+      ]
+    },
+    {
+      "title": "Le Christ et l’Esprit",
+      "paragraphs": [
+        "En Jésus-Christ, la foi chrétienne contemple Dieu proche, solidaire de l’humanité et engagé en faveur de la vie en plénitude.",
+        "L’Esprit Saint éveille, rassemble et fortifie. Il inspire le courage de faire le bien même lorsque le chemin est difficile.",
+        "Professer la foi, c’est permettre à ces vérités de devenir des choix concrets de justice, d’espérance et de réconciliation."
+      ],
+      "reflectionQuestions": [
+        "Où avez-vous besoin du courage qu’inspire l’Esprit Saint ?",
+        "Quel geste de réconciliation est à votre portée ?"
+      ]
+    },
+    {
+      "title": "Le Credo : une foi reçue et professée",
+      "paragraphs": [
+        "Le Credo est une synthèse de la foi chrétienne, reçue des Apôtres et professée par l’Église. Ses paroles ne remplacent pas la vie : elles aident à se rappeler ce que croient les chrétiens et à orienter la réponse de chaque jour (cf. §§185-197).",
+        "Dire « je crois » est une réponse personnelle ; dire « nous croyons » rappelle que la foi se vit en communauté. L’Église enseigne, célèbre et transmet la même foi au fil des générations (cf. §§166-175).",
+        "Le Catéchisme expose la foi en quatre parties : la profession de foi, la célébration du mystère chrétien, la vie dans le Christ et la prière chrétienne. Cette structure accompagne l’unité de la vie du disciple (cf. §§13-17).",
+        "Prier lentement le Credo permet de percevoir chaque affirmation. Au lieu de passer rapidement sur les mots, arrêtez-vous sur une phrase et demandez-vous ce qu’elle révèle de Dieu, de l’Église et de votre vie."
+      ],
+      "reflectionQuestions": [
+        "Quelle phrase du Credo souhaitez-vous prier plus lentement ?",
+        "Avec qui pouvez-vous dire « nous croyons » ?"
+      ]
+    },
+    {
+      "title": "Je crois en Dieu le Père et Créateur",
+      "paragraphs": [
+        "La profession de foi commence par Dieu le Père, tout-puissant et Créateur. La création est l’œuvre libre de la bonté divine : le monde n’est ni le fruit d’un hasard sans signification ni un rival de Dieu (cf. §§198-301).",
+        "Dieu soutient les créatures et conduit la création vers sa plénitude. La providence ne supprime pas la liberté humaine ; elle invite chacun à coopérer au bien et à prendre soin du monde reçu (cf. §§302-324).",
+        "L’être humain est créé à l’image de Dieu, capable de connaître et d’aimer. Cette dignité fonde le respect de chaque personne et la responsabilité de prendre soin de la création (cf. §§355-373).",
+        "L’existence du mal ne signifie pas que Dieu l’ait créé. Le Catéchisme relie le mal au péché et présente l’espérance que Dieu peut tirer un bien même de situations blessées (cf. §§309-314)."
+      ],
+      "reflectionQuestions": [
+        "Comment prenez-vous soin de la création dans vos choix quotidiens ?",
+        "Y a-t-il quelqu’un dont vous devez mieux reconnaître la dignité ?"
+      ]
+    },
+    {
+      "title": "Je crois en Jésus-Christ",
+      "paragraphs": [
+        "Jésus-Christ est le centre de la profession de foi. Le Père envoie le Fils pour le salut du monde ; en Jésus, Dieu se fait proche de nous et révèle pleinement son amour (cf. §§422-429).",
+        "Le Fils de Dieu a assumé la nature humaine. L’incarnation n’est pas une apparence : le Christ est vrai Dieu et vrai homme, et son humanité devient chemin de salut (cf. §§456-483).",
+        "La passion, la mort, la descente aux enfers et la résurrection forment le mystère pascal. La croix manifeste l’amour du Christ ; la résurrection inaugure la victoire de la vie (cf. §§571-658).",
+        "L’ascension et la promesse de sa venue dans la gloire orientent vers l’espérance chrétienne. Les disciples vivent entre la présence du Christ et l’attente du Royaume en plénitude (cf. §§659-682)."
+      ],
+      "reflectionQuestions": [
+        "Quel trait de Jésus désirez-vous le plus apprendre ?",
+        "Comment l’espérance de la résurrection éclaire-t-elle une difficulté présente ?"
+      ]
+    },
+    {
+      "title": "Je crois en l’Esprit Saint et à l’Église",
+      "paragraphs": [
+        "L’Esprit Saint donne la vie et conduit l’Église. Il agit dans l’Écriture, dans la liturgie et dans le cœur des fidèles, rendant possible la vie nouvelle dans le Christ (cf. §§683-747).",
+        "L’Église est Peuple de Dieu, Corps du Christ et temple de l’Esprit Saint. Sa mission naît du Christ et se poursuit dans l’annonce de l’Évangile et le service (cf. §§748-776).",
+        "L’Église est une, sainte, catholique et apostolique. Ces notes expriment son identité et sa vocation, même lorsque ses membres ont encore besoin de conversion et de renouveau (cf. §§811-870).",
+        "La communion des saints unit les fidèles dans la prière et la charité. La foi proclame aussi le pardon des péchés, la résurrection de la chair et la vie éternelle (cf. §§946-975, 976-1065)."
+      ],
+      "reflectionQuestions": [
+        "Où percevez-vous aujourd’hui l’action de l’Esprit Saint ?",
+        "Pour qui voulez-vous prier dans la communion des saints ?"
+      ]
+    }
+  ]
+}

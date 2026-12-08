@@ -1,0 +1,89 @@
+{
+  "id": "escola-da-oracao",
+  "title": "École de prière",
+  "author": "Équipe Catéchisme",
+  "year": 2026,
+  "category": "Prière",
+  "description": "Des pratiques simples pour faire place au silence, à la gratitude et au dialogue avec Dieu.",
+  "context": "Guide original inspiré des grandes formes de la prière chrétienne.",
+  "status": "guide",
+  "sourceUrl": "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html",
+  "chapters": [
+    {
+      "title": "Faire place",
+      "paragraphs": [
+        "Prier, c’est se tourner vers Dieu avec tout ce que nous sommes : joies, peurs, questions et espérance.",
+        "Une minute de silence attentif peut déjà ouvrir une porte. La régularité compte davantage que la durée ou l’apparence de perfection.",
+        "La gratitude éduque le regard à reconnaître les signes d’attention que la hâte dissimule souvent."
+      ],
+      "reflectionQuestions": [
+        "À quel moment de la journée pouvez-vous réserver une minute de silence ?",
+        "Pour quelles trois choses voulez-vous rendre grâce aujourd’hui ?"
+      ]
+    },
+    {
+      "title": "Demander et écouter",
+      "paragraphs": [
+        "Dans la prière de demande, nous apprenons à présenter nos besoins sans faire de Dieu l’instrument de nos projets.",
+        "Écouter demande de la patience. Une réponse peut naître sous forme de paix, de clarté, de courage ou d’appel au service.",
+        "Quand les mots manquent, une respiration paisible et une présence sincère peuvent aussi devenir prière."
+      ],
+      "reflectionQuestions": [
+        "Quel besoin voulez-vous présenter à Dieu avec confiance ?",
+        "Qu’est-ce qui gêne habituellement votre écoute ?"
+      ]
+    },
+    {
+      "title": "La prière comme rencontre",
+      "paragraphs": [
+        "La prière est une relation vivante avec Dieu. Avant nos paroles, il y a l’appel de Dieu et le désir de répondre (cf. §§2558-2567).",
+        "La prière de Jésus révèle la confiance filiale. Il apprend à ses disciples à chercher le Père avec simplicité et persévérance (cf. §§2598-2607).",
+        "Prier n’est pas fuir les problèmes. C’est les présenter à Dieu et laisser la Parole éclairer les choix et les relations (cf. §§2564-2565).",
+        "Une habitude modeste peut aider : choisir une heure, lire un court passage de l’Écriture et réserver quelques minutes au silence."
+      ],
+      "reflectionQuestions": [
+        "À quoi ressemble aujourd’hui votre dialogue avec Dieu : que manque-t-il et qu’y a-t-il déjà ?",
+        "Quel problème pouvez-vous porter dans la prière avant de décider ?"
+      ]
+    },
+    {
+      "title": "L’Écriture et les psaumes",
+      "paragraphs": [
+        "La Bible est une source essentielle de la prière chrétienne. Dans les psaumes, l’Église trouve des paroles de louange, de supplication, de confiance, de plainte et d’action de grâce (cf. §§2585-2589).",
+        "La prière des psaumes apprend à présenter à Dieu la vie entière, sans faire semblant que tout va bien. La confiance peut coexister avec la douleur (cf. §§2586-2589).",
+        "La liturgie nourrit la prière personnelle. La célébration communautaire et la lecture à la maison se fortifient mutuellement (cf. §§2655-2658).",
+        "Choisissez un psaume, lisez-le lentement et remarquez quel mot touche la situation que vous vivez. La prière commence par l’attention et l’honnêteté."
+      ],
+      "reflectionQuestions": [
+        "Quel psaume ou passage de l’Écriture exprime ce que vous vivez ?",
+        "Qu’est-ce que vous n’avez pas encore osé dire à Dieu en toute franchise ?"
+      ]
+    },
+    {
+      "title": "Louange, demande et intercession",
+      "paragraphs": [
+        "La prière chrétienne prend diverses formes : bénédiction, demande, intercession, action de grâce et louange (cf. §§2626-2643).",
+        "Dans la demande, la personne présente ses besoins et ceux des autres. Demander éduque aussi à la confiance et ouvre le cœur à la volonté de Dieu (cf. §§2629-2633).",
+        "L’intercession tourne le regard vers les autres. Elle peut être une manière simple d’accompagner ceux qui souffrent, sont seuls ou ont besoin de courage (cf. §§2634-2636).",
+        "L’action de grâce reconnaît les dons reçus ; la louange s’adresse à Dieu pour ce qu’il est, et non seulement pour ce qu’il nous accorde (cf. §§2637-2643)."
+      ],
+      "reflectionQuestions": [
+        "Pour qui voulez-vous intercéder cette semaine ?",
+        "De quoi pouvez-vous louer Dieu, au-delà de ce que vous avez reçu ?"
+      ]
+    },
+    {
+      "title": "Persévérer dans la prière",
+      "paragraphs": [
+        "La prière demande de la constance, mais ne dépend pas d’une consolation toujours ressentie. Distraction, sécheresse et découragement sont des difficultés connues de la vie spirituelle (cf. §§2725-2733).",
+        "Quand l’esprit se disperse, reprendre patiemment un mot ou un geste peut aider. Il n’est pas nécessaire de faire de la prière une épreuve de performance (cf. §§2700-2704).",
+        "La communauté et les sacrements soutiennent la persévérance. La prière personnelle ne remplace pas la liturgie ; elle y trouve nourriture et orientation (cf. §§2655-2662).",
+        "Pour approfondir, lisez les §§2558-2565 et choisissez un horaire réaliste pour la semaine. Commencez par quelques minutes et tenez votre engagement sans vous reprocher vos imperfections."
+      ],
+      "reflectionQuestions": [
+        "Quelle difficulté revient le plus souvent lorsque vous priez ?",
+        "Quel engagement modeste et réaliste pouvez-vous prendre ?"
+      ]
+    }
+  ]
+}

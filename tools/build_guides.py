@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Build expanded authored guides from the 1.1.1 baseline and reviewed additions."""
+"""Build the Android authored guides from the 1.1.1 baseline and reviewed additions.
+
+The iOS app keeps its own editions, in four languages, under iosApp/Resources/Content/guides.
+"""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IOS_TEXTS = ROOT / "iosApp/Resources/Texts"
 ANDROID_TEXTS = ROOT / "app/src/main/assets/texts"
 BASE_TEXTS = ROOT / "tools/authorial_base"
 SOURCE = ROOT / "tools/guides_content.json"
@@ -18,7 +20,7 @@ def build():
     for guide_id in additions:
         base = BASE_TEXTS / f"{guide_id}.json"
         if not base.exists():
-            source = IOS_TEXTS / f"{guide_id}.json"
+            source = ANDROID_TEXTS / f"{guide_id}.json"
             if not source.is_file():
                 raise FileNotFoundError(source)
             base.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
@@ -36,7 +38,6 @@ def build():
                 raise ValueError(f"{guide_id}: incomplete chapter {chapter['title']}")
 
         encoded = json.dumps(document, ensure_ascii=False, separators=(",", ":"))
-        (IOS_TEXTS / f"{guide_id}.json").write_text(encoded, encoding="utf-8")
         (ANDROID_TEXTS / f"{guide_id}.json").write_text(encoded, encoding="utf-8")
         word_count = sum(len(paragraph.split()) for chapter in document["chapters"] for paragraph in chapter["paragraphs"])
         index_rows.append({
@@ -60,20 +61,6 @@ def build():
     catecismo = [item for item in existing if item.get("status") == "catecismo"]
     complete_index = index_rows + catecismo
     index_path.write_text(json.dumps(complete_index, ensure_ascii=False, indent=1), encoding="utf-8")
-
-    catalog = []
-    for item in complete_index:
-        catalog.append({
-            "id": item["id"],
-            "title": item["title"],
-            "category": item["category"],
-            "description": item.get("description", ""),
-            "chapters": item["chapters"],
-            "status": item.get("status", "guia"),
-        })
-    (ROOT / "iosApp/Resources/catalog.json").write_text(
-        json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
 
 
 if __name__ == "__main__":

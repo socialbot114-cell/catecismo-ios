@@ -24,31 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate content
+      - name: Validate content and read version
         run: |
           python3 tools/validate_ios_assets.py
-          python3 - <<'PY'
-          import json
-          import plistlib
-          from pathlib import Path
-          root = Path('iosApp')
-          info = plistlib.load((root / 'Info.plist').open('rb'))
-          assert info['CFBundleShortVersionString'] == '1.2.2'
-          assert info['CFBundleVersion'] == '32'
-          plistlib.load((root / 'Resources/PrivacyInfo.xcprivacy').open('rb'))
-          texts = list((root / 'Resources/Texts').glob('*.json'))
-          assert len(texts) == 12
-          project = (root / 'project.yml').read_text()
-          assert 'MARKETING_VERSION: "1.2.2"' in project
-          assert 'CURRENT_PROJECT_VERSION: "32"' in project
-          assert 'CFBundleShortVersionString: "1.2.2"' in project
-          assert 'CFBundleVersion: "32"' in project
-          forbidden = ('machado', 'dom casmurro', 'br.com.machadodeassis')
-          for path in root.rglob('*'):
-              if path.is_file() and path.suffix in {'.swift', '.json', '.plist', '.yml', '.md'}:
-                  assert not any(item in path.read_text(errors='ignore').lower() for item in forbidden), path
-          print('Catecismo release content passed')
-          PY
+          python3 tools/ios_version.py
 
       - name: Validate required secrets
         env:
@@ -130,9 +109,7 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY='Apple Distribution' \
             PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
-            DEVELOPMENT_TEAM="$TEAM_ID" \
-            MARKETING_VERSION=1.2.2 \
-            CURRENT_PROJECT_VERSION=32
+            DEVELOPMENT_TEAM="$TEAM_ID"
 
       - name: Validate archive version
         run: |
@@ -140,8 +117,8 @@ jobs:
           short_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Info.plist")
           build_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")
           printf 'Archive version=%s build=%s\n' "$short_version" "$build_version"
-          test "$short_version" = '1.2.2'
-          test "$build_version" = '32'
+          test "$short_version" = "$VERSION"
+          test "$build_version" = "$BUILD"
 
       - name: Export IPA
         run: |
@@ -169,12 +146,11 @@ jobs:
           build_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "${app[0]}/Info.plist")
           printf 'Exported bundle=%s version=%s build=%s\n' "$bundle_id" "$short_version" "$build_version"
           test "$bundle_id" = 'br.com.CATECISMO.DAIGREJACAToLICA'
-          test "$short_version" = '1.2.2'
-          test "$build_version" = '32'
+          test "$short_version" = "$VERSION"
+          test "$build_version" = "$BUILD"
           test "$(/usr/libexec/PlistBuddy -c 'Print :UIBackgroundModes:0' "${app[0]}/Info.plist")" = 'audio'
-          test "$(/usr/libexec/PlistBuddy -c 'Print :UIUserInterfaceStyle' "${app[0]}/Info.plist")" = 'Light'
           test -f "${app[0]}/PrivacyInfo.xcprivacy"
-          test "$(find "${app[0]}" -name '*.json' | wc -l | tr -d ' ')" -ge 12
+          test "$(find "${app[0]}/Content" -name '*.json' | wc -l | tr -d ' ')" -eq 45
           codesign --verify --deep --strict --verbose=4 "${app[0]}" || {
             codesign --display --verbose=4 "${app[0]}" 2>&1 || true
             exit 1
@@ -204,6 +180,17 @@ jobs:
           }))
           PY
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Ensure App Store Connect version exists
+        env:
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: APP_STORE_VERSION="$VERSION" node tools/ensure_app_store_version.mjs
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
@@ -222,7 +209,7 @@ jobs:
             --ipa "${ipa[0]}"
             --api_key_path "$RUNNER_TEMP/app-store-connect-api-key.json"
             --app_identifier 'br.com.CATECISMO.DAIGREJACAToLICA'
-            --app_version '1.2.2'
+            --app_version "$VERSION"
             --metadata_path 'store-kit/metadata'
             --skip_screenshots
             --precheck_include_in_app_purchases false
