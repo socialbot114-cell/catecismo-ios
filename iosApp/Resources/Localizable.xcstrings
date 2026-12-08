@@ -454,25 +454,25 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscar palavra, tema ou parágrafo"
+            "value" : "Palavra, tema ou §"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search words, topics, or paragraphs"
+            "value" : "Word, topic or §"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscar palabras, temas o párrafos"
+            "value" : "Palabra, tema o §"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rechercher un mot, un thème ou un paragraphe"
+            "value" : "Mot, thème ou §"
           }
         }
       }

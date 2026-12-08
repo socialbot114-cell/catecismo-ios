@@ -80,33 +80,38 @@ struct HomeView: View {
     }
 
     private var hero: some View {
-        HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 12) {
-                Eyebrow(text: Text(greeting), color: CatecismoTheme.gold)
-                Text("Catecismo")
-                    .font(CatecismoTheme.display(horizontalSizeClass == .regular ? 38 : 32))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
-                Text("Conheça a fé, um passo por vez.")
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.88))
-                    .fixedSize(horizontal: false, vertical: true)
-                Button(action: onOpenLibrary) {
-                    Label("Explorar a biblioteca", systemImage: "arrow.right")
-                        .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 15)
-                        .padding(.vertical, 11)
-                        .background(CatecismoTheme.gold, in: Capsule())
-                        .foregroundStyle(CatecismoTheme.navyDeep)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Eyebrow(text: Text(greeting), color: CatecismoTheme.gold)
+                    Text("Catecismo")
+                        .font(CatecismoTheme.display(horizontalSizeClass == .regular ? 38 : 32))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.65)
+                    Text("Conheça a fé, um passo por vez.")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.88))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .buttonStyle(.plain)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
-            ComponentArtwork(name: "component-book")
-                .frame(width: horizontalSizeClass == .regular ? 220 : 120, height: horizontalSizeClass == .regular ? 210 : 160)
-                .accessibilityHidden(true)
+                ComponentArtwork(name: "component-book")
+                    .frame(width: horizontalSizeClass == .regular ? 200 : 110, height: horizontalSizeClass == .regular ? 180 : 124)
+                    .accessibilityHidden(true)
+            }
+
+            Button(action: onOpenLibrary) {
+                Label("Explorar a biblioteca", systemImage: "arrow.right")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(CatecismoTheme.gold, in: Capsule())
+                    .foregroundStyle(CatecismoTheme.navyDeep)
+            }
+            .buttonStyle(.plain)
         }
         .padding(horizontalSizeClass == .regular ? 28 : 20)
         .background(CatecismoTheme.heroGradient)

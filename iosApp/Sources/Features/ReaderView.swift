@@ -57,10 +57,11 @@ struct ReaderView: View {
                 .frame(maxWidth: .infinity)
             }
             .background(CatecismoTheme.canvas.ignoresSafeArea())
+            // Before the inset, so the player buttons keep their own identifiers.
+            .accessibilityIdentifier("screen-reader")
             .safeAreaInset(edge: .bottom) {
                 if isSpeechForThisChapter { miniPlayer }
             }
-            .accessibilityIdentifier("screen-reader")
             .navigationTitle(L10n.string("Leitura", locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
@@ -283,65 +284,33 @@ struct ReaderView: View {
         let isHighlighted = (isSpeechForThisChapter && speech.currentParagraphIndex == offset) || highlightedParagraph == offset
         let passage = SharedPassage(text: text, source: source(number: number))
 
+        let actions = paragraphActions(paragraph, offset: offset, passage: passage, isQuoted: isQuoted)
+        let paragraphText = Text(verbatim: text)
+            .font(textSize.font)
+            .foregroundStyle(CatecismoTheme.ink)
+            .lineSpacing(7)
+            .textSelection(.enabled)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier(number.map { "catechism-paragraph-\($0)" } ?? "reader-paragraph-\(selectedChapter)-\(offset)")
+
         return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center) {
-                if let number {
+            if let number {
+                HStack(alignment: .center) {
                     Text(verbatim: "§\(number)")
                         .font(.footnote.weight(.bold))
                         .monospacedDigit()
                         .foregroundStyle(CatecismoTheme.goldText)
+                    Spacer(minLength: 0)
+                    actions
                 }
-                if isQuoted {
-                    Image(systemName: "bookmark.fill")
-                        .font(.footnote)
-                        .foregroundStyle(CatecismoTheme.gold)
-                        .accessibilityLabel(Text("Citação salva"))
+                paragraphText
+            } else {
+                HStack(alignment: .top, spacing: 2) {
+                    paragraphText
+                    actions
                 }
-                Spacer(minLength: 0)
-                Menu {
-                    if isQuoted {
-                        Button(role: .destructive) { library.removeQuote(guideID: guide.id, text: paragraph) } label: {
-                            Label("Remover citação", systemImage: "bookmark.slash")
-                        }
-                    } else {
-                        Button {
-                            if library.addQuote(guideID: guide.id, text: paragraph, chapterIndex: selectedChapter, paragraphIndex: offset) {
-                                quoteSavedCount += 1
-                            }
-                        } label: {
-                            Label("Salvar como citação", systemImage: "bookmark")
-                        }
-                        .accessibilityIdentifier("save-quote-button")
-                    }
-                    Button { sharedPassage = passage } label: {
-                        Label("Compartilhar como imagem", systemImage: "photo")
-                    }
-                    ShareLink(item: passage.plainText) {
-                        Label("Compartilhar texto", systemImage: "square.and.arrow.up")
-                    }
-                    Button { UIPasteboard.general.string = passage.plainText } label: {
-                        Label("Copiar", systemImage: "doc.on.doc")
-                    }
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(CatecismoTheme.muted)
-                        .frame(width: 44, height: 28)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel(Text("Ações do parágrafo"))
-                .accessibilityHint(Text(verbatim: String(text.prefix(80))))
-                .accessibilityIdentifier("paragraph-actions")
             }
-
-            Text(verbatim: text)
-                .font(textSize.font)
-                .foregroundStyle(CatecismoTheme.ink)
-                .lineSpacing(7)
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier(number.map { "catechism-paragraph-\($0)" } ?? "reader-paragraph-\(selectedChapter)-\(offset)")
 
             if !references.isEmpty {
                 ReferenceChips(references: references)
@@ -352,6 +321,43 @@ struct ReaderView: View {
         .id(paragraphScrollID(offset))
         .onAppear { visibleParagraphs.insert(offset) }
         .onDisappear { visibleParagraphs.remove(offset) }
+    }
+
+    /// The icon doubles as the "already saved" marker.
+    private func paragraphActions(_ paragraph: String, offset: Int, passage: SharedPassage, isQuoted: Bool) -> some View {
+        Menu {
+            if isQuoted {
+                Button(role: .destructive) { library.removeQuote(guideID: guide.id, text: paragraph) } label: {
+                    Label("Remover citação", systemImage: "bookmark.slash")
+                }
+            } else {
+                Button {
+                    if library.addQuote(guideID: guide.id, text: paragraph, chapterIndex: selectedChapter, paragraphIndex: offset) {
+                        quoteSavedCount += 1
+                    }
+                } label: {
+                    Label("Salvar como citação", systemImage: "bookmark")
+                }
+            }
+            Button { sharedPassage = passage } label: {
+                Label("Compartilhar como imagem", systemImage: "photo")
+            }
+            ShareLink(item: passage.plainText) {
+                Label("Compartilhar texto", systemImage: "square.and.arrow.up")
+            }
+            Button { UIPasteboard.general.string = passage.plainText } label: {
+                Label("Copiar", systemImage: "doc.on.doc")
+            }
+        } label: {
+            Image(systemName: isQuoted ? "bookmark.fill" : "ellipsis")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(isQuoted ? CatecismoTheme.gold : CatecismoTheme.muted)
+                .frame(width: 34, height: 30)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text(isQuoted ? "Citação salva" : "Ações do parágrafo"))
+        .accessibilityHint(Text(verbatim: String(passage.text.prefix(80))))
+        .accessibilityIdentifier("paragraph-actions")
     }
 
     private func reflection(_ questions: [String]) -> some View {

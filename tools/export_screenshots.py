@@ -16,7 +16,8 @@ with tempfile.TemporaryDirectory() as folder:
     for test in json.loads((root / "manifest.json").read_text(encoding="utf-8")):
         for attachment in test.get("attachments", []):
             source = root / attachment["exportedFileName"]
-            if source.suffix.lower() != ".png":
+            # Screenshots, plus the element trees kept when a UI test fails.
+            if source.suffix.lower() not in {".png", ".txt"}:
                 continue
             stem = Path(attachment.get("suggestedHumanReadableName", source.name)).stem
             stem = re.sub(r"_\d+_[0-9A-Fa-f-]+$", "", stem)

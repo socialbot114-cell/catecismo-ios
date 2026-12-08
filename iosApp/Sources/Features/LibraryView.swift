@@ -146,7 +146,9 @@ struct LibraryView: View {
                 .buttonStyle(.plain)
             }
         }
-        if !matchedGuides.isEmpty {
+        // When a paragraph number was asked for, that paragraph comes first, without guide cards above it.
+        let askedForNumber = LibrarySearchIndex.requestedParagraphNumber(in: searchedQuery) != nil && !results.hits.isEmpty
+        if !matchedGuides.isEmpty && !askedForNumber {
             GuideGrid(guides: matchedGuides)
         }
         if !results.hits.isEmpty {

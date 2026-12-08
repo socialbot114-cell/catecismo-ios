@@ -58,6 +58,45 @@ final class CatecismoScreenshotTests: XCTestCase {
         capture("dark-prayers")
     }
 
+    /// Narration, cross references and sharing a passage as a picture.
+    func testReaderTools() {
+        let portuguese = LocaleCase.all[0]
+        launch(portuguese)
+        selectSection("library", portuguese)
+        let search = app.textFields["library-search-field"]
+        require(search, "search-field")
+        search.tap()
+        search.typeText("27\n")
+        let hit = app.buttons.matching(identifier: "search-hit").firstMatch
+        require(hit, "search-27")
+        capture("tools-01-search-number")
+        hit.tap()
+        require(app.staticTexts["catechism-paragraph-27"].firstMatch, "paragraph-27")
+
+        let play = app.buttons["speech-play-button"].firstMatch
+        scrollUp(until: play)
+        play.tap()
+        require(app.buttons["speech-stop-button"].firstMatch, "mini-player")
+        capture("tools-02-narration")
+        app.buttons["speech-stop-button"].firstMatch.tap()
+
+        let reference = app.buttons["reference-355"].firstMatch
+        scrollDown(until: reference)
+        reference.tap()
+        require(app.staticTexts["catechism-paragraph-355"].firstMatch, "paragraph-355")
+        capture("tools-03-reference")
+
+        let actions = app.buttons.matching(identifier: "paragraph-actions").firstMatch
+        scrollDown(until: actions)
+        actions.tap()
+        let share = app.buttons["Compartilhar como imagem"].firstMatch
+        require(share, "share-menu")
+        capture("tools-04-menu")
+        share.tap()
+        require(app.buttons["Compartilhar"].firstMatch, "share-sheet")
+        capture("tools-05-quote-image")
+    }
+
     private func walkThrough(_ locale: LocaleCase) {
         launch(locale)
         waitForScreen("screen-home")
@@ -99,7 +138,7 @@ final class CatecismoScreenshotTests: XCTestCase {
         let chapterList = app.buttons["chapter-picker-button"].firstMatch
         scrollUp(until: chapterList)
         chapterList.tap()
-        XCTAssertTrue(app.buttons["O quarto mandamento"].firstMatch.waitForExistence(timeout: 5))
+        require(app.buttons["O quarto mandamento"].firstMatch, "chapter-list")
         capture("\(locale.slug)-07-chapters")
 
         launch(locale)
@@ -108,7 +147,7 @@ final class CatecismoScreenshotTests: XCTestCase {
         capture("\(locale.slug)-08-prayers")
         app.buttons["prayers-rosary"].firstMatch.tap()
         let next = app.buttons["rosary-next"].firstMatch
-        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        require(next, "rosary")
         for _ in 0..<9 { next.tap() }
         capture("\(locale.slug)-09-rosary")
 
@@ -136,6 +175,17 @@ final class CatecismoScreenshotTests: XCTestCase {
             "-AppleLocale", deviceLocale,
         ]
         app.launch()
+    }
+
+    /// Keeps a screenshot and the element tree when something expected is missing.
+    private func require(_ element: XCUIElement, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        if element.waitForExistence(timeout: 10) { return }
+        capture("failure-\(name)")
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = "failure-\(name)-tree"
+        tree.lifetime = .keepAlways
+        add(tree)
+        XCTFail("Missing element: \(name)", file: file, line: line)
     }
 
     private func openGuide(_ id: String) {
@@ -175,7 +225,8 @@ final class CatecismoScreenshotTests: XCTestCase {
 
     private func scrollUp(until element: XCUIElement) {
         for _ in 0..<24 {
-            if element.exists && element.isHittable { return }
+            // Elements under the translucent navigation bar report as hittable but swallow the tap.
+            if element.exists && element.isHittable && element.frame.minY > 130 { return }
             app.swipeDown()
         }
         XCTAssertTrue(element.isHittable, "Could not scroll back to \(element)")

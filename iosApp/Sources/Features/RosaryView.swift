@@ -42,6 +42,8 @@ struct RosaryView: View {
                 .frame(maxWidth: .infinity)
             }
             .onChange(of: index) { proxy.scrollTo("top", anchor: .top) }
+            // On the scroll view only, so the bottom buttons keep their own identifiers.
+            .accessibilityIdentifier("screen-rosary")
         }
         .background(CatecismoTheme.canvas.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
@@ -75,7 +77,6 @@ struct RosaryView: View {
         .onChange(of: setID) { oldValue, newValue in
             if oldValue != newValue, !savedState.contains("|\(newValue)|") { restart() }
         }
-        .accessibilityIdentifier("screen-rosary")
     }
 
     private func mysteryCard(_ mystery: Mystery, decade: Int) -> some View {
