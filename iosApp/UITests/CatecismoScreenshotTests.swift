@@ -96,6 +96,7 @@ final class CatecismoScreenshotTests: XCTestCase {
         capture("tools-04-menu")
         share.tap()
         require(app.buttons["Compartilhar"].firstMatch, "share-sheet")
+        XCTAssertTrue(app.buttons["Compartilhar"].firstMatch.isHittable, "The share button must be visible without scrolling")
         capture("tools-05-quote-image")
     }
 

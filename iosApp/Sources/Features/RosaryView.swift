@@ -153,7 +153,8 @@ struct RosaryView: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
-        .background(.bar)
+        // Same colour as the page: a material bar bleeds under the iPad sidebar.
+        .background(CatecismoTheme.canvas)
     }
 
     private var completion: some View {

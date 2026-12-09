@@ -66,7 +66,7 @@ struct ReaderView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
             .sheet(isPresented: $showsChapters) {
-                ChapterListView(guide: guide, selectedChapter: $selectedChapter)
+                ChapterListView(guide: guide, isWide: horizontalSizeClass == .regular, selectedChapter: $selectedChapter)
                     .environment(\.locale, locale)
             }
             .sheet(item: $sharedPassage) { passage in
@@ -527,6 +527,8 @@ private struct ChapterListView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     let guide: Guide
+    /// iPad: the half-height sheet would show only a handful of chapters.
+    let isWide: Bool
     @Binding var selectedChapter: Int
 
     var body: some View {
@@ -573,7 +575,7 @@ private struct ChapterListView: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents(isWide ? [.large] : [.medium, .large])
         .accessibilityIdentifier("chapter-list")
     }
 }

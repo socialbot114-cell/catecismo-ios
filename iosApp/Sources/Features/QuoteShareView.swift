@@ -17,22 +17,28 @@ struct QuoteShareView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
-                    QuoteCard(passage: passage)
-                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    if let image {
-                        ShareLink(item: image, preview: SharePreview(passage.source, image: image)) {
-                            Label("Compartilhar", systemImage: "square.and.arrow.up")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(PrimaryButtonStyle())
-                    }
-                }
-                .frame(maxWidth: 360)
-                .padding(18)
-                .frame(maxWidth: .infinity)
+                QuoteCard(passage: passage)
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .frame(maxWidth: 360)
+                    .padding(18)
+                    .frame(maxWidth: .infinity)
             }
             .background(CatecismoTheme.canvas.ignoresSafeArea())
+            // Pinned, so a long passage or a short iPad sheet never hides the button.
+            .safeAreaInset(edge: .bottom) {
+                if let image {
+                    ShareLink(item: image, preview: SharePreview(passage.source, image: image)) {
+                        Label("Compartilhar", systemImage: "square.and.arrow.up")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .frame(maxWidth: 360)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity)
+                    .background(CatecismoTheme.canvas)
+                }
+            }
             .navigationTitle(L10n.string("Compartilhar citação", locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
