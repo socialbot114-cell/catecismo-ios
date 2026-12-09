@@ -1,6 +1,6 @@
 # Kit de submissão — App Store Connect
 
-Versão em preparação: **2.0.0** (número de build em `iosApp/project.yml`).
+Versão submetida à App Review (2026-12-09): **2.0.0** (número de build em `iosApp/project.yml`).
 
 ## Informações do app
 

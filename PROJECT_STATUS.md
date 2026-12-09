@@ -2,7 +2,8 @@
 
 ## Versão em preparação
 
-- iOS: **2.0.0 (build 50)**, em preparação na branch `release/2.0.0`. Ainda não enviada ao TestFlight nem à App Review.
+- iOS: **2.0.0 (build 50)**, enviada à App Review em 2026-12-09, com liberação automática após a aprovação.
+  Capturas da loja (iPhone 6.9" e iPad 13") enviadas pelo `ios-submit.yml` (run de capturas 48229408944).
 - Versão de referência anterior: 1.2.2 (build 32).
 - Bundle ID: `br.com.CATECISMO.DAIGREJACAToLICA`.
 - O escopo de publicação é iOS. O versionamento Android permanece separado.
@@ -16,7 +17,7 @@
 - Referências entre parágrafos clicáveis; "Para hoje" na tela inicial; leitor com lista de capítulos, player fixo e citações compartilháveis como imagem.
 - Modo escuro, tela de Ajustes, barra de abas nativa e sequência de dias de leitura.
 
-## Pendências antes de publicar
+## Pendências de revisão (a publicação já foi submetida)
 
 - Revisão doutrinal/pastoral do conteúdo novo: traduções dos capítulos 3–6, perguntas de reflexão, textos das orações e meditações do Terço.
 - Revisar as correções do texto do Catecismo listadas em `tools/catecismo_corrections.json`.
