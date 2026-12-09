@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         device:
-          - name: iPhone 16 Pro Max
+          - name: iPhone 17 Pro Max
             slug: iphone
             family: iPhone
           - name: iPad Air 13-inch (M2)
