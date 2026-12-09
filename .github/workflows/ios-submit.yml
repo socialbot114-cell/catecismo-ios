@@ -12,9 +12,14 @@ on:
         description: Processed App Store Connect build number
         type: string
         required: true
+      screenshots_run_id:
+        description: Screenshots workflow run whose captures replace the store screenshots (empty keeps the current ones)
+        type: string
+        required: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   submit:
@@ -53,6 +58,19 @@ jobs:
           }))
           PY
 
+      - name: Prepare store screenshots
+        if: ${{ inputs.screenshots_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.screenshots_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          for device in iphone ipad; do
+            gh run download "$RUN_ID" --name "catecismo-ios-screenshots-$device" --dir "$RUNNER_TEMP/captures/$device"
+          done
+          python3 tools/prepare_store_screenshots.py "$RUNNER_TEMP/captures/iphone" "$RUNNER_TEMP/captures/ipad" "$RUNNER_TEMP/store-screenshots"
+
       - name: Submit processed build and metadata
         env:
           BUILD_NUMBER: ${{ inputs.build_number }}
@@ -67,10 +85,14 @@ jobs:
             --build_number "$BUILD_NUMBER"
             --metadata_path 'store-kit/metadata'
             --skip_binary_upload
-            --skip_screenshots
             --precheck_include_in_app_purchases false
             --force
             --submit_for_review
             --automatic_release
           )
+          if [[ -d "$RUNNER_TEMP/store-screenshots" ]]; then
+            args+=(--screenshots_path "$RUNNER_TEMP/store-screenshots" --overwrite_screenshots)
+          else
+            args+=(--skip_screenshots)
+          fi
           fastlane "${args[@]}"

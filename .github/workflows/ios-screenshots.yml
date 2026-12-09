@@ -17,7 +17,7 @@ jobs:
     strategy:
       matrix:
         device:
-          - name: iPhone 16
+          - name: iPhone 16 Pro Max
             slug: iphone
             family: iPhone
           - name: iPad Air 13-inch (M2)
@@ -38,6 +38,12 @@ jobs:
           SIMULATOR_FAMILY: ${{ matrix.device.family }}
           PREFERRED_SIMULATOR: ${{ matrix.device.name }}
         run: python3 tools/select_ios_simulator.py
+      - name: Clean status bar
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcrun simctl status_bar "$SIMULATOR_UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
       - name: Capture screenshots
         working-directory: iosApp
         env:

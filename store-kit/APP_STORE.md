@@ -49,4 +49,5 @@ Obrigado.
 ## Screenshots
 
 Gerados pelo workflow `Catecismo iOS Screenshots` (artefatos `catecismo-ios-screenshots-iphone` e `-ipad`).
-Escolher e dimensionar no App Store Connect antes de submeter; o workflow de release não envia screenshots.
+O workflow de release não envia screenshots. O `ios-submit.yml` os envia quando recebe `screenshots_run_id`
+(seleção em `tools/prepare_store_screenshots.py`), substituindo os da loja.
