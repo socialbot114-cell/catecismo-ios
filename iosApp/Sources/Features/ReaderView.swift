@@ -42,18 +42,6 @@ struct ReaderView: View {
     }
 
     var body: some View {
-        // iPad: the chapter list sits beside the text. A presentation modifier here broke navigation into the reader.
-        HStack(spacing: 0) {
-            readerColumn
-            if isWide && showsChapters {
-                Divider()
-                chapterList
-                    .frame(width: 340)
-            }
-        }
-    }
-
-    private var readerColumn: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -78,8 +66,7 @@ struct ReaderView: View {
             .navigationTitle(L10n.string("Leitura", locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
-            // iPhone: a sheet. iPad: a side panel that stays open while the reader moves between chapters.
-            .sheet(isPresented: chapterSheetBinding) { chapterList }
+            .sheet(isPresented: $showsChapters) { chapterList }
             .sheet(item: $sharedPassage) { passage in
                 QuoteShareView(passage: passage)
                     .environment(\.locale, locale)
@@ -137,18 +124,8 @@ struct ReaderView: View {
 
     // MARK: - Chapters
 
-    private var isWide: Bool { horizontalSizeClass == .regular }
-
-    private var chapterSheetBinding: Binding<Bool> {
-        Binding(get: { showsChapters && !isWide }, set: { showsChapters = $0 })
-    }
-
-    private var chapterPanelBinding: Binding<Bool> {
-        Binding(get: { showsChapters && isWide }, set: { showsChapters = $0 })
-    }
-
     private var chapterList: some View {
-        ChapterListView(guide: guide, isWide: isWide, selectedChapter: $selectedChapter) { showsChapters = false }
+        ChapterListView(guide: guide, isWide: horizontalSizeClass == .regular, selectedChapter: $selectedChapter) { showsChapters = false }
             .environment(\.locale, locale)
     }
 
@@ -554,7 +531,7 @@ private struct ChapterListView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.locale) private var locale
     let guide: Guide
-    /// iPad: the side panel stays open, so the reader can move between chapters without closing it.
+    /// iPad: the half-height sheet would show only a handful of chapters.
     let isWide: Bool
     @Binding var selectedChapter: Int
     let close: () -> Void
@@ -567,7 +544,7 @@ private struct ChapterListView: View {
                     ForEach(guide.chapters.indices, id: \.self) { index in
                         Button {
                             selectedChapter = index
-                            if !isWide { close() }
+                            close()
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: completed.contains(index) ? "checkmark.circle.fill" : "circle")
