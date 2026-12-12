@@ -125,6 +125,22 @@ final class DevotionTests: XCTestCase {
         XCTAssertEqual(steps.first?.prayerID, "sign-of-cross")
     }
 
+    func testEveryDecadeHasTenNumberedHailMarys() {
+        let steps = Rosary.steps()
+        for decade in 0..<Rosary.decades {
+            let beads = steps.filter { $0.decade == decade && $0.prayerID == "hail-mary" }
+            XCTAssertEqual(beads.compactMap(\.bead), Array(1...10), "decade \(decade + 1)")
+            XCTAssertTrue(beads.allSatisfy { $0.beadCount == 10 }, "decade \(decade + 1)")
+        }
+    }
+
+    func testDailyContentStaysTheSameDuringTheDay() {
+        // The day's paragraph must not change between morning and night.
+        let morning = day(7).addingTimeInterval(-5 * 3600)
+        let night = day(7).addingTimeInterval(11 * 3600)
+        XCTAssertEqual(Daily.paragraphNumber(on: morning, calendar: calendar), Daily.paragraphNumber(on: night, calendar: calendar))
+    }
+
     func testMysteriesFollowTheWeek() {
         // 7 December 2026 is a Monday.
         let expected = ["joyful", "sorrowful", "glorious", "luminous", "sorrowful", "joyful", "glorious"]

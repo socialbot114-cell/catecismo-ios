@@ -5,6 +5,7 @@ struct ReaderView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
     @StateObject private var speech = SpeechReader()
@@ -65,9 +66,11 @@ struct ReaderView: View {
             .navigationTitle(L10n.string("Leitura", locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
-            .sheet(isPresented: $showsChapters) {
-                ChapterListView(guide: guide, isWide: horizontalSizeClass == .regular, selectedChapter: $selectedChapter)
-                    .environment(\.locale, locale)
+            // iPhone: a sheet. iPad: a side panel that stays open while the reader moves between chapters.
+            .sheet(isPresented: chapterSheetBinding) { chapterList }
+            .inspector(isPresented: chapterPanelBinding) {
+                chapterList
+                    .inspectorColumnWidth(min: 300, ideal: 340, max: 420)
             }
             .sheet(item: $sharedPassage) { passage in
                 QuoteShareView(passage: passage)
@@ -109,7 +112,7 @@ struct ReaderView: View {
                 guard let request else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                     let destination = request.paragraph.map(paragraphScrollID) ?? Self.chapterTopID
-                    if request.animated {
+                    if request.animated && !reduceMotion {
                         withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(destination, anchor: .top) }
                     } else {
                         proxy.scrollTo(destination, anchor: .top)
@@ -122,6 +125,23 @@ struct ReaderView: View {
                 scrollRequest = ScrollRequest(paragraph: index, animated: true)
             }
         }
+    }
+
+    // MARK: - Chapters
+
+    private var isWide: Bool { horizontalSizeClass == .regular }
+
+    private var chapterSheetBinding: Binding<Bool> {
+        Binding(get: { showsChapters && !isWide }, set: { showsChapters = $0 })
+    }
+
+    private var chapterPanelBinding: Binding<Bool> {
+        Binding(get: { showsChapters && isWide }, set: { showsChapters = $0 })
+    }
+
+    private var chapterList: some View {
+        ChapterListView(guide: guide, isWide: isWide, selectedChapter: $selectedChapter) { showsChapters = false }
+            .environment(\.locale, locale)
     }
 
     // MARK: - Header
@@ -524,12 +544,12 @@ struct TrailingIconLabelStyle: LabelStyle {
 
 private struct ChapterListView: View {
     @EnvironmentObject private var library: LibraryViewModel
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     let guide: Guide
-    /// iPad: the half-height sheet would show only a handful of chapters.
+    /// iPad: the side panel stays open, so the reader can move between chapters without closing it.
     let isWide: Bool
     @Binding var selectedChapter: Int
+    let close: () -> Void
 
     var body: some View {
         let completed = library.completedChapters(for: guide)
@@ -539,7 +559,7 @@ private struct ChapterListView: View {
                     ForEach(guide.chapters.indices, id: \.self) { index in
                         Button {
                             selectedChapter = index
-                            dismiss()
+                            if !isWide { close() }
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: completed.contains(index) ? "checkmark.circle.fill" : "circle")
@@ -571,7 +591,7 @@ private struct ChapterListView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fechar") { dismiss() }
+                    Button("Fechar") { close() }
                 }
             }
         }
