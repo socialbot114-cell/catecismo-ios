@@ -42,6 +42,18 @@ struct ReaderView: View {
     }
 
     var body: some View {
+        // iPad: the chapter list sits beside the text. A presentation modifier here broke navigation into the reader.
+        HStack(spacing: 0) {
+            readerColumn
+            if isWide && showsChapters {
+                Divider()
+                chapterList
+                    .frame(width: 340)
+            }
+        }
+    }
+
+    private var readerColumn: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -67,9 +79,7 @@ struct ReaderView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
             // iPhone: a sheet. iPad: a side panel that stays open while the reader moves between chapters.
-            // iPhone: a sheet. iPad: a side panel that stays open while the reader moves between chapters.
             .sheet(isPresented: chapterSheetBinding) { chapterList }
-            .modifier(ChapterPanel(isPresented: $showsChapters, isWide: isWide, panel: chapterList))
             .sheet(item: $sharedPassage) { passage in
                 QuoteShareView(passage: passage)
                     .environment(\.locale, locale)
@@ -536,23 +546,6 @@ struct TrailingIconLabelStyle: LabelStyle {
         HStack(alignment: .firstTextBaseline, spacing: 5) {
             configuration.title
             configuration.icon.imageScale(.small)
-        }
-    }
-}
-
-/// The iPad side panel. Only iPad gets the inspector: on iPhone the modifier is not in the view tree at all.
-private struct ChapterPanel<Panel: View>: ViewModifier {
-    @Binding var isPresented: Bool
-    let isWide: Bool
-    let panel: Panel
-
-    @ViewBuilder func body(content: Content) -> some View {
-        if isWide {
-            content.inspector(isPresented: $isPresented) {
-                panel.inspectorColumnWidth(min: 300, ideal: 340, max: 420)
-            }
-        } else {
-            content
         }
     }
 }
