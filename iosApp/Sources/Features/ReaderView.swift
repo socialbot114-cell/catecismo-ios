@@ -67,11 +67,7 @@ struct ReaderView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
             // iPhone: a sheet. iPad: a side panel that stays open while the reader moves between chapters.
-            .sheet(isPresented: chapterSheetBinding) { chapterList }
-            .inspector(isPresented: chapterPanelBinding) {
-                chapterList
-                    .inspectorColumnWidth(min: 300, ideal: 340, max: 420)
-            }
+            .sheet(isPresented: $showsChapters) { chapterList }
             .sheet(item: $sharedPassage) { passage in
                 QuoteShareView(passage: passage)
                     .environment(\.locale, locale)
