@@ -2,6 +2,10 @@
 
 ## Versão em preparação
 
+- iOS **2.1.0 (build 51)**, em desenvolvimento na branch `release/2.1.0`, a partir de `main`. Ainda não enviada.
+  Escopo: lista de capítulos como painel lateral no iPad; animações que respeitam "Reduzir movimento"; testes do Terço e do dia.
+  Pendente: acessibilidade com VoiceOver em aparelho real, e textos de novidades nos 4 idiomas.
+
 - iOS: **2.0.0 (build 50)**, enviada à App Review em 2026-12-09, com liberação automática após a aprovação.
   Capturas da loja (iPhone 6.9" e iPad 13") enviadas pelo `ios-submit.yml` (run de capturas 48229408944).
 - Versão de referência anterior: 1.2.2 (build 32).
