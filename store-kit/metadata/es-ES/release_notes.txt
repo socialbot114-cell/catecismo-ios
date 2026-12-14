@@ -1,7 +1,3 @@
-Llega Catecismo 2.0.
+Llega Catecismo 2.1, con mejoras de accesibilidad.
 
-• Oraciones: 12 plegarias tradicionales y el Santo Rosario guiado, cuenta a cuenta.
-• Para hoy: una pregunta diaria para reflexionar.
-• Todas las guías están completas en español: seis capítulos cada una, con preguntas de reflexión.
-• Lector renovado, con lista de capítulos, reproductor de narración y citas para compartir como imagen.
-• Modo oscuro, ajustes y una búsqueda mejor.
+• Reducir movimiento: la lectura y el Santo Rosario respetan la opción Reducir movimiento de Ajustes en iPhone y iPad.

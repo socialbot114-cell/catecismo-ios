@@ -1,7 +1,3 @@
-Catechism 2.0 is here.
+Catechism 2.1 brings accessibility improvements.
 
-• Prayers: 12 traditional prayers and a guided Rosary, bead by bead.
-• For today: a daily question for reflection.
-• All guides are now complete in English: six chapters each, with reflection questions.
-• Redesigned reader with chapter list, narration player and quotes you can share as images.
-• Dark mode, settings and a better search.
+• Reduce Motion: reading and the Rosary respect the Reduce Motion setting on iPhone and iPad.

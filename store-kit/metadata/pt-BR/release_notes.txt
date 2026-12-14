@@ -1,8 +1,3 @@
-Catecismo 2.0 — a maior atualização até aqui.
+Catecismo 2.1 traz melhorias de acessibilidade.
 
-• Orações: 12 preces tradicionais e o Santo Terço guiado, conta por conta.
-• Para hoje: um parágrafo do Catecismo e uma pergunta para refletir a cada dia.
-• Guias completos em português, inglês, espanhol e francês, todos com seis capítulos e perguntas de reflexão.
-• Catecismo revisado: trechos que apareciam incompletos foram restaurados, os Credos e os Dez Mandamentos estão organizados e as referências entre parágrafos abrem com um toque.
-• Leitor renovado, com lista de capítulos, player de narração e citações compartilháveis como imagem.
-• Modo escuro, tela de ajustes e busca com palavras destacadas.
+• Reduzir movimento: a leitura e o Terço respeitam a opção Reduzir movimento dos Ajustes do iPhone e do iPad.
