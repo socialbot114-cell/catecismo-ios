@@ -223,7 +223,7 @@ final class LibraryViewModel: ObservableObject {
             .compactMapValues { value in value > 0 ? min(value, 1) : nil }
         completedChapters = decode([String: Set<Int>].self, Keys.completedChapters) ?? [:]
         favorites = Set(defaults.stringArray(forKey: Keys.favorites) ?? [])
-        quotes = decode([Quote].self, Keys.quotes) ?? []
+        quotes = decodeQuotes()
         positions = decode([String: ReadingPosition].self, Keys.positions) ?? [:]
         readingSeconds = max(defaults.double(forKey: Keys.readingSeconds), 0)
         readingDays = Set(defaults.stringArray(forKey: Keys.readingDays) ?? [])
@@ -232,6 +232,19 @@ final class LibraryViewModel: ObservableObject {
 
     private func decode<Value: Decodable>(_ type: Value.Type, _ key: String) -> Value? {
         defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
+    }
+
+    /// Decodes quotes one at a time: a single unreadable entry must not drop the whole list,
+    /// which the next save would then overwrite with an empty one.
+    private func decodeQuotes() -> [Quote] {
+        guard let data = defaults.data(forKey: Keys.quotes),
+              let items = (try? JSONSerialization.jsonObject(with: data)) as? [Any] else { return [] }
+        let decoder = JSONDecoder()
+        return items.compactMap { item in
+            guard JSONSerialization.isValidJSONObject(item),
+                  let itemData = try? JSONSerialization.data(withJSONObject: item) else { return nil }
+            return try? decoder.decode(Quote.self, from: itemData)
+        }
     }
 
     private func save() {

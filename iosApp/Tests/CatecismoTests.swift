@@ -394,6 +394,15 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertTrue(library.isFavorite("teste"))
     }
 
+    func testOneUnreadableQuoteKeepsTheOthers() {
+        let defaults = freshDefaults(#function)
+        defaults.set(Data(#"[{"id":"q1","guideID":"teste","text":"Uma frase","date":0},{"id":"q2","text":"sem guia"},7,{"id":"q3","guideID":"teste","text":"Outra frase","date":0}]"#.utf8), forKey: "catecismo.quotes")
+
+        let library = LibraryViewModel(defaults: defaults)
+        XCTAssertEqual(library.quotes.map(\.id), ["q1", "q3"])
+        XCTAssertTrue(library.hasQuote(guideID: "teste", text: "Outra frase"))
+    }
+
     func testLegacyProgressOutsideZeroToOneIsClamped() {
         let defaults = freshDefaults(#function)
         defaults.set(["teste": 4.0, "teste@en": -1.0], forKey: "catecismo.progress")
