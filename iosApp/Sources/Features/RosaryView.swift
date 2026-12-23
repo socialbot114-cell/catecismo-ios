@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -5,9 +6,11 @@ struct RosaryView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
     /// "day|mystery set|step", so an interrupted Rosary can be resumed on the same day.
     @AppStorage("catecismo.rosary") private var savedState = ""
+    @AppStorage(ReviewPrompt.versionKey) private var reviewPromptVersion = ""
     @State private var setID = Rosary.mysterySetID(on: Date())
     @State private var index = 0
     @State private var finished = false
@@ -183,6 +186,7 @@ struct RosaryView: View {
             finished = true
             savedState = ""
             library.markActiveDay()
+            ReviewPrompt.requestIfAppropriate(lastVersion: $reviewPromptVersion) { requestReview() }
             return
         }
         index = max(next, 0)

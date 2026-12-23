@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -7,7 +8,9 @@ struct ReaderView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
+    @AppStorage(ReviewPrompt.versionKey) private var reviewPromptVersion = ""
     @StateObject private var speech = SpeechReader()
     @State private var selectedChapter = 0
     @State private var visibleParagraphs: Set<Int> = []
@@ -298,6 +301,16 @@ struct ReaderView: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier(number.map { "catechism-paragraph-\($0)" } ?? "reader-paragraph-\(selectedChapter)-\(offset)")
+            // The same actions as the paragraph menu, so VoiceOver users find them in the Actions rotor.
+            .accessibilityAction(named: Text(isQuoted ? "Remover citação" : "Salvar como citação")) {
+                if isQuoted {
+                    library.removeQuote(guideID: guide.id, text: paragraph)
+                } else {
+                    saveQuote(paragraph, offset: offset)
+                }
+            }
+            .accessibilityAction(named: Text("Compartilhar como imagem")) { sharedPassage = passage }
+            .accessibilityAction(named: Text("Copiar")) { UIPasteboard.general.string = passage.plainText }
 
         return VStack(alignment: .leading, spacing: 10) {
             if let number {
@@ -336,11 +349,7 @@ struct ReaderView: View {
                     Label("Remover citação", systemImage: "bookmark.slash")
                 }
             } else {
-                Button {
-                    if library.addQuote(guideID: guide.id, text: paragraph, chapterIndex: selectedChapter, paragraphIndex: offset) {
-                        quoteSavedCount += 1
-                    }
-                } label: {
+                Button { saveQuote(paragraph, offset: offset) } label: {
                     Label("Salvar como citação", systemImage: "bookmark")
                 }
             }
@@ -363,6 +372,13 @@ struct ReaderView: View {
         .accessibilityLabel(Text(isQuoted ? "Citação salva" : "Ações do parágrafo"))
         .accessibilityHint(Text(verbatim: String(passage.text.prefix(80))))
         .accessibilityIdentifier("paragraph-actions")
+    }
+
+    /// Shared by the paragraph menu and its VoiceOver action.
+    private func saveQuote(_ paragraph: String, offset: Int) {
+        if library.addQuote(guideID: guide.id, text: paragraph, chapterIndex: selectedChapter, paragraphIndex: offset) {
+            quoteSavedCount += 1
+        }
     }
 
     private func reflection(_ questions: [String]) -> some View {
@@ -483,6 +499,10 @@ struct ReaderView: View {
             selectedChapter += 1
         } else if library.completion(for: guide) >= 1 {
             showsGuideCompleted = true
+        }
+        // Skipped when the completion alert is shown, so the two prompts never compete.
+        if !showsGuideCompleted, library.streak() >= ReviewPrompt.streakDays {
+            ReviewPrompt.requestIfAppropriate(lastVersion: $reviewPromptVersion) { requestReview() }
         }
     }
 
