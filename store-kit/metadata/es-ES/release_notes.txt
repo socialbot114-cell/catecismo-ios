@@ -1,3 +1,5 @@
-Llega Catecismo 2.1, con mejoras de accesibilidad.
+Llega Catecismo 2.1.1, con mejoras de accesibilidad y fiabilidad.
 
-• Reducir movimiento: la lectura y el Santo Rosario respetan la opción Reducir movimiento de Ajustes en iPhone y iPad.
+• VoiceOver: cada párrafo ofrece acciones para guardarlo como cita, compartirlo como imagen y copiarlo.
+• Texto grande: la pantalla de inicio se adapta mejor a los tamaños de texto más grandes.
+• Tus citas están más protegidas: un registro dañado ya no borra las demás.

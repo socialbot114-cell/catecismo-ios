@@ -2,10 +2,19 @@
 
 ## Versão em preparação
 
-- iOS **2.1.0 (build 51)**, em desenvolvimento na branch `release/2.1.0`, a partir de `main`. Ainda não enviada.
-  Escopo entregue: animações que respeitam "Reduzir movimento"; testes do Terço e do conteúdo do dia.
+- iOS **2.1.1 (build 52)**, na branch `release/2.1.1`, a partir de `release/2.1.0`. Ainda não enviada ao TestFlight.
+  Feita por 6 agentes em paralelo a partir do `PLANO_DE_MELHORIA.md` (itens 3, 5, 6, 9, 11, 12, 13, 18, 20, 38, 40).
+  App: pedido de avaliação (Terço concluído ou 7 dias seguidos, uma vez por versão, desligado nos testes); ações do VoiceOver nos parágrafos (salvar/remover citação, compartilhar como imagem, copiar); botão "Explorar a biblioteca" quebra linha em textos grandes.
+  Correção: uma citação salva corrompida descartava a lista inteira, e o próximo salvamento apagava todas. Agora só a entrada ilegível é ignorada.
+  Testes: restauração e corrupção dos dados do usuário, sequência de dias com horário de verão, ajustes de narração; teste de interface com o maior tamanho de texto.
+  CI: Ruby 3.4 e fastlane via `Gemfile`/`bundle exec`; simulador iPhone 17 Pro; novo `ios-status.yml` (só leitura) com versões e builds do App Store Connect. Ele só pode ser disparado depois de estar na `main`.
+  Site: páginas em pt/en/es/fr com os recursos da 2.x.
+  Notas de versão da 2.1.1 escritas nos 4 idiomas.
+  Pendente: teste no aparelho, TestFlight e integrar à `main`.
+
+- iOS **2.1.0 (build 51)**, enviada à App Review em 2026-12-15, com liberação automática após a aprovação.
+  Entregue: animações que respeitam "Reduzir movimento"; testes do Terço e do conteúdo do dia.
   Adiado: painel lateral de capítulos no iPad. Tentativas com `.inspector` quebraram a navegação para o leitor no CI; a lista continua em folha, como na 2.0.0.
-  Pendente: acessibilidade com VoiceOver em aparelho real, textos de novidades nos 4 idiomas e envio ao TestFlight (só com confirmação).
 
 - iOS: **2.0.0 (build 50)**, enviada à App Review em 2026-12-09, com liberação automática após a aprovação.
   Capturas da loja (iPhone 6.9" e iPad 13") enviadas pelo `ios-submit.yml` (run de capturas 48229408944).

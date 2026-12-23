@@ -4,6 +4,13 @@ Situação em 22/12/2026: a versão 2.1.0 (build 51) foi enviada à revisão da 
 
 Os 40 itens abaixo saíram da leitura do código, dos workflows e das pendências registradas em `PROJECT_STATUS.md`.
 
+**Progresso (23/12/2026, branch `release/2.1.1`)**
+
+- Feitos: 3, 5, 6, 9, 12, 13, 18, 20, 38, 40.
+- Feito, aguardando confirmação: 11 (o teste passou, mas a instabilidade só se confirma resolvida após várias execuções verdes).
+- Achado extra corrigido: uma citação corrompida apagava todas as citações salvas.
+- Novos itens encontrados: as chaves de dia usam o calendário atual do aparelho, então trocar para calendário budista ou japonês quebra a sequência. Também, um único item corrompido nas posições de leitura ou nos capítulos concluídos ainda descarta o campo inteiro.
+
 **Como ler cada item**
 
 - **Prioridade:** Alta (fazer antes da próxima versão), Média (próximas versões), Baixa (quando houver espaço).
