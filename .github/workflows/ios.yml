@@ -32,7 +32,7 @@ jobs:
         id: simulator
         env:
           SIMULATOR_FAMILY: iPhone
-          PREFERRED_SIMULATOR: iPhone 16
+          PREFERRED_SIMULATOR: iPhone 17 Pro
         run: python3 tools/select_ios_simulator.py
       - name: Test
         working-directory: iosApp
