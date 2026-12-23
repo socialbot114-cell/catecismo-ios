@@ -3,23 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Informações, suporte e privacidade do aplicativo Catecismo.">
+  <meta name="description" content="Catecismo da Igreja Católica para iPhone e iPad: leitura offline, orações, Santo Terço guiado e guias de formação cristã.">
+  <link rel="alternate" hreflang="pt-BR" href="https://socialbot114-cell.github.io/catecismo-ios/index.html">
+  <link rel="alternate" hreflang="en" href="https://socialbot114-cell.github.io/catecismo-ios/en/index.html">
+  <link rel="alternate" hreflang="es" href="https://socialbot114-cell.github.io/catecismo-ios/es/index.html">
+  <link rel="alternate" hreflang="fr" href="https://socialbot114-cell.github.io/catecismo-ios/fr/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://socialbot114-cell.github.io/catecismo-ios/index.html">
   <title>Catecismo da Igreja Católica</title>
   <style>
     :root { color-scheme: light; font: 18px/1.65 system-ui, sans-serif; color: #30231d; background: #fcfaf7; }
-    body { max-width: 760px; margin: 40px auto; padding: 0 22px 48px; }
+    body { max-width: 760px; margin: 40px auto; padding: 0 22px 48px; overflow-wrap: break-word; }
     a { color: #7a3f25; }
     header { border-bottom: 1px solid #dbc9bb; margin-bottom: 28px; padding-bottom: 18px; }
     nav { display: flex; flex-wrap: wrap; gap: 18px; margin: 20px 0 8px; }
+    .langs { gap: 8px 16px; margin: 0 0 18px; font-size: 0.95rem; }
+    .langs a[aria-current="page"] { color: #30231d; font-weight: 700; text-decoration: none; }
     h1, h2 { line-height: 1.2; }
     h1 { font-size: clamp(2rem, 7vw, 3rem); }
     section { background: #f7f0e9; padding: 20px; border-radius: 14px; margin: 18px 0; }
+    section ul { margin: 0; padding-left: 1.2em; }
+    section li { margin: 10px 0; }
   </style>
 </head>
 <body>
   <header>
+    <nav class="langs" aria-label="Idioma">
+      <a href="index.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a>
+      <a href="en/index.html" lang="en" hreflang="en">English</a>
+      <a href="es/index.html" lang="es" hreflang="es">Español</a>
+      <a href="fr/index.html" lang="fr" hreflang="fr">Français</a>
+    </nav>
     <h1>Catecismo da Igreja Católica</h1>
-    <p>Leitura offline do texto em português e guias de formação cristã.</p>
+    <p>Leitura offline do texto em português, orações, Santo Terço guiado e guias de formação cristã em quatro idiomas.</p>
     <nav aria-label="Navegação principal">
       <a href="index.html" aria-current="page">Início</a>
       <a href="support.html">Suporte</a>
@@ -29,12 +44,26 @@
   <main>
     <section>
       <h2>Sobre o aplicativo</h2>
-      <p>O Catecismo reúne o texto em português organizado em quatro partes (§§1–2865) e oito guias autorais para leitura offline. Inclui busca local, navegação por seções, favoritos, progresso e narração usando a voz do sistema.</p>
+      <p>O Catecismo é um aplicativo para iPhone e iPad. Ele reúne o texto do Catecismo da Igreja Católica, orações tradicionais, o Santo Terço guiado e guias de formação cristã com perguntas para reflexão. Está disponível em português, inglês, espanhol e francês, e todo o conteúdo funciona sem internet.</p>
+      <p>Sem conta, anúncios ou rastreamento: seus dados ficam no aparelho.</p>
+    </section>
+    <section>
+      <h2>O que você encontra no aplicativo</h2>
+      <ul>
+        <li><strong>Catecismo completo em português:</strong> parágrafos 1 a 2865, em quatro partes, com busca por palavra, tema ou número do parágrafo e referências entre parágrafos com um toque.</li>
+        <li><strong>Guias de fé:</strong> nove guias autorais com perguntas para reflexão, em português, inglês, espanhol e francês.</li>
+        <li><strong>Orações e Santo Terço:</strong> 12 orações tradicionais, do Pai-Nosso ao Ângelus, e o Terço guiado, conta por conta, com os mistérios do dia.</li>
+        <li><strong>Para hoje:</strong> um parágrafo do Catecismo e uma pergunta para reflexão, diferentes a cada dia.</li>
+        <li><strong>Narração:</strong> leitura em voz alta com as vozes do sistema e controles na tela bloqueada.</li>
+        <li><strong>Citações:</strong> salve trechos e compartilhe-os como imagem.</li>
+        <li><strong>Favoritos e progresso:</strong> favoritos, citações e progresso de leitura ficam guardados no aparelho.</li>
+        <li><strong>Leitura confortável:</strong> modo claro e escuro, tamanho do texto ajustável e respeito à opção Reduzir movimento dos Ajustes do iPhone e do iPad.</li>
+      </ul>
     </section>
     <section>
       <h2>Conteúdo e atribuição</h2>
-      <p>O texto do Catecismo foi transcrito da edição em português consultada no PDF da Diocese de Miracema e é atribuído à Libreria Editrice Vaticana. A redistribuição integral para este projeto foi autorizada formalmente, conforme confirmação do responsável pelo projeto.</p>
-      <p>O aplicativo é independente e não oficial. Não exige conta nem conexão com a internet para consultar os textos incluídos.</p>
+      <p>O texto do Catecismo está disponível apenas em português. Ele foi transcrito da edição em português consultada no PDF da Diocese de Miracema e é atribuído à Libreria Editrice Vaticana. A redistribuição integral para este projeto foi autorizada formalmente, conforme confirmação do responsável pelo projeto.</p>
+      <p>O aplicativo é independente e não oficial: não é uma publicação oficial da Santa Sé. Não exige conta nem conexão com a internet para consultar os textos incluídos.</p>
     </section>
     <p>Para dúvidas, consulte o <a href="support.html">suporte</a> ou leia a <a href="privacy.html">política de privacidade</a>.</p>
   </main>
