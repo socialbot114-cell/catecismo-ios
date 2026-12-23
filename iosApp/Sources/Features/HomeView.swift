@@ -104,7 +104,9 @@ struct HomeView: View {
             Button(action: onOpenLibrary) {
                 Label("Explorar a biblioteca", systemImage: "arrow.right")
                     .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
+                    // Two lines at accessibility text sizes instead of truncating "Explorar a bib…".
+                    .lineLimit(1...2)
+                    .multilineTextAlignment(.leading)
                     .minimumScaleFactor(0.8)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 11)

@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -5,8 +6,11 @@ struct ReaderView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
+    @AppStorage(ReviewPrompt.versionKey) private var reviewPromptVersion = ""
     @StateObject private var speech = SpeechReader()
     @State private var selectedChapter = 0
     @State private var visibleParagraphs: Set<Int> = []
@@ -65,10 +69,7 @@ struct ReaderView: View {
             .navigationTitle(L10n.string("Leitura", locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { readerToolbar }
-            .sheet(isPresented: $showsChapters) {
-                ChapterListView(guide: guide, isWide: horizontalSizeClass == .regular, selectedChapter: $selectedChapter)
-                    .environment(\.locale, locale)
-            }
+            .sheet(isPresented: $showsChapters) { chapterList }
             .sheet(item: $sharedPassage) { passage in
                 QuoteShareView(passage: passage)
                     .environment(\.locale, locale)
@@ -109,7 +110,7 @@ struct ReaderView: View {
                 guard let request else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                     let destination = request.paragraph.map(paragraphScrollID) ?? Self.chapterTopID
-                    if request.animated {
+                    if request.animated && !reduceMotion {
                         withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(destination, anchor: .top) }
                     } else {
                         proxy.scrollTo(destination, anchor: .top)
@@ -122,6 +123,13 @@ struct ReaderView: View {
                 scrollRequest = ScrollRequest(paragraph: index, animated: true)
             }
         }
+    }
+
+    // MARK: - Chapters
+
+    private var chapterList: some View {
+        ChapterListView(guide: guide, isWide: horizontalSizeClass == .regular, selectedChapter: $selectedChapter) { showsChapters = false }
+            .environment(\.locale, locale)
     }
 
     // MARK: - Header
@@ -293,6 +301,16 @@ struct ReaderView: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier(number.map { "catechism-paragraph-\($0)" } ?? "reader-paragraph-\(selectedChapter)-\(offset)")
+            // The same actions as the paragraph menu, so VoiceOver users find them in the Actions rotor.
+            .accessibilityAction(named: Text(isQuoted ? "Remover citação" : "Salvar como citação")) {
+                if isQuoted {
+                    library.removeQuote(guideID: guide.id, text: paragraph)
+                } else {
+                    saveQuote(paragraph, offset: offset)
+                }
+            }
+            .accessibilityAction(named: Text("Compartilhar como imagem")) { sharedPassage = passage }
+            .accessibilityAction(named: Text("Copiar")) { UIPasteboard.general.string = passage.plainText }
 
         return VStack(alignment: .leading, spacing: 10) {
             if let number {
@@ -331,11 +349,7 @@ struct ReaderView: View {
                     Label("Remover citação", systemImage: "bookmark.slash")
                 }
             } else {
-                Button {
-                    if library.addQuote(guideID: guide.id, text: paragraph, chapterIndex: selectedChapter, paragraphIndex: offset) {
-                        quoteSavedCount += 1
-                    }
-                } label: {
+                Button { saveQuote(paragraph, offset: offset) } label: {
                     Label("Salvar como citação", systemImage: "bookmark")
                 }
             }
@@ -358,6 +372,13 @@ struct ReaderView: View {
         .accessibilityLabel(Text(isQuoted ? "Citação salva" : "Ações do parágrafo"))
         .accessibilityHint(Text(verbatim: String(passage.text.prefix(80))))
         .accessibilityIdentifier("paragraph-actions")
+    }
+
+    /// Shared by the paragraph menu and its VoiceOver action.
+    private func saveQuote(_ paragraph: String, offset: Int) {
+        if library.addQuote(guideID: guide.id, text: paragraph, chapterIndex: selectedChapter, paragraphIndex: offset) {
+            quoteSavedCount += 1
+        }
     }
 
     private func reflection(_ questions: [String]) -> some View {
@@ -479,6 +500,10 @@ struct ReaderView: View {
         } else if library.completion(for: guide) >= 1 {
             showsGuideCompleted = true
         }
+        // Skipped when the completion alert is shown, so the two prompts never compete.
+        if !showsGuideCompleted, library.streak() >= ReviewPrompt.streakDays {
+            ReviewPrompt.requestIfAppropriate(lastVersion: $reviewPromptVersion) { requestReview() }
+        }
     }
 
     private func source(number: Int?) -> String {
@@ -524,12 +549,12 @@ struct TrailingIconLabelStyle: LabelStyle {
 
 private struct ChapterListView: View {
     @EnvironmentObject private var library: LibraryViewModel
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     let guide: Guide
     /// iPad: the half-height sheet would show only a handful of chapters.
     let isWide: Bool
     @Binding var selectedChapter: Int
+    let close: () -> Void
 
     var body: some View {
         let completed = library.completedChapters(for: guide)
@@ -539,7 +564,7 @@ private struct ChapterListView: View {
                     ForEach(guide.chapters.indices, id: \.self) { index in
                         Button {
                             selectedChapter = index
-                            dismiss()
+                            close()
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: completed.contains(index) ? "checkmark.circle.fill" : "circle")
@@ -571,7 +596,7 @@ private struct ChapterListView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fechar") { dismiss() }
+                    Button("Fechar") { close() }
                 }
             }
         }

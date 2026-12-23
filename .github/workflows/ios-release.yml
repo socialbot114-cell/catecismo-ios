@@ -54,7 +54,7 @@ jobs:
         id: simulator
         env:
           SIMULATOR_FAMILY: iPhone
-          PREFERRED_SIMULATOR: iPhone 16
+          PREFERRED_SIMULATOR: iPhone 17 Pro
         run: python3 tools/select_ios_simulator.py
 
       - name: Run XCTest
@@ -193,10 +193,8 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
-
-      - name: Install Fastlane
-        run: gem install fastlane --no-document
+          ruby-version: '3.4'
+          bundler-cache: true
 
       - name: Upload build, metadata, and submit for App Review
         env:
@@ -218,4 +216,4 @@ jobs:
           if [[ "$SUBMIT_FOR_REVIEW" == 'true' ]]; then
             args+=(--submit_for_review --automatic_release)
           fi
-          fastlane "${args[@]}"
+          bundle exec fastlane "${args[@]}"

@@ -1,7 +1,5 @@
-Catéchisme 2.0 est là.
+Catéchisme 2.1.1 apporte des améliorations d'accessibilité et de fiabilité.
 
-• Prières : 12 prières traditionnelles et le Rosaire guidé, grain après grain.
-• Pour aujourd’hui : une question quotidienne pour réfléchir.
-• Tous les guides sont désormais complets en français : six chapitres chacun, avec des questions.
-• Lecteur repensé : liste des chapitres, lecture audio et citations à partager en image.
-• Mode sombre, réglages et une meilleure recherche.
+• VoiceOver : chaque paragraphe propose des actions pour l'enregistrer comme citation, le partager en image et le copier.
+• Grands textes : l'écran d'accueil s'adapte mieux aux plus grandes tailles de texte.
+• Vos citations sont mieux protégées : une entrée endommagée n'efface plus les autres.

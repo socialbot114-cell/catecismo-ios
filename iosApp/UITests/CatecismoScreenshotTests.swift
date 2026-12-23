@@ -51,11 +51,43 @@ final class CatecismoScreenshotTests: XCTestCase {
         waitForScreen("screen-home")
         capture("dark-home")
         selectSection("library", portuguese)
+        waitForScreen("screen-library")
         openGuide("o-dom-da-fe")
         capture("dark-reader")
         launch(portuguese, appearance: "dark")
         selectSection("prayers", portuguese)
+        waitForScreen("screen-prayers")
         capture("dark-prayers")
+    }
+
+    /// Largest accessibility text size: the main screens must still show their controls, and the rosary button must be reachable.
+    func testAccessibilityTextSize() {
+        let portuguese = LocaleCase.all[0]
+        let largestText = "UICTContentSizeCategoryAccessibilityXXXL"
+        launch(portuguese, contentSize: largestText)
+        waitForScreen("screen-home")
+        require(app.staticTexts[portuguese.homeHeading].firstMatch, "a11y-home")
+        capture("a11y-home")
+
+        selectSection("library", portuguese)
+        waitForScreen("screen-library")
+        capture("a11y-library")
+        openGuide("o-dom-da-fe")
+        require(app.staticTexts[portuguese.guideTitle].firstMatch, "a11y-reader")
+        capture("a11y-reader")
+
+        launch(portuguese, contentSize: largestText)
+        selectSection("prayers", portuguese)
+        waitForScreen("screen-prayers")
+        let rosary = app.buttons["prayers-rosary"].firstMatch
+        scrollDown(until: rosary)
+        capture("a11y-prayers")
+        rosary.tap()
+        let next = app.buttons["rosary-next"].firstMatch
+        require(next, "a11y-rosary")
+        scrollDown(until: next)
+        XCTAssertTrue(next.isHittable, "rosary-next must stay reachable at the largest text size")
+        capture("a11y-rosary")
     }
 
     /// Narration, cross references and sharing a passage as a picture.
@@ -163,20 +195,24 @@ final class CatecismoScreenshotTests: XCTestCase {
         capture("\(locale.slug)-11-settings")
     }
 
-    private func launch(_ locale: LocaleCase, appearance: String = "light") {
-        launch(language: locale.language, deviceLanguage: locale.language, deviceLocale: locale.appleLocale, appearance: appearance)
+    private func launch(_ locale: LocaleCase, appearance: String = "light", contentSize: String? = nil) {
+        launch(language: locale.language, deviceLanguage: locale.language, deviceLocale: locale.appleLocale, appearance: appearance, contentSize: contentSize)
     }
 
-    private func launch(language: String, deviceLanguage: String, deviceLocale: String, appearance: String = "light") {
+    private func launch(language: String, deviceLanguage: String, deviceLocale: String, appearance: String = "light", contentSize: String? = nil) {
         continueAfterFailure = false
         app.terminate()
         app.launchArguments = [
             "-catecismo.language", language,
             "-catecismo.appearance", appearance,
             "-catecismo.rosary", "",
+            "-catecismo.disableReviewPrompt", "YES",
             "-AppleLanguages", "(\(deviceLanguage))",
             "-AppleLocale", deviceLocale,
         ]
+        if let contentSize = contentSize {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", contentSize]
+        }
         app.launch()
     }
 
@@ -193,7 +229,8 @@ final class CatecismoScreenshotTests: XCTestCase {
 
     private func openGuide(_ id: String) {
         let card = app.buttons["guide-card-\(id)"].firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 10), "Missing guide card: \(id)")
+        // The cards come from a lazy grid that can fill in late on a busy simulator; scrollDown then brings the card into view.
+        XCTAssertTrue(card.waitForExistence(timeout: 30), "Missing guide card: \(id)")
         scrollDown(until: card)
         card.tap()
         waitForScreen("screen-reader")

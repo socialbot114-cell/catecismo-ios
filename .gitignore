@@ -29,3 +29,6 @@ __pycache__/
 .env.*
 !.env.example
 iosApp/*.xcodeproj/
+
+# Claude Code agent worktrees
+.claude/worktrees/

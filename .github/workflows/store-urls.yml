@@ -25,10 +25,8 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
-
-      - name: Install Fastlane
-        run: gem install fastlane --no-document
+          ruby-version: '3.4'
+          bundler-cache: true
 
       - name: Prepare App Store Connect API key
         env:
@@ -50,4 +48,4 @@ jobs:
           PY
 
       - name: Update live listing URLs only
-        run: ruby tools/update_app_store_urls.rb "$RUNNER_TEMP/app-store-connect-api-key.json"
+        run: bundle exec ruby tools/update_app_store_urls.rb "$RUNNER_TEMP/app-store-connect-api-key.json"

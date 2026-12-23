@@ -34,10 +34,8 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
-
-      - name: Install Fastlane
-        run: gem install fastlane --no-document
+          ruby-version: '3.4'
+          bundler-cache: true
 
       - name: Prepare App Store Connect API key
         env:
@@ -95,4 +93,4 @@ jobs:
           else
             args+=(--skip_screenshots)
           fi
-          fastlane "${args[@]}"
+          bundle exec fastlane "${args[@]}"
