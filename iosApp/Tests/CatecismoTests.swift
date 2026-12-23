@@ -216,6 +216,68 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertEqual(library.streak(on: today), 4)
     }
 
+    func testStreakCrossesSpringForwardInNewYork() {
+        // On 8 March 2026 New York clocks jump from 02:00 to 03:00, so that day is 23 hours long.
+        let calendar = newYork
+        let defaults = freshDefaults(#function)
+        defaults.set(["2026-03-06", "2026-03-07", "2026-03-08", "2026-03-09"], forKey: "catecismo.readingDays")
+        let library = LibraryViewModel(defaults: defaults)
+
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 3, 8), calendar: calendar), 3)
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 3, 9, hour: 0, minute: 30), calendar: calendar), 4)
+        // Nothing is read yet today, so the streak counts from yesterday.
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 3, 10), calendar: calendar), 4)
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 3, 11), calendar: calendar), 0)
+    }
+
+    func testStreakCrossesFallBackInNewYork() {
+        // On 1 November 2026 New York clocks go back from 02:00 to 01:00, so that day is 25 hours long.
+        let calendar = newYork
+        let defaults = freshDefaults(#function)
+        defaults.set(["2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01"], forKey: "catecismo.readingDays")
+        let library = LibraryViewModel(defaults: defaults)
+
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 11, 1), calendar: calendar), 4)
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 11, 2), calendar: calendar), 4)
+        XCTAssertEqual(library.streak(on: localDate(calendar, 2026, 11, 3), calendar: calendar), 0)
+    }
+
+    func testDayKeyUsesLocalDayAroundDaylightSavingChanges() {
+        let calendar = newYork
+        XCTAssertEqual(LibraryViewModel.dayKey(localDate(calendar, 2026, 3, 8, hour: 0, minute: 30), calendar: calendar), "2026-03-08")
+        XCTAssertEqual(LibraryViewModel.dayKey(localDate(calendar, 2026, 3, 8, hour: 23, minute: 59), calendar: calendar), "2026-03-08")
+        XCTAssertEqual(LibraryViewModel.dayKey(localDate(calendar, 2026, 11, 1, hour: 23, minute: 59), calendar: calendar), "2026-11-01")
+    }
+
+    func testLateEveningAndEarlyMorningAreDifferentLocalDays() {
+        let calendar = newYork
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let lateSunday = localDate(calendar, 2026, 6, 14, hour: 23, minute: 59)
+        let earlyMonday = localDate(calendar, 2026, 6, 15, hour: 0, minute: 1)
+
+        XCTAssertEqual(calendar.dateComponents([.minute], from: lateSunday, to: earlyMonday).minute, 2)
+        XCTAssertEqual(LibraryViewModel.dayKey(lateSunday, calendar: calendar), "2026-06-14")
+        XCTAssertEqual(LibraryViewModel.dayKey(earlyMonday, calendar: calendar), "2026-06-15")
+        // In UTC both moments fall on 15 June, so the store must key days by local date.
+        XCTAssertEqual(LibraryViewModel.dayKey(lateSunday, calendar: utc), LibraryViewModel.dayKey(earlyMonday, calendar: utc))
+    }
+
+    func testTwoActivitiesOnTheSameDayCountOnce() {
+        let library = LibraryViewModel(defaults: freshDefaults(#function))
+        let calendar = Calendar.current
+        let startOfToday = calendar.startOfDay(for: Date())
+        let morning = calendar.date(byAdding: .hour, value: 9, to: startOfToday)!
+        let evening = calendar.date(byAdding: .hour, value: 21, to: startOfToday)!
+
+        library.markActiveDay(morning)
+        library.completeChapter(at: 0, in: makeGuide(chapterCount: 3), on: evening)
+        library.addReadingTime(120, on: evening)
+
+        XCTAssertEqual(library.readingDays.count, 1)
+        XCTAssertEqual(library.streak(on: evening), 1)
+    }
+
     func testReadingPositionPersistsAndIsClamped() {
         let defaults = freshDefaults(#function)
         let guide = makeGuide(chapterCount: 3)
@@ -273,6 +335,84 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertEqual(library.guides.count, 13)
         XCTAssertEqual(library.prayerBook.prayers.count, 12)
         XCTAssertEqual(library.location(ofParagraph: 2217)?.guide.id, "catecismo-parte-3")
+    }
+
+    func testRelaunchRestoresUserDataWrittenInStoredFormat() {
+        let defaults = freshDefaults(#function)
+        let guide = makeGuide(chapterCount: 4)
+        defaults.set(Data(#"{"teste":[0,2]}"#.utf8), forKey: "catecismo.completedChapters")
+        defaults.set(["teste"], forKey: "catecismo.favorites")
+        defaults.set(Data(#"[{"id":"q1","guideID":"teste","text":"Uma frase","date":0,"chapterIndex":1,"paragraphIndex":0}]"#.utf8), forKey: "catecismo.quotes")
+        defaults.set(Data(#"{"teste":{"chapter":2,"paragraph":0}}"#.utf8), forKey: "catecismo.positions")
+        defaults.set(180.0, forKey: "catecismo.readingSeconds")
+        defaults.set(["2026-12-20", "2026-12-21"], forKey: "catecismo.readingDays")
+        defaults.set("teste", forKey: "catecismo.lastRead")
+
+        let library = LibraryViewModel(defaults: defaults)
+        XCTAssertEqual(library.completedChapters(for: guide), [0, 2])
+        XCTAssertEqual(library.completion(for: guide), 0.5)
+        XCTAssertTrue(library.isFavorite("teste"))
+        XCTAssertEqual(library.quotes.map(\.id), ["q1"])
+        XCTAssertTrue(library.hasQuote(guideID: "teste", text: "Uma frase"))
+        XCTAssertEqual(library.position(for: guide), ReadingPosition(chapter: 2, paragraph: 0))
+        XCTAssertEqual(library.readingMinutes, 3)
+        XCTAssertEqual(library.readingDays, ["2026-12-20", "2026-12-21"])
+        XCTAssertEqual(library.lastReadKey, "teste")
+    }
+
+    func testFirstLaunchHasNoUserData() {
+        let library = LibraryViewModel(defaults: freshDefaults(#function))
+        XCTAssertTrue(library.favorites.isEmpty)
+        XCTAssertTrue(library.quotes.isEmpty)
+        XCTAssertTrue(library.positions.isEmpty)
+        XCTAssertTrue(library.readingDays.isEmpty)
+        XCTAssertNil(library.lastReadKey)
+        XCTAssertNil(library.continueReadingGuide)
+        XCTAssertEqual(library.startedGuideCount, 0)
+        XCTAssertEqual(library.readingMinutes, 0)
+    }
+
+    /// Bad data under one key must neither crash nor stop the other keys from loading.
+    func testCorruptUserDataFallsBackFieldByField() {
+        let defaults = freshDefaults(#function)
+        defaults.set(Data([0xFF, 0x00, 0x7B, 0x80]), forKey: "catecismo.completedChapters")
+        defaults.set(Data(#"{"quotes":[]}"#.utf8), forKey: "catecismo.quotes")
+        defaults.set(Data(#"["teste"]"#.utf8), forKey: "catecismo.positions")
+        defaults.set("2026-12-21", forKey: "catecismo.readingDays")
+        defaults.set("oops", forKey: "catecismo.progress")
+        defaults.set(-300.0, forKey: "catecismo.readingSeconds")
+        defaults.set(["teste"], forKey: "catecismo.favorites")
+
+        let library = LibraryViewModel(defaults: defaults)
+        XCTAssertTrue(library.completedChapters.isEmpty)
+        XCTAssertTrue(library.completedChapters(for: makeGuide(chapterCount: 6)).isEmpty)
+        XCTAssertTrue(library.quotes.isEmpty)
+        XCTAssertTrue(library.positions.isEmpty)
+        XCTAssertTrue(library.readingDays.isEmpty)
+        XCTAssertEqual(library.readingMinutes, 0)
+        XCTAssertEqual(library.streak(), 0)
+        XCTAssertTrue(library.isFavorite("teste"))
+    }
+
+    func testLegacyProgressOutsideZeroToOneIsClamped() {
+        let defaults = freshDefaults(#function)
+        defaults.set(["teste": 4.0, "teste@en": -1.0], forKey: "catecismo.progress")
+        let library = LibraryViewModel(defaults: defaults)
+
+        XCTAssertEqual(library.completedChapters(for: makeGuide(chapterCount: 6)), [0, 1, 2, 3, 4, 5])
+        var english = makeGuide(chapterCount: 6)
+        english.contentLanguage = "en"
+        XCTAssertTrue(library.completedChapters(for: english).isEmpty)
+    }
+
+    private var newYork: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York")!
+        return calendar
+    }
+
+    private func localDate(_ calendar: Calendar, _ year: Int, _ month: Int, _ day: Int, hour: Int = 12, minute: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
     }
 
     private func freshDefaults(_ name: String) -> UserDefaults {
@@ -351,5 +491,57 @@ final class SpeechTests: XCTestCase {
         reader.setLanguage("pt-BR")
         XCTAssertEqual(reader.languageTag, "pt-BR")
         XCTAssertTrue(reader.voices.allSatisfy { $0.language.lowercased().hasPrefix("pt") })
+    }
+
+    func testSpeedIsStoredAsMultiplierAndRestored() {
+        let defaults = freshDefaults(#function)
+        SpeechReader(defaults: defaults).setRate(.faster)
+        XCTAssertEqual(defaults.double(forKey: "catecismo.voice.rate"), 1.4)
+        XCTAssertEqual(SpeechReader(defaults: defaults).rate, .faster)
+    }
+
+    func testUnknownSpeedFallsBackToNormal() {
+        let defaults = freshDefaults(#function)
+        XCTAssertEqual(SpeechReader(defaults: defaults).rate, .normal)
+        defaults.set(0.5, forKey: "catecismo.voice.rate")
+        XCTAssertEqual(SpeechReader(defaults: defaults).rate, .normal)
+        defaults.set("depressa", forKey: "catecismo.voice.rate")
+        XCTAssertEqual(SpeechReader(defaults: defaults).rate, .normal)
+    }
+
+    func testLegacyVoiceNameThatIsNotInstalledIsIgnored() {
+        let defaults = freshDefaults(#function)
+        defaults.set("Voz que não existe", forKey: "catecismo.voice")
+        let reader = SpeechReader(defaults: defaults)
+        XCTAssertNil(reader.selectedVoiceIdentifier)
+        XCTAssertNil(reader.selectedVoiceName)
+    }
+
+    func testUseDefaultVoiceForgetsPortugueseLegacyVoice() {
+        let defaults = freshDefaults(#function)
+        defaults.set("Voz antiga", forKey: "catecismo.voice")
+        defaults.set("voz-inexistente", forKey: "catecismo.voice.pt-BR")
+        let reader = SpeechReader(defaults: defaults)
+        reader.useDefaultVoice()
+        XCTAssertNil(defaults.string(forKey: "catecismo.voice"))
+        XCTAssertNil(defaults.string(forKey: "catecismo.voice.pt-BR"))
+        XCTAssertNil(reader.selectedVoiceIdentifier)
+    }
+
+    func testUseDefaultVoiceOnlyForgetsTheCurrentLanguage() {
+        let defaults = freshDefaults(#function)
+        defaults.set("Voz antiga", forKey: "catecismo.voice")
+        defaults.set("voz-inexistente", forKey: "catecismo.voice.en")
+        let reader = SpeechReader(defaults: defaults)
+        reader.setLanguage("en")
+        reader.useDefaultVoice()
+        XCTAssertNil(defaults.string(forKey: "catecismo.voice.en"))
+        XCTAssertEqual(defaults.string(forKey: "catecismo.voice"), "Voz antiga")
+    }
+
+    private func freshDefaults(_ name: String) -> UserDefaults {
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        return defaults
     }
 }
