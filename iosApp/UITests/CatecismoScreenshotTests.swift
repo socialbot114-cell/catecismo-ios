@@ -80,11 +80,15 @@ final class CatecismoScreenshotTests: XCTestCase {
         selectSection("prayers", portuguese)
         waitForScreen("screen-prayers")
         let rosary = app.buttons["prayers-rosary"].firstMatch
+        require(rosary, "a11y-prayers", timeout: 30)
         scrollDown(until: rosary)
         capture("a11y-prayers")
         rosary.tap()
+        waitForScreen("screen-rosary")
         let next = app.buttons["rosary-next"].firstMatch
-        require(next, "a11y-rosary")
+        require(next, "a11y-rosary", timeout: 30)
+        // Three steps in is the first Hail Mary, so the bead counter ("Conta 1 de 3") is on screen for the capture.
+        for _ in 0..<3 { next.tap() }
         scrollDown(until: next)
         XCTAssertTrue(next.isHittable, "rosary-next must stay reachable at the largest text size")
         capture("a11y-rosary")
@@ -217,8 +221,8 @@ final class CatecismoScreenshotTests: XCTestCase {
     }
 
     /// Keeps a screenshot and the element tree when something expected is missing.
-    private func require(_ element: XCUIElement, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        if element.waitForExistence(timeout: 10) { return }
+    private func require(_ element: XCUIElement, _ name: String, timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) {
+        if element.waitForExistence(timeout: timeout) { return }
         capture("failure-\(name)")
         let tree = XCTAttachment(string: app.debugDescription)
         tree.name = "failure-\(name)-tree"

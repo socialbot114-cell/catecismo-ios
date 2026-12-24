@@ -785,6 +785,34 @@
         }
       }
     },
+    "Catecismo · app para iPhone e iPad" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catecismo · app para iPhone e iPad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catechism · app for iPhone and iPad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catecismo · app para iPhone y iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catéchisme · app pour iPhone et iPad"
+          }
+        }
+      }
+    },
     "Catecismo: %lld de %lld seções concluídas" : {
       "localizations" : {
         "pt-BR" : {

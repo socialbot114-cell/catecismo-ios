@@ -51,7 +51,7 @@ struct QuoteShareView: View {
     }
 
     @MainActor private func render() {
-        let renderer = ImageRenderer(content: QuoteCard(passage: passage).frame(width: 360))
+        let renderer = ImageRenderer(content: QuoteCard(passage: passage, locale: locale).frame(width: 360))
         renderer.scale = 3
         image = renderer.uiImage.map { Image(uiImage: $0) }
     }
@@ -60,6 +60,8 @@ struct QuoteShareView: View {
 /// Fixed colours: the picture looks the same whatever the appearance of the phone.
 private struct QuoteCard: View {
     let passage: SharedPassage
+    /// Passed in rather than read from the environment: the picture is rendered outside the sheet's environment.
+    let locale: Locale
 
     private var fontSize: CGFloat {
         switch passage.text.count {
@@ -74,6 +76,7 @@ private struct QuoteCard: View {
             Image(systemName: "quote.opening")
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(CatecismoTheme.gold)
+                .accessibilityHidden(true)
             Text(verbatim: passage.text)
                 .font(.system(size: fontSize, design: .serif))
                 .lineSpacing(6)
@@ -86,7 +89,18 @@ private struct QuoteCard: View {
                 .font(.system(size: 13, weight: .semibold, design: .serif))
                 .foregroundStyle(CatecismoTheme.gold)
                 .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 6) {
+                Image(systemName: "book.closed")
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(CatecismoTheme.gold)
+                    .accessibilityHidden(true)
+                Text(verbatim: L10n.string("Catecismo · app para iPhone e iPad", locale))
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+            .padding(.top, 4)
         }
+        .accessibilityElement(children: .combine)
         .padding(30)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(CatecismoTheme.heroGradient)

@@ -4,6 +4,7 @@ struct HomeView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.scenePhase) private var scenePhase
     @State private var today = Date()
     @State private var showsSettings = false
@@ -51,9 +52,11 @@ struct HomeView: View {
             }
 
             VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .firstTextBaseline) {
+                headingLayout {
                     SectionHeading(title: "Comece a ler", subtitle: "Guias breves para refletir no seu ritmo")
-                    Spacer(minLength: 8)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Spacer(minLength: 8)
+                    }
                     Button("Ver todos", action: onOpenLibrary)
                         .font(.subheadline.weight(.semibold))
                         .accessibilityIdentifier("home-see-all-guides")
@@ -79,9 +82,28 @@ struct HomeView: View {
         }
     }
 
+    /// Side by side normally; stacked at accessibility sizes, where the title needs the full width.
+    private var heroLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
+            : AnyLayout(HStackLayout(spacing: 8))
+    }
+
+    private var headingLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+    }
+
+    private var shortcutsLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+    }
+
     private var hero: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
+            heroLayout {
                 VStack(alignment: .leading, spacing: 12) {
                     Eyebrow(text: Text(greeting), color: CatecismoTheme.gold)
                     Text("Catecismo")
@@ -146,6 +168,7 @@ struct HomeView: View {
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(CatecismoTheme.accent)
                         }
+                        .accessibilityElement(children: .combine)
                         .card()
                     }
                     .buttonStyle(.plain)
@@ -165,6 +188,7 @@ struct HomeView: View {
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(CatecismoTheme.accent)
                         }
+                        .accessibilityElement(children: .combine)
                         .card()
                     }
                     .buttonStyle(.plain)
@@ -175,7 +199,7 @@ struct HomeView: View {
     }
 
     private var devotionShortcuts: some View {
-        HStack(alignment: .top, spacing: 12) {
+        shortcutsLayout {
             NavigationLink(value: Route.rosary) {
                 shortcut(
                     artwork: "component-rosary",
@@ -208,6 +232,7 @@ struct HomeView: View {
                 .foregroundStyle(CatecismoTheme.muted)
                 .multilineTextAlignment(.leading)
         }
+        .accessibilityElement(children: .combine)
         .frame(maxHeight: .infinity, alignment: .top)
         .card(padding: 14, radius: 22)
     }
