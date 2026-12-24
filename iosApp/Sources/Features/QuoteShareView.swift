@@ -17,7 +17,7 @@ struct QuoteShareView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                QuoteCard(passage: passage)
+                QuoteCard(passage: passage, locale: locale)
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .frame(maxWidth: 360)
                     .padding(18)
