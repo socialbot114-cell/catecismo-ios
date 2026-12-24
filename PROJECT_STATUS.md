@@ -7,7 +7,8 @@
   App: lembrete diário opcional (notificação local); "Sua semana" com meta semanal; Temas do Catecismo (24 temas); espaçamento entre linhas e letras e margens ajustáveis; cores fortes com "Aumentar contraste"; telas que se reorganizam nos maiores tamanhos de texto; marca discreta na imagem de citação.
   Dados: chaves de dia sempre gregorianas; posições e capítulos concluídos lidos item a item.
   Loja: subtítulo, palavras-chave, descrição, texto promocional e notas da versão revistos nos 4 idiomas (`store-kit/ASO_NOTAS.md`).
-  Pendente: capturas, teste no aparelho, revisão das traduções novas; enviar depois da aprovação da 2.1.1.
+  Capturas aprovadas (iPhone e iPad): execução 51623140271, commit 3ca1192.
+  Pendente: teste no aparelho e revisão das traduções novas; enviar depois da aprovação da 2.1.1.
 
 - iOS **2.1.1 (build 52)**: integrada à `main` pelo PR #1 e enviada à App Review em 2026-12-23 (`WAITING_FOR_REVIEW`), com liberação automática após a aprovação. Capturas da execução 51224918814.
   Feita por 6 agentes em paralelo a partir do `PLANO_DE_MELHORIA.md` (itens 3, 5, 6, 9, 11, 12, 13, 18, 20, 38, 40).
