@@ -1,1 +1,1 @@
-catecismo,católico,iglesia,oración,rosario,fe,credo,padre nuestro,avemaría,offline
+católico,iglesia,fe,credo,padre nuestro,avemaría,catequesis,sacramento,offline,mandamiento,bautismo
