@@ -4,12 +4,13 @@ Situação em 22/12/2026: a versão 2.1.0 (build 51) foi enviada à revisão da 
 
 Os 40 itens abaixo saíram da leitura do código, dos workflows e das pendências registradas em `PROJECT_STATUS.md`.
 
-**Progresso (23/12/2026, branch `release/2.1.1`)**
+**Progresso (24/12/2026, branch `release/2.2.0`)**
 
-- Feitos: 1, 2, 3, 5, 6, 9, 12, 13, 18, 20, 38, 40. A 2.1.1 com esses itens foi enviada à revisão em 23/12.
+- Feitos na 2.1.1 (em revisão desde 23/12): 1, 2, 3, 5, 6, 9, 12, 13, 18, 20, 38, 40.
+- Feitos na 2.2.0: 19 (teste automático de contraste WCAG), 30 (lembrete diário), 39 (palavras-chave, subtítulo e descrição), parte do 27 (índice de temas, ainda sem glossário). Também ampliou o 18 com testes das telas de orações e do Terço.
 - Feito, aguardando confirmação: 11 (o teste passou, mas a instabilidade só se confirma resolvida após várias execuções verdes).
-- Achado extra corrigido: uma citação corrompida apagava todas as citações salvas.
-- Novos itens encontrados: as chaves de dia usam o calendário atual do aparelho, então trocar para calendário budista ou japonês quebra a sequência. Também, um único item corrompido nas posições de leitura ou nos capítulos concluídos ainda descarta o campo inteiro.
+- Corrigidos na 2.2.0 os dois problemas achados na 2.1.1: as chaves de dia agora são sempre gregorianas, e posições e capítulos concluídos são lidos item a item.
+- Detalhes, arquivos e testes de cada mudança: `RELATORIO_2.2.0.md`.
 
 **Como ler cada item**
 
