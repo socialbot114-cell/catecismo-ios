@@ -42,13 +42,22 @@ struct MyLibraryView: View {
             .accessibilityLabel(Text("Dias de leitura nesta semana"))
             .accessibilityValue(Text(verbatim: L10n.format("%lld de %lld", locale, activeCount, days.count)))
 
-            Picker("Meta semanal", selection: $weeklyGoal) {
-                Text("Sem meta").tag(0)
-                ForEach([3, 5, 7], id: \.self) { count in
-                    Text(verbatim: L10n.format("%lld dias", locale, count)).tag(count)
+            // Outside a Form a menu picker shows only its value, so the label is drawn beside it.
+            HStack {
+                Text("Meta semanal")
+                    .font(.subheadline)
+                    .foregroundStyle(CatecismoTheme.ink)
+                Spacer(minLength: 8)
+                Picker("Meta semanal", selection: $weeklyGoal) {
+                    Text("Sem meta").tag(0)
+                    ForEach([3, 5, 7], id: \.self) { count in
+                        Text(verbatim: L10n.format("%lld dias", locale, count)).tag(count)
+                    }
                 }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .accessibilityIdentifier("weekly-goal-picker")
             }
-            .pickerStyle(.menu)
 
             if goal > 0 {
                 // Capped at the goal so that reaching it reads as "3 de 3", not "5 de 3".
