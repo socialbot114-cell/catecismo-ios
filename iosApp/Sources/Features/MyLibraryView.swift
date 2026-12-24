@@ -6,8 +6,65 @@ struct MyLibraryView: View {
     @State private var quotePendingRemoval: Quote?
     @State private var sharedPassage: SharedPassage?
     @State private var showsSettings = false
+    /// Days per week the reader wants to read; 0 means no goal.
+    @AppStorage("catecismo.weeklyGoal") private var weeklyGoal = 0
 
     private var favoriteGuides: [Guide] { library.guides.filter { library.isFavorite($0.id) } }
+
+    /// The device calendar, but with week and weekday names in the in-app language.
+    private var weekCalendar: Calendar {
+        var calendar = Calendar.current
+        calendar.locale = locale
+        return calendar
+    }
+
+    private var weeklyGoalCard: some View {
+        let calendar = weekCalendar
+        let days = library.activeDays(calendar: calendar)
+        let symbols = calendar.veryShortWeekdaySymbols
+        let activeCount = days.filter { $0.isActive }.count
+        let goal = weeklyGoal
+        let progress = library.catechismProgress
+        return VStack(alignment: .leading, spacing: 14) {
+            Text("Sua semana")
+                .font(.headline)
+                .foregroundStyle(CatecismoTheme.ink)
+
+            HStack(spacing: 0) {
+                ForEach(days.indices, id: \.self) { index in
+                    WeekDayCircle(
+                        symbol: symbols[calendar.component(.weekday, from: days[index].date) - 1],
+                        isActive: days[index].isActive
+                    )
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Dias de leitura nesta semana"))
+            .accessibilityValue(Text(verbatim: L10n.format("%lld de %lld", locale, activeCount, days.count)))
+
+            Picker("Meta semanal", selection: $weeklyGoal) {
+                Text("Sem meta").tag(0)
+                ForEach([3, 5, 7], id: \.self) { count in
+                    Text(verbatim: L10n.format("%lld dias", locale, count)).tag(count)
+                }
+            }
+            .pickerStyle(.menu)
+
+            if goal > 0 {
+                // Capped at the goal so that reaching it reads as "3 de 3", not "5 de 3".
+                Text(verbatim: L10n.format("%lld de %lld dias nesta semana", locale, min(activeCount, goal), goal))
+                    .font(.subheadline)
+                    .foregroundStyle(CatecismoTheme.muted)
+            }
+            if progress.total > 0 {
+                Text(verbatim: L10n.format("Catecismo: %lld de %lld seções concluídas", locale, progress.completed, progress.total))
+                    .font(.subheadline)
+                    .foregroundStyle(CatecismoTheme.muted)
+            }
+        }
+        .card()
+        .accessibilityIdentifier("weekly-goal-card")
+    }
 
     var body: some View {
         ScreenScroll {
@@ -20,6 +77,8 @@ struct MyLibraryView: View {
                 StatCard(value: "\(library.readingMinutes)", label: "Minutos lendo", symbol: "clock.fill")
             }
             .fixedSize(horizontal: false, vertical: true)
+
+            weeklyGoalCard
 
             VStack(alignment: .leading, spacing: 12) {
                 SectionHeading(title: "Favoritos")
@@ -113,6 +172,27 @@ struct MyLibraryView: View {
             }
         }
         .card()
+    }
+}
+
+private struct WeekDayCircle: View {
+    let symbol: String
+    let isActive: Bool
+    @ScaledMetric(relativeTo: .caption) private var size: CGFloat = 24
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(verbatim: symbol)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(CatecismoTheme.muted)
+            Circle()
+                .fill(isActive ? CatecismoTheme.gold : Color.clear)
+                .overlay {
+                    Circle().strokeBorder(isActive ? CatecismoTheme.gold : CatecismoTheme.muted, lineWidth: 1.5)
+                }
+                .frame(width: size, height: size)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
