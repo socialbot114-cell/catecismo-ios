@@ -113,6 +113,34 @@
         }
       }
     },
+    "Abrir Ajustes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les Réglages"
+          }
+        }
+      }
+    },
     "Abrir o trecho no leitor" : {
       "localizations" : {
         "pt-BR" : {
@@ -389,6 +417,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Application indépendante et non officielle. Tout le contenu fonctionne hors ligne."
+          }
+        }
+      }
+    },
+    "As notificações estão desativadas nos Ajustes do iPhone." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações estão desativadas nos Ajustes do iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are turned off in the iPhone Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones están desactivadas en los Ajustes del iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications sont désactivées dans les Réglages de l’iPhone."
           }
         }
       }
@@ -1905,6 +1961,34 @@
         }
       }
     },
+    "Horário" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horário"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure"
+          }
+        }
+      }
+    },
     "Idioma do app" : {
       "localizations" : {
         "pt-BR" : {
@@ -2069,6 +2153,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lectures commencées"
+          }
+        }
+      }
+    },
+    "Lembrete diário" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrete diário"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily reminder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio diario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel quotidien"
           }
         }
       }
@@ -3221,6 +3333,34 @@
         }
       }
     },
+    "Reserve um momento para ler e rezar." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reserve um momento para ler e rezar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a moment to read and pray."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reserva un momento para leer y rezar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prenez un moment pour lire et prier."
+          }
+        }
+      }
+    },
     "Retome de onde você parou" : {
       "localizations" : {
         "pt-BR" : {
@@ -3861,6 +4001,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout"
+          }
+        }
+      }
+    },
+    "Uma notificação local por dia com o parágrafo ou a reflexão do dia. Nada sai do aparelho." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma notificação local por dia com o parágrafo ou a reflexão do dia. Nada sai do aparelho."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One local notification a day, with the paragraph or reflection of the day. Nothing leaves the device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una notificación local al día, con el párrafo o la reflexión del día. Nada sale del dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une notification locale par jour, avec le paragraphe ou la réflexion du jour. Rien ne quitte l’appareil."
           }
         }
       }

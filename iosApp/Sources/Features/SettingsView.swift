@@ -41,6 +41,8 @@ struct SettingsView: View {
 
                 ReadingSettingsSection()
 
+                ReminderSettingsSection()
+
                 Section("Sobre este aplicativo") {
                     Text("Aplicativo independente e não oficial. Reúne guias autorais, orações tradicionais e o texto do Catecismo da Igreja Católica.")
                     Text("O Catecismo é a edição em português (Libreria Editrice Vaticana), transcrita do PDF publicado pela Diocese de Miracema.")
