@@ -8,6 +8,8 @@ struct RosaryView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.requestReview) private var requestReview
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
+    @AppStorage(ReaderLineSpacing.preferenceKey) private var lineSpacingSelection = ReaderLineSpacing.standard.rawValue
+    @AppStorage(ReaderLetterSpacing.preferenceKey) private var letterSpacingSelection = ReaderLetterSpacing.standard.rawValue
     /// "day|mystery set|step", so an interrupted Rosary can be resumed on the same day.
     @AppStorage("catecismo.rosary") private var savedState = ""
     @AppStorage(ReviewPrompt.versionKey) private var reviewPromptVersion = ""
@@ -19,6 +21,8 @@ struct RosaryView: View {
     private var step: RosaryStep { steps[min(index, steps.count - 1)] }
     private var mysterySet: MysterySet? { library.prayerBook.mysterySet(setID) }
     private var textSize: ReaderTextSize { ReaderTextSize(rawValue: textSizeSelection) ?? .standard }
+    private var lineSpacing: ReaderLineSpacing { ReaderLineSpacing(rawValue: lineSpacingSelection) ?? .standard }
+    private var letterSpacing: ReaderLetterSpacing { ReaderLetterSpacing(rawValue: letterSpacingSelection) ?? .standard }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -128,7 +132,8 @@ struct RosaryView: View {
                 ForEach(prayer.paragraphs, id: \.self) { paragraph in
                     Text(verbatim: paragraph)
                         .font(textSize.font)
-                        .lineSpacing(7)
+                        .tracking(letterSpacing.tracking)
+                        .lineSpacing(lineSpacing.points)
                         .foregroundStyle(CatecismoTheme.ink)
                 }
             }

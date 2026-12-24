@@ -10,6 +10,9 @@ struct ReaderView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
+    @AppStorage(ReaderLineSpacing.preferenceKey) private var lineSpacingSelection = ReaderLineSpacing.standard.rawValue
+    @AppStorage(ReaderLetterSpacing.preferenceKey) private var letterSpacingSelection = ReaderLetterSpacing.standard.rawValue
+    @AppStorage(ReaderMargins.preferenceKey) private var marginsSelection = ReaderMargins.standard.rawValue
     @AppStorage(ReviewPrompt.versionKey) private var reviewPromptVersion = ""
     @StateObject private var speech = SpeechReader()
     @State private var selectedChapter = 0
@@ -35,6 +38,9 @@ struct ReaderView: View {
 
     private static let chapterTopID = "chapter-top"
     private var textSize: ReaderTextSize { ReaderTextSize(rawValue: textSizeSelection) ?? .standard }
+    private var lineSpacing: ReaderLineSpacing { ReaderLineSpacing(rawValue: lineSpacingSelection) ?? .standard }
+    private var letterSpacing: ReaderLetterSpacing { ReaderLetterSpacing(rawValue: letterSpacingSelection) ?? .standard }
+    private var margins: ReaderMargins { ReaderMargins(rawValue: marginsSelection) ?? .standard }
     private var speechKey: String { "\(guide.storageKey)#\(selectedChapter)" }
     private var isSpeechForThisChapter: Bool { speech.sourceKey == speechKey && speech.isActive }
     private var topVisibleParagraph: Int { visibleParagraphs.min() ?? 0 }
@@ -54,8 +60,8 @@ struct ReaderView: View {
                         reader(chapter)
                     }
                 }
-                .frame(maxWidth: 780, alignment: .leading)
-                .padding(.horizontal, horizontalSizeClass == .regular ? 28 : 16)
+                .frame(maxWidth: margins.maxWidth, alignment: .leading)
+                .padding(.horizontal, margins.horizontalPadding(regular: horizontalSizeClass == .regular))
                 .padding(.top, 12)
                 .padding(.bottom, 32)
                 .frame(maxWidth: .infinity)
@@ -197,6 +203,33 @@ struct ReaderView: View {
                 }
                 .pickerStyle(.menu)
 
+                Picker(selection: $lineSpacingSelection) {
+                    ForEach(ReaderLineSpacing.allCases) { spacing in
+                        Text(spacing.title).tag(spacing.rawValue)
+                    }
+                } label: {
+                    Label("Espaçamento entre linhas", systemImage: "line.3.horizontal")
+                }
+                .pickerStyle(.menu)
+
+                Picker(selection: $letterSpacingSelection) {
+                    ForEach(ReaderLetterSpacing.allCases) { spacing in
+                        Text(spacing.title).tag(spacing.rawValue)
+                    }
+                } label: {
+                    Label("Espaçamento entre letras", systemImage: "character")
+                }
+                .pickerStyle(.menu)
+
+                Picker(selection: $marginsSelection) {
+                    ForEach(ReaderMargins.allCases) { margin in
+                        Text(margin.title).tag(margin.rawValue)
+                    }
+                } label: {
+                    Label("Margens", systemImage: "rectangle.portrait")
+                }
+                .pickerStyle(.menu)
+
                 Picker(selection: Binding(get: { speech.rate }, set: { speech.setRate($0) })) {
                     ForEach(SpeechRate.allCases) { rate in
                         Text(verbatim: rate.label).tag(rate)
@@ -295,8 +328,9 @@ struct ReaderView: View {
         let actions = paragraphActions(paragraph, offset: offset, passage: passage, isQuoted: isQuoted)
         let paragraphText = Text(verbatim: text)
             .font(textSize.font)
+            .tracking(letterSpacing.tracking)
             .foregroundStyle(CatecismoTheme.ink)
-            .lineSpacing(7)
+            .lineSpacing(lineSpacing.points)
             .textSelection(.enabled)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -397,6 +431,8 @@ struct ReaderView: View {
                         .accessibilityHidden(true)
                     Text(verbatim: question)
                         .font(textSize.font)
+                        .tracking(letterSpacing.tracking)
+                        .lineSpacing(lineSpacing.points)
                         .foregroundStyle(CatecismoTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }

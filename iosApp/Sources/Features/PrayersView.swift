@@ -89,10 +89,14 @@ struct PrayerRow: View {
 struct PrayerView: View {
     @Environment(\.locale) private var locale
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
+    @AppStorage(ReaderLineSpacing.preferenceKey) private var lineSpacingSelection = ReaderLineSpacing.standard.rawValue
+    @AppStorage(ReaderLetterSpacing.preferenceKey) private var letterSpacingSelection = ReaderLetterSpacing.standard.rawValue
     @StateObject private var speech = SpeechReader()
     let prayer: Prayer
 
     private var textSize: ReaderTextSize { ReaderTextSize(rawValue: textSizeSelection) ?? .standard }
+    private var lineSpacing: ReaderLineSpacing { ReaderLineSpacing(rawValue: lineSpacingSelection) ?? .standard }
+    private var letterSpacing: ReaderLetterSpacing { ReaderLetterSpacing(rawValue: letterSpacingSelection) ?? .standard }
 
     var body: some View {
         ScreenScroll(maxWidth: 760, spacing: 18) {
@@ -106,7 +110,8 @@ struct PrayerView: View {
                     let isRead = speech.isActive && speech.currentParagraphIndex == index
                     Text(verbatim: paragraph)
                         .font(textSize.font)
-                        .lineSpacing(8)
+                        .tracking(letterSpacing.tracking)
+                        .lineSpacing(lineSpacing.points)
                         .foregroundStyle(CatecismoTheme.ink)
                         .textSelection(.enabled)
                         .padding(isRead ? 8 : 0)

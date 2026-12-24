@@ -16,7 +16,6 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AppLanguage.preferenceKey) private var language = AppLanguageChoice.system.rawValue
     @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
-    @AppStorage(ReaderTextSize.preferenceKey) private var textSize = ReaderTextSize.standard.rawValue
 
     private var locale: Locale { AppLanguage.locale(for: language) }
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
@@ -37,13 +36,10 @@ struct SettingsView: View {
                         }
                     }
                     .accessibilityIdentifier("appearance-picker")
-                    Picker("Tamanho do texto", selection: $textSize) {
-                        ForEach(ReaderTextSize.allCases) { size in
-                            Text(size.title).tag(size.rawValue)
-                        }
-                    }
                 }
                 .listRowBackground(CatecismoTheme.paper)
+
+                ReadingSettingsSection()
 
                 Section("Sobre este aplicativo") {
                     Text("Aplicativo independente e não oficial. Reúne guias autorais, orações tradicionais e o texto do Catecismo da Igreja Católica.")
