@@ -1,5 +1,8 @@
-Llega Catecismo 2.1.1, con mejoras de accesibilidad y fiabilidad.
+Catecismo 2.2.0 te ayuda a crear el hábito de leer, a tu ritmo.
 
-• VoiceOver: cada párrafo ofrece acciones para guardarlo como cita, compartirlo como imagen y copiarlo.
-• Texto grande: la pantalla de inicio se adapta mejor a los tamaños de texto más grandes.
-• Tus citas están más protegidas: un registro dañado ya no borra las demás.
+• Recordatorio diario opcional: una notificación local con el párrafo del día, a la hora que elijas. Actívalo en Ajustes.
+• Temas del Catecismo: sacramentos, mandamientos, oración y otros temas llevan directamente a los párrafos.
+• Tu semana: consulta tus días de lectura y, si quieres, fija una meta semanal.
+• Lectura más cómoda: interlineado, espaciado entre letras y márgenes ajustables, y colores más intensos con «Aumentar contraste» del iPhone.
+• Texto grande: el inicio, las oraciones y las tarjetas se reorganizan con los tamaños de texto más grandes.
+• Las citas compartidas como imagen incluyen el nombre de la app.

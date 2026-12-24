@@ -5,6 +5,7 @@ CATECHISM IN PORTUGUESE ONLY
 • Paragraphs 1 to 2865, in four parts. The Catechism itself is only in Portuguese; the prayers and guides are translated.
 • Search by word or by paragraph number.
 • Tap cross-references to jump between paragraphs.
+• Catechism themes: sacraments, commandments, prayer and more.
 
 PRAYERS AND THE ROSARY
 • 12 traditional prayers, from the Our Father to the Angelus.
@@ -16,8 +17,9 @@ FAITH GUIDES
 
 COMFORTABLE READING
 • Narration with the device voice, offline, with lock screen controls.
-• Light and dark mode, and adjustable text size.
+• Light and dark mode, with adjustable text size, spacing and margins.
 • Favorites, quotes you can share as an image, and reading progress with a daily streak.
+• An optional weekly goal and an optional daily reminder, scheduled on your device.
 
 PRIVACY
 • No account, ads or tracking. All the content is in the app and your data stays on your device.

@@ -5,6 +5,7 @@ CATÉCHISME EN PORTUGAIS UNIQUEMENT
 • Paragraphes 1 à 2865, en quatre parties. Le texte du Catéchisme est uniquement en portugais ; les prières et les guides sont traduits.
 • Recherche par mot ou par numéro de paragraphe.
 • Renvois entre paragraphes, à un seul toucher.
+• Thèmes du Catéchisme : sacrements, commandements, prière et plus.
 
 PRIÈRES ET ROSAIRE
 • 12 prières traditionnelles, du Notre Père à l’Angélus.
@@ -16,8 +17,9 @@ GUIDES DE LA FOI
 
 LECTURE CONFORTABLE
 • Lecture audio avec la voix de l’appareil, hors ligne, avec commandes sur l’écran verrouillé.
-• Mode clair et sombre, taille du texte réglable.
+• Mode clair et sombre, taille du texte, espacement et marges réglables.
 • Favoris, citations à partager en image, progression et série de jours de lecture.
+• Objectif hebdomadaire et rappel quotidien facultatifs, programmés sur votre appareil.
 
 CONFIDENTIALITÉ
 • Sans compte, publicité ni suivi. Tout le contenu est dans l’app et vos données restent sur votre appareil.
