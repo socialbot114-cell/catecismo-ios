@@ -233,9 +233,11 @@ final class CatecismoScreenshotTests: XCTestCase {
 
     private func openGuide(_ id: String) {
         let card = app.buttons["guide-card-\(id)"].firstMatch
-        // The cards come from a lazy grid that can fill in late on a busy simulator; scrollDown then brings the card into view.
-        XCTAssertTrue(card.waitForExistence(timeout: 30), "Missing guide card: \(id)")
+        // The cards come from a lazy grid that can fill in late on a busy simulator. At the largest text sizes the
+        // card may sit several screens down and is only created once scrolled near, so scrolling also brings it into existence.
+        _ = card.waitForExistence(timeout: 15)
         scrollDown(until: card)
+        XCTAssertTrue(card.exists, "Missing guide card: \(id)")
         card.tap()
         waitForScreen("screen-reader")
     }
