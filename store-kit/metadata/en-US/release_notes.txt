@@ -1,5 +1,8 @@
-Catechism 2.1.1 brings accessibility and reliability improvements.
+Catechism 2.2.0 helps you build a reading habit, at your own pace.
 
-• VoiceOver: every paragraph offers actions to save it as a quote, share it as an image and copy it.
-• Large text: the home screen adapts better to the largest text sizes.
-• Your quotes are safer: one damaged entry no longer erases the others.
+• Optional daily reminder: a local notification with the paragraph of the day, at the time you choose. Turn it on in Settings.
+• Catechism themes: sacraments, commandments, prayer and other themes take you straight to the paragraphs.
+• Your week: see your reading days and, if you like, set a weekly goal.
+• More comfortable reading: adjustable line spacing, letter spacing and margins, and stronger colours with the iPhone's Increase Contrast setting.
+• Large text: the home screen, prayers and cards rearrange at the largest text sizes.
+• Quotes shared as an image now carry the app's name.

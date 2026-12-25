@@ -99,11 +99,16 @@ struct Eyebrow: View {
 
 struct GuideCard: View {
     @EnvironmentObject private var library: LibraryViewModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let guide: Guide
 
     var body: some View {
         let progress = library.completion(for: guide)
-        HStack(spacing: 14) {
+        // Side by side normally; stacked at accessibility sizes, where a side column leaves too little width for the title.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 14))
+        layout {
             ComponentArtwork(name: GuideArtwork.imageName(for: guide.id))
                 .padding(6)
                 .frame(width: 74, height: 84)
@@ -120,7 +125,7 @@ struct GuideCard: View {
                     .font(.footnote)
                     .foregroundStyle(CatecismoTheme.muted)
                     .multilineTextAlignment(.leading)
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                 if progress > 0 {
                     ProgressView(value: progress)
                         .tint(CatecismoTheme.gold)
@@ -132,8 +137,10 @@ struct GuideCard: View {
             Image(systemName: progress >= 1 ? "checkmark.seal.fill" : "chevron.right")
                 .font(.footnote.weight(.bold))
                 .foregroundStyle(progress >= 1 ? CatecismoTheme.goldText : CatecismoTheme.muted)
+                .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? CGFloat.infinity : nil, alignment: .trailing)
                 .accessibilityHidden(true)
         }
+        .accessibilityElement(children: .combine)
         .card(padding: 14, radius: 22)
     }
 }
@@ -162,12 +169,18 @@ struct EmptyStateCard: View {
     let title: LocalizedStringKey
     let message: LocalizedStringKey
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(spacing: 14) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 14))
+        layout {
+            // A minimum rather than a fixed size, so the symbol still fits its circle when the text size grows.
             Image(systemName: symbol)
                 .font(.title2)
                 .foregroundStyle(CatecismoTheme.goldText)
-                .frame(width: 44, height: 44)
+                .frame(minWidth: 44, minHeight: 44)
                 .background(CatecismoTheme.canvas, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
@@ -176,6 +189,7 @@ struct EmptyStateCard: View {
             }
             Spacer(minLength: 0)
         }
+        .accessibilityElement(children: .combine)
         .card()
     }
 }

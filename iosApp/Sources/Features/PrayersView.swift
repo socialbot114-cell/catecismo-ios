@@ -3,6 +3,7 @@ import SwiftUI
 struct PrayersView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let groups: [(id: String, title: LocalizedStringKey)] = [
         ("essential", "Essenciais"),
@@ -35,9 +36,16 @@ struct PrayersView: View {
         .accessibilityIdentifier("screen-prayers")
     }
 
+    /// Artwork beside the text normally; below it at accessibility sizes, where the text needs the width.
+    private var rosaryLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+    }
+
     private var rosaryCard: some View {
         let today = library.prayerBook.mysterySet(Rosary.mysterySetID(on: Date()))
-        return HStack(spacing: 12) {
+        return rosaryLayout {
             VStack(alignment: .leading, spacing: 10) {
                 Eyebrow(text: Text("Santo Terço"), color: CatecismoTheme.gold)
                 Text(verbatim: today?.title ?? "")
@@ -61,6 +69,7 @@ struct PrayersView: View {
                 .frame(width: 104, height: 170)
                 .accessibilityHidden(true)
         }
+        .accessibilityElement(children: .combine)
         .padding(20)
         .background(CatecismoTheme.heroGradient)
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
@@ -89,10 +98,14 @@ struct PrayerRow: View {
 struct PrayerView: View {
     @Environment(\.locale) private var locale
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
+    @AppStorage(ReaderLineSpacing.preferenceKey) private var lineSpacingSelection = ReaderLineSpacing.standard.rawValue
+    @AppStorage(ReaderLetterSpacing.preferenceKey) private var letterSpacingSelection = ReaderLetterSpacing.standard.rawValue
     @StateObject private var speech = SpeechReader()
     let prayer: Prayer
 
     private var textSize: ReaderTextSize { ReaderTextSize(rawValue: textSizeSelection) ?? .standard }
+    private var lineSpacing: ReaderLineSpacing { ReaderLineSpacing(rawValue: lineSpacingSelection) ?? .standard }
+    private var letterSpacing: ReaderLetterSpacing { ReaderLetterSpacing(rawValue: letterSpacingSelection) ?? .standard }
 
     var body: some View {
         ScreenScroll(maxWidth: 760, spacing: 18) {
@@ -106,7 +119,8 @@ struct PrayerView: View {
                     let isRead = speech.isActive && speech.currentParagraphIndex == index
                     Text(verbatim: paragraph)
                         .font(textSize.font)
-                        .lineSpacing(8)
+                        .tracking(letterSpacing.tracking)
+                        .lineSpacing(lineSpacing.points)
                         .foregroundStyle(CatecismoTheme.ink)
                         .textSelection(.enabled)
                         .padding(isRead ? 8 : 0)

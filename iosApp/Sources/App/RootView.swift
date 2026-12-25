@@ -36,10 +36,13 @@ enum Route: Hashable {
 
 struct RootView: View {
     @EnvironmentObject private var library: LibraryViewModel
+    @EnvironmentObject private var reminders: ReminderCenter
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.preferenceKey) private var languageSelection = AppLanguageChoice.system.rawValue
     @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     @State private var selectedSection = AppSection.home
+    @State private var homePath: [Route] = []
 
     private var locale: Locale { AppLanguage.locale(for: languageSelection) }
 
@@ -75,10 +78,35 @@ struct RootView: View {
         .onChange(of: appearance, initial: true) { _, value in
             (AppAppearance(rawValue: value) ?? .system).apply()
         }
+        // contentVersion also changes after a language change, so the reminder follows the new text.
+        .onChange(of: library.contentVersion) { _, _ in
+            scheduleReminders()
+            openReminderRoute()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { scheduleReminders() }
+        }
+        .onChange(of: reminders.pendingRoute) { _, _ in openReminderRoute() }
+        .onChange(of: selectedSection) { _, section in
+            // The iPad split view rebuilds the detail when the section changes, so a pushed screen must not outlive it.
+            if horizontalSizeClass == .regular, section != .home { homePath = [] }
+        }
     }
 
     private func reload() {
         library.load(languageCode: AppLanguage.contentTag(for: locale))
+    }
+
+    private func scheduleReminders() {
+        guard library.loadState == .loaded else { return }
+        Task { await reminders.reschedule(from: library, locale: locale) }
+    }
+
+    /// Opens the paragraph or reflection that a tapped reminder points to, once the library can resolve it.
+    private func openReminderRoute() {
+        guard library.loadState == .loaded, let route = reminders.consumePendingRoute() else { return }
+        selectedSection = .home
+        homePath = [route]
     }
 
     private var loading: some View {
@@ -132,24 +160,32 @@ struct RootView: View {
     }
 
     private func destination(for section: AppSection) -> some View {
-        NavigationStack {
-            Group {
-                switch section {
-                case .home:
-                    HomeView(
-                        onOpenLibrary: { selectedSection = .library },
-                        onOpenPrayers: { selectedSection = .prayers }
-                    )
-                case .library: LibraryView()
-                case .prayers: PrayersView()
-                case .saved: MyLibraryView()
-                }
+        Group {
+            if section == .home {
+                NavigationStack(path: $homePath) { sectionContent(for: section) }
+            } else {
+                NavigationStack { sectionContent(for: section) }
             }
-            .navigationTitle(L10n.string(section.titleKey, locale))
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: Route.self) { route in
-                RouteView(route: route)
+        }
+    }
+
+    private func sectionContent(for section: AppSection) -> some View {
+        Group {
+            switch section {
+            case .home:
+                HomeView(
+                    onOpenLibrary: { selectedSection = .library },
+                    onOpenPrayers: { selectedSection = .prayers }
+                )
+            case .library: LibraryView()
+            case .prayers: PrayersView()
+            case .saved: MyLibraryView()
             }
+        }
+        .navigationTitle(L10n.string(section.titleKey, locale))
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: Route.self) { route in
+            RouteView(route: route)
         }
     }
 }

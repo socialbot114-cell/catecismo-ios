@@ -126,23 +126,57 @@ final class LibraryViewModel: ObservableObject {
 
     /// Consecutive days with reading, counting back from today (or from yesterday, before today's reading).
     func streak(on date: Date = Date(), calendar: Calendar = .current) -> Int {
-        var day = calendar.startOfDay(for: date)
-        if !readingDays.contains(Self.dayKey(day, calendar: calendar)) {
-            guard let yesterday = calendar.date(byAdding: .day, value: -1, to: day) else { return 0 }
+        let gregorian = Self.gregorian(matching: calendar)
+        var day = gregorian.startOfDay(for: date)
+        if !readingDays.contains(Self.dayKey(day, calendar: gregorian)) {
+            guard let yesterday = gregorian.date(byAdding: .day, value: -1, to: day) else { return 0 }
             day = yesterday
         }
         var count = 0
-        while readingDays.contains(Self.dayKey(day, calendar: calendar)) {
+        while readingDays.contains(Self.dayKey(day, calendar: gregorian)) {
             count += 1
-            guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            guard let previous = gregorian.date(byAdding: .day, value: -1, to: day) else { break }
             day = previous
         }
         return count
     }
 
+    /// Day keys are always Gregorian, so a device on the Buddhist or Japanese calendar writes and reads the same keys.
     static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        let parts = gregorian(matching: calendar).dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
+    /// A Gregorian calendar in the same time zone as `calendar`.
+    private static func gregorian(matching calendar: Calendar) -> Calendar {
+        var result = Calendar(identifier: .gregorian)
+        result.timeZone = calendar.timeZone
+        return result
+    }
+
+    // MARK: - Weekly goal
+
+    /// The seven days of the week containing `date`, starting on the calendar's first weekday, flagged when they have reading.
+    func activeDays(inWeekOf date: Date = Date(), calendar: Calendar = .current) -> [(date: Date, isActive: Bool)] {
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: date) else { return [] }
+        var days: [(date: Date, isActive: Bool)] = []
+        for offset in 0..<7 {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: week.start) else { continue }
+            days.append((date: day, isActive: readingDays.contains(Self.dayKey(day, calendar: calendar))))
+        }
+        return days
+    }
+
+    func activeDayCount(inWeekOf date: Date = Date(), calendar: Calendar = .current) -> Int {
+        activeDays(inWeekOf: date, calendar: calendar).filter { $0.isActive }.count
+    }
+
+    /// Catechism sections completed out of all sections in the four parts.
+    var catechismProgress: (completed: Int, total: Int) {
+        let parts = guides.filter(\.isCatechism)
+        let completed = parts.reduce(0) { $0 + completedChapters(for: $1).count }
+        let total = parts.reduce(0) { $0 + $1.chapterCount }
+        return (completed: completed, total: total)
     }
 
     /// The guide the reader opened most recently, falling back to any guide that is started but not finished.
@@ -221,17 +255,26 @@ final class LibraryViewModel: ObservableObject {
     private func restoreUserData() {
         legacyProgress = ((defaults.dictionary(forKey: Keys.legacyProgress) as? [String: Double]) ?? [:])
             .compactMapValues { value in value > 0 ? min(value, 1) : nil }
-        completedChapters = decode([String: Set<Int>].self, Keys.completedChapters) ?? [:]
+        completedChapters = decodeEntries(Set<Int>.self, Keys.completedChapters)
         favorites = Set(defaults.stringArray(forKey: Keys.favorites) ?? [])
         quotes = decodeQuotes()
-        positions = decode([String: ReadingPosition].self, Keys.positions) ?? [:]
+        positions = decodeEntries(ReadingPosition.self, Keys.positions)
         readingSeconds = max(defaults.double(forKey: Keys.readingSeconds), 0)
         readingDays = Set(defaults.stringArray(forKey: Keys.readingDays) ?? [])
         lastReadKey = defaults.string(forKey: Keys.lastRead)
     }
 
-    private func decode<Value: Decodable>(_ type: Value.Type, _ key: String) -> Value? {
-        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(type, from: $0) }
+    /// Decodes a JSON object one entry at a time, so a single unreadable entry is skipped
+    /// instead of dropping the whole dictionary, which the next save would then overwrite.
+    private func decodeEntries<Value: Decodable>(_ valueType: Value.Type, _ key: String) -> [String: Value] {
+        guard let data = defaults.data(forKey: key),
+              let entries = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return [:] }
+        let decoder = JSONDecoder()
+        return entries.compactMapValues { entry in
+            guard JSONSerialization.isValidJSONObject(entry),
+                  let entryData = try? JSONSerialization.data(withJSONObject: entry) else { return nil }
+            return try? decoder.decode(Value.self, from: entryData)
+        }
     }
 
     /// Decodes quotes one at a time: a single unreadable entry must not drop the whole list,

@@ -17,6 +17,10 @@ struct LibraryView: View {
     private var matchedGuides: [Guide] { results.guideIDs.compactMap(library.guide(withID:)) }
     private var isSearchPending: Bool { !trimmedQuery.isEmpty && searchedQuery != trimmedQuery }
     private var categories: [String] { library.guides.filter { !$0.isCatechism }.map(\.category).uniqued() }
+    /// The thematic index belongs with the Catechism parts, so it shows under "Tudo" and "Catecismo".
+    private var showsThemesEntry: Bool {
+        (filter == .all || filter == .catechism) && library.guides.contains(where: \.isCatechism)
+    }
 
     private var filteredGuides: [Guide] {
         switch filter {
@@ -57,6 +61,9 @@ struct LibraryView: View {
 
             if trimmedQuery.isEmpty {
                 filterChips
+                if showsThemesEntry {
+                    themesEntry
+                }
                 GuideGrid(guides: filteredGuides)
             } else if isSearchPending && results.isEmpty {
                 ProgressView()
@@ -78,6 +85,40 @@ struct LibraryView: View {
             await runSearch(trimmedQuery)
         }
         .onChange(of: library.contentVersion) { filter = .all }
+    }
+
+    private var themesEntry: some View {
+        NavigationLink {
+            ThemesView()
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "list.bullet.rectangle")
+                    .font(.title2)
+                    .foregroundStyle(CatecismoTheme.goldText)
+                    .frame(width: 52, height: 52)
+                    .background(CatecismoTheme.canvas, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Temas do Catecismo")
+                        .font(.system(.headline, design: .serif))
+                        .foregroundStyle(CatecismoTheme.ink)
+                        .multilineTextAlignment(.leading)
+                    Text("Sacramentos, mandamentos, oração e mais")
+                        .font(.footnote)
+                        .foregroundStyle(CatecismoTheme.muted)
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(CatecismoTheme.muted)
+                    .accessibilityHidden(true)
+            }
+            .card(padding: 14, radius: 22)
+            .accessibilityElement(children: .combine)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("library-themes")
     }
 
     private var searchField: some View {
