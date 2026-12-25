@@ -2,15 +2,15 @@
 
 ## Versões
 
-- iOS **2.2.0 (build 53)**: em preparação na branch `release/2.2.0`, ainda não enviada (a 2.1.1 está em revisão). CI verde.
+- iOS **2.2.0 (build 53)**: integrada à `main` pelo PR #2 e enviada à App Review em 2026-12-25 (`WAITING_FOR_REVIEW`), com liberação automática após a aprovação. CI verde.
   Feita por 6 agentes Haiku em paralelo; detalhes em `RELATORIO_2.2.0.md`.
   App: lembrete diário opcional (notificação local); "Sua semana" com meta semanal; Temas do Catecismo (24 temas); espaçamento entre linhas e letras e margens ajustáveis; cores fortes com "Aumentar contraste"; telas que se reorganizam nos maiores tamanhos de texto; marca discreta na imagem de citação.
   Dados: chaves de dia sempre gregorianas; posições e capítulos concluídos lidos item a item.
   Loja: subtítulo, palavras-chave, descrição, texto promocional e notas da versão revistos nos 4 idiomas (`store-kit/ASO_NOTAS.md`).
   Capturas aprovadas (iPhone e iPad): execução 51623140271, commit 3ca1192.
-  Pendente: teste no aparelho e revisão das traduções novas; enviar depois da aprovação da 2.1.1.
+  Pendente: teste no aparelho e revisão das traduções novas; criar a tag `v2.2.0` depois da aprovação.
 
-- iOS **2.1.1 (build 52)**: integrada à `main` pelo PR #1 e enviada à App Review em 2026-12-23 (`WAITING_FOR_REVIEW`), com liberação automática após a aprovação. Capturas da execução 51224918814.
+- iOS **2.1.1 (build 52)**: integrada à `main` pelo PR #1 e publicada na App Store (`READY_FOR_SALE`), tag `v2.1.1`. Capturas da execução 51224918814.
   Feita por 6 agentes em paralelo a partir do `PLANO_DE_MELHORIA.md` (itens 3, 5, 6, 9, 11, 12, 13, 18, 20, 38, 40).
   App: pedido de avaliação (Terço concluído ou 7 dias seguidos, uma vez por versão, desligado nos testes); ações do VoiceOver nos parágrafos (salvar/remover citação, compartilhar como imagem, copiar); botão "Explorar a biblioteca" quebra linha em textos grandes.
   Correção: uma citação salva corrompida descartava a lista inteira, e o próximo salvamento apagava todas. Agora só a entrada ilegível é ignorada.
@@ -18,7 +18,6 @@
   CI: Ruby 3.4 e fastlane via `Gemfile`/`bundle exec`; simulador iPhone 17 Pro; novo `ios-status.yml` (só leitura) com versões e builds do App Store Connect. Ele só pode ser disparado depois de estar na `main`.
   Site: páginas em pt/en/es/fr com os recursos da 2.x.
   Notas de versão da 2.1.1 escritas nos 4 idiomas.
-  Pendente: teste no aparelho; criar a tag `v2.1.1` depois da aprovação.
 
 - iOS **2.1.0 (build 51)**: publicada na App Store (`READY_FOR_SALE`), tag `v2.1.0`.
   Entregue: animações que respeitam "Reduzir movimento"; testes do Terço e do conteúdo do dia.
