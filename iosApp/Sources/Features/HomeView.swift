@@ -27,6 +27,7 @@ struct HomeView: View {
     var body: some View {
         ScreenScroll {
             hero
+            liturgicalBadge
 
             if let guide = library.continueReadingGuide {
                 VStack(alignment: .leading, spacing: 12) {
@@ -80,6 +81,44 @@ struct HomeView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Date() }
         }
+        .onAppear { today = Date() }
+    }
+
+    /// Liturgical season of `today`, from the device's own calendar. The mark is decorative; the text carries the meaning.
+    private var liturgicalBadge: some View {
+        let day = LiturgicalCalendar.day(for: today, calendar: Calendar.current)
+        let title = L10n.string(day.season.titleKey, locale)
+        let detail = liturgicalDetail(day)
+        let label = detail.map { L10n.format("Tempo litúrgico: %@, %@", locale, title, $0) }
+            ?? L10n.format("Tempo litúrgico: %@", locale, title)
+        return HStack(spacing: 12) {
+            Circle()
+                .fill(CatecismoTheme.liturgical(day.color))
+                .overlay { Circle().stroke(CatecismoTheme.muted.opacity(0.5), lineWidth: 1) }
+                .frame(width: 14, height: 14)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: title)
+                    .font(.system(.subheadline, design: .serif).weight(.semibold))
+                    .foregroundStyle(CatecismoTheme.ink)
+                if let detail {
+                    Text(verbatim: detail)
+                        .font(.footnote)
+                        .foregroundStyle(CatecismoTheme.muted)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .card(padding: 14, radius: 18)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: label))
+        .accessibilityIdentifier("liturgical-season")
+    }
+
+    /// The named day (such as "Domingo de Ramos") or the week of the season, in the app language.
+    private func liturgicalDetail(_ day: LiturgicalDay) -> String? {
+        if let specialKey = day.specialKey { return L10n.string(specialKey, locale) }
+        if let week = day.week, let key = day.season.weekKey { return L10n.format(key, locale, week) }
+        return nil
     }
 
     /// Side by side normally; stacked at accessibility sizes, where the title needs the full width.

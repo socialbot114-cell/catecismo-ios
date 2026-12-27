@@ -15,6 +15,17 @@ enum CatecismoTheme {
     static let goldText = adaptive(light: 0x87621C, dark: 0xE3BD72, highLight: 0x5E4210, highDark: 0xF5D08A)
     static let hairline = adaptive(light: 0xE4DDCB, dark: 0x28324A, highLight: 0x8A8370, highDark: 0x6B7590)
 
+    /// Tint of a liturgical day. It only marks the day beside text, which is always drawn in `ink` or `muted`.
+    static func liturgical(_ color: LiturgicalColor) -> Color {
+        switch color {
+        case .violet: return adaptive(light: 0x6B3FA0, dark: 0xB89CE6)
+        case .white: return adaptive(light: 0xFFFFFF, dark: 0xEDEAE0)
+        case .green: return adaptive(light: 0x2F7D4B, dark: 0x6FC48F)
+        case .red: return adaptive(light: 0xB3261E, dark: 0xF07A70)
+        case .rose: return adaptive(light: 0xC2578A, dark: 0xF2A0BE)
+        }
+    }
+
     // The hero surfaces stay navy and gold in both appearances.
     static let navy = Color(hex: 0x12294B)
     static let navyDeep = Color(hex: 0x060E1E)
