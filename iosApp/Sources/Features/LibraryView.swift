@@ -12,8 +12,10 @@ struct LibraryView: View {
     @State private var searchedQuery = ""
     @State private var filter = Filter.all
     @FocusState private var searchFocused: Bool
+    @AppStorage(RecentSearches.storageKey) private var recentSearchesData = ""
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var recentSearches: [String] { RecentSearches.decode(recentSearchesData) }
     private var matchedGuides: [Guide] { results.guideIDs.compactMap(library.guide(withID:)) }
     private var isSearchPending: Bool { !trimmedQuery.isEmpty && searchedQuery != trimmedQuery }
     private var categories: [String] { library.guides.filter { !$0.isCatechism }.map(\.category).uniqued() }
@@ -34,8 +36,7 @@ struct LibraryView: View {
         let terms = LibrarySearchIndex.terms(in: trimmedQuery)
         guard !terms.isEmpty else { return [] }
         return library.prayerBook.prayers.filter { prayer in
-            let text = LibrarySearchIndex.fold("\(prayer.title) \(prayer.paragraphs.joined(separator: " "))")
-            return terms.allSatisfy { text.contains($0) }
+            SearchableText("\(prayer.title) \(prayer.paragraphs.joined(separator: " "))").matchesAll(terms)
         }
     }
 
@@ -60,6 +61,9 @@ struct LibraryView: View {
             searchField
 
             if trimmedQuery.isEmpty {
+                if searchFocused && !recentSearches.isEmpty {
+                    recentSearchesSection
+                }
                 filterChips
                 if showsThemesEntry {
                     themesEntry
@@ -129,7 +133,10 @@ struct LibraryView: View {
             TextField("Buscar palavra, tema ou parágrafo", text: $query)
                 .focused($searchFocused)
                 .submitLabel(.search)
-                .onSubmit { searchFocused = false }
+                .onSubmit {
+                    remember(trimmedQuery)
+                    searchFocused = false
+                }
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .accessibilityIdentifier("library-search-field")
@@ -147,6 +154,55 @@ struct LibraryView: View {
         .frame(minHeight: 52)
         .background(CatecismoTheme.paper, in: Capsule())
         .overlay(Capsule().stroke(CatecismoTheme.hairline, lineWidth: 1))
+    }
+
+    /// Shown while the field is focused and empty. Tapping a row runs that search again.
+    private var recentSearchesSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .center, spacing: 12) {
+                Text("Buscas recentes")
+                    .font(.headline)
+                    .foregroundStyle(CatecismoTheme.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+                Button("Limpar") { recentSearchesData = "" }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(CatecismoTheme.accent)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("recent-searches-clear")
+            }
+            ForEach(recentSearches, id: \.self) { search in
+                Button { reopenRecentSearch(search) } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "clock.arrow.circlepath")
+                            .foregroundStyle(CatecismoTheme.muted)
+                            .accessibilityHidden(true)
+                        Text(verbatim: search)
+                            .font(.body)
+                            .foregroundStyle(CatecismoTheme.ink)
+                            .multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("recent-search-row")
+            }
+        }
+        .card(padding: 14, radius: 18)
+        .accessibilityIdentifier("recent-searches")
+    }
+
+    private func reopenRecentSearch(_ search: String) {
+        query = search
+        remember(search)
+        searchFocused = false
+    }
+
+    /// Keeps a search in the recent list. Called when a search is submitted, reopened, or one of its results is opened.
+    private func remember(_ search: String) {
+        recentSearchesData = RecentSearches.encode(RecentSearches.insert(search, into: recentSearches))
     }
 
     private var filterChips: some View {
@@ -185,12 +241,14 @@ struct LibraryView: View {
                     PrayerRow(prayer: prayer)
                 }
                 .buttonStyle(.plain)
+                .simultaneousGesture(TapGesture().onEnded { remember(trimmedQuery) })
             }
         }
         // When a paragraph number was asked for, that paragraph comes first, without guide cards above it.
         let askedForNumber = LibrarySearchIndex.requestedParagraphNumber(in: searchedQuery) != nil && !results.hits.isEmpty
         if !matchedGuides.isEmpty && !askedForNumber {
             GuideGrid(guides: matchedGuides)
+                .simultaneousGesture(TapGesture().onEnded { remember(searchedQuery) })
         }
         if !results.hits.isEmpty {
             SectionHeading(title: "Trechos encontrados", subtitle: "Toque para abrir o parágrafo")
@@ -201,6 +259,7 @@ struct LibraryView: View {
                             SearchHitRow(guide: guide, hit: hit, terms: LibrarySearchIndex.terms(in: searchedQuery))
                         }
                         .buttonStyle(.plain)
+                        .simultaneousGesture(TapGesture().onEnded { remember(searchedQuery) })
                         .accessibilityIdentifier("search-hit")
                     }
                 }
@@ -233,18 +292,18 @@ struct LibraryView: View {
 private struct SearchHitRow: View {
     let guide: Guide
     let hit: SearchHit
-    let terms: [String]
+    let terms: [SearchTerm]
 
+    /// Built piece by piece, so a word matched through its stem ("sacramento" for "sacramentos") is highlighted too.
     private var highlightedSnippet: AttributedString {
-        var text = AttributedString(hit.snippet)
-        for term in terms where term.count > 1 {
-            var searchStart = text.startIndex
-            while searchStart < text.endIndex,
-                  let range = text[searchStart...].range(of: term, options: [.caseInsensitive, .diacriticInsensitive]) {
-                text[range].backgroundColor = CatecismoTheme.highlight
-                text[range].inlinePresentationIntent = .stronglyEmphasized
-                searchStart = range.upperBound
+        var text = AttributedString()
+        for segment in LibrarySearchIndex.highlightSegments(of: hit.snippet, terms: terms) {
+            var part = AttributedString(segment.text)
+            if segment.isMatch {
+                part.backgroundColor = CatecismoTheme.highlight
+                part.inlinePresentationIntent = .stronglyEmphasized
             }
+            text += part
         }
         return text
     }
