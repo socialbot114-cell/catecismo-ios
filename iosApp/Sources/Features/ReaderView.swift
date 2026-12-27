@@ -9,11 +9,13 @@ struct ReaderView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @AppStorage(ReaderTextSize.preferenceKey) private var textSizeSelection = ReaderTextSize.standard.rawValue
     @AppStorage(ReaderLineSpacing.preferenceKey) private var lineSpacingSelection = ReaderLineSpacing.standard.rawValue
     @AppStorage(ReaderLetterSpacing.preferenceKey) private var letterSpacingSelection = ReaderLetterSpacing.standard.rawValue
     @AppStorage(ReaderMargins.preferenceKey) private var marginsSelection = ReaderMargins.standard.rawValue
     @AppStorage(ReviewPrompt.versionKey) private var reviewPromptVersion = ""
+    @AppStorage(SpeechReader.autoAdvanceKey) private var continuesToNextChapter = true
     @StateObject private var speech = SpeechReader()
     @State private var selectedChapter = 0
     @State private var visibleParagraphs: Set<Int> = []
@@ -26,6 +28,7 @@ struct ReaderView: View {
     @State private var sharedPassage: SharedPassage?
     @State private var editedNote: NoteTarget?
     @State private var showsGuideCompleted = false
+    @State private var showsVoiceHelp = false
 
     let guide: Guide
     var target: ReadingPosition? = nil
@@ -42,7 +45,7 @@ struct ReaderView: View {
     private var lineSpacing: ReaderLineSpacing { ReaderLineSpacing(rawValue: lineSpacingSelection) ?? .standard }
     private var letterSpacing: ReaderLetterSpacing { ReaderLetterSpacing(rawValue: letterSpacingSelection) ?? .standard }
     private var margins: ReaderMargins { ReaderMargins(rawValue: marginsSelection) ?? .standard }
-    private var speechKey: String { "\(guide.storageKey)#\(selectedChapter)" }
+    private var speechKey: String { narrationKey(selectedChapter) }
     private var isSpeechForThisChapter: Bool { speech.sourceKey == speechKey && speech.isActive }
     private var topVisibleParagraph: Int { visibleParagraphs.min() ?? 0 }
 
@@ -90,14 +93,22 @@ struct ReaderView: View {
             } message: {
                 Text(verbatim: L10n.format("Você concluiu “%@”.", locale, guide.title))
             }
+            .alert(L10n.string("Como baixar vozes melhores", locale), isPresented: $showsVoiceHelp) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(verbatim: L10n.string("Abra Ajustes › Acessibilidade › Conteúdo Falado › Vozes, escolha Português (Brasil) e baixe uma voz “Aprimorada” ou “Premium”. Depois volte ao Catecismo e escolha a voz em Opções de leitura › Voz.", locale))
+            }
             .sensoryFeedback(.success, trigger: quoteSavedCount)
             .onAppear {
                 // The Catechism is Portuguese in every UI language, so the voice follows the text, not the interface.
                 speech.setLanguage(guide.contentLanguage)
+                speech.onFinishedAll = { continueInNextChapter() }
                 sessionStart = Date()
                 restorePositionIfNeeded()
             }
             .onDisappear {
+                // The hook captures this view; clearing it avoids a reference cycle with the speech reader.
+                speech.onFinishedAll = nil
                 speech.stop()
                 saveReadingState()
             }
@@ -244,6 +255,16 @@ struct ReaderView: View {
                 }
                 .pickerStyle(.menu)
 
+                Picker(selection: Binding(get: { speech.sleepTimer }, set: { speech.setSleepTimer($0) })) {
+                    ForEach(SleepTimerOption.allCases) { option in
+                        Text(verbatim: option.title(locale)).tag(option)
+                    }
+                } label: {
+                    Label("Timer de sono", systemImage: "moon.zzz")
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("sleep-timer-picker")
+
                 Picker(selection: Binding(
                     get: { speech.selectedVoiceIdentifier ?? "" },
                     set: { identifier in
@@ -262,6 +283,16 @@ struct ReaderView: View {
                     Label("Voz", systemImage: "person.wave.2")
                 }
                 .pickerStyle(.menu)
+
+                Toggle(isOn: $continuesToNextChapter) {
+                    Label("Continuar no próximo capítulo", systemImage: "forward.end")
+                }
+                .accessibilityIdentifier("auto-advance-toggle")
+
+                Button { showsVoiceHelp = true } label: {
+                    Label("Como baixar vozes melhores", systemImage: "info.circle")
+                }
+                .accessibilityIdentifier("voice-help-button")
             } label: {
                 Image(systemName: "textformat.size")
             }
@@ -492,19 +523,40 @@ struct ReaderView: View {
 
     // MARK: - Narration
 
+    private func narrationKey(_ index: Int) -> String { "\(guide.storageKey)#\(index)" }
+
     private func togglePlayback(_ chapter: Chapter) {
         if isSpeechForThisChapter {
             speech.togglePlayPause()
             return
         }
+        speakChapter(chapter, at: selectedChapter, startAt: topVisibleParagraph)
+    }
+
+    private func speakChapter(_ chapter: Chapter, at index: Int, startAt: Int) {
         let paragraphs = guide.isCatechism ? chapter.paragraphs.map(CatechismText.displayText) : chapter.paragraphs
         speech.speak(
             paragraphs + (chapter.reflectionQuestions ?? []),
-            startAt: topVisibleParagraph,
-            sourceKey: speechKey,
+            startAt: startAt,
+            sourceKey: narrationKey(index),
             title: chapter.title,
             subtitle: guide.title
         )
+    }
+
+    /// Called by the speech reader when the last paragraph of the chapter ends. Returns false to stop narration.
+    private func continueInNextChapter() -> Bool {
+        let next = selectedChapter + 1
+        guard SpeechReader.shouldAutoAdvance(
+            isLastParagraph: true,
+            hasNextChapter: guide.chapters.indices.contains(next),
+            autoAdvance: continuesToNextChapter,
+            timer: speech.sleepTimer
+        ) else { return false }
+        completeCurrentChapter()
+        // Starts with the next chapter's key, so the chapter change that follows does not stop this narration.
+        speakChapter(guide.chapters[next], at: next, startAt: 0)
+        return true
     }
 
     private var miniPlayer: some View {
@@ -517,12 +569,7 @@ struct ReaderView: View {
             playerButton("forward.fill", label: "Próximo parágrafo") { speech.next() }
                 .disabled(speech.currentParagraphIndex + 1 >= speech.totalParagraphs)
             Spacer(minLength: 4)
-            Text(verbatim: L10n.format("Parágrafo %lld de %lld", locale, max(speech.currentParagraphIndex, 0) + 1, speech.totalParagraphs))
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(CatecismoTheme.muted)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
+            playerStatus
             Spacer(minLength: 4)
             playerButton("xmark", label: "Parar narração") { speech.stop() }
                 .accessibilityIdentifier("speech-stop-button")
@@ -545,6 +592,59 @@ struct ReaderView: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(Text(label))
+    }
+
+    /// Paragraph counter and sleep timer. They stack at accessibility sizes so the buttons keep their room.
+    @ViewBuilder private var playerStatus: some View {
+        let counter = Text(verbatim: L10n.format("Parágrafo %lld de %lld", locale, max(speech.currentParagraphIndex, 0) + 1, speech.totalParagraphs))
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(CatecismoTheme.muted)
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(spacing: 2) {
+                counter
+                sleepTimerIndicator
+            }
+        } else {
+            HStack(spacing: 8) {
+                counter
+                sleepTimerIndicator
+            }
+        }
+    }
+
+    @ViewBuilder private var sleepTimerIndicator: some View {
+        if let deadline = speech.sleepDeadline {
+            TimelineView(.everyMinute) { context in
+                let minutes = max(1, Int((deadline.timeIntervalSince(context.date) / 60).rounded(.up)))
+                sleepIndicator(
+                    text: L10n.format("%lld min", locale, minutes),
+                    accessibility: L10n.format("Timer de sono: %lld min restantes", locale, minutes)
+                )
+            }
+        } else if speech.isActive, speech.sleepTimer == .endOfChapter {
+            let sleepTitle = L10n.string("Timer de sono", locale)
+            sleepIndicator(text: nil, accessibility: "\(sleepTitle): \(speech.sleepTimer.title(locale))")
+        }
+    }
+
+    private func sleepIndicator(text: String?, accessibility: String) -> some View {
+        HStack(spacing: 3) {
+            Image(systemName: "moon.zzz")
+            if let text {
+                Text(verbatim: text)
+            }
+        }
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(CatecismoTheme.accent)
+        .monospacedDigit()
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: accessibility))
+        .accessibilityIdentifier("sleep-timer-indicator")
     }
 
     // MARK: - State

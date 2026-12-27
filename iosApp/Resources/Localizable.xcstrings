@@ -85,6 +85,62 @@
         }
       }
     },
+    "%lld min" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld minutos" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minutos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minutes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minutos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minutes"
+          }
+        }
+      }
+    },
     "%lldº mistério" : {
       "localizations" : {
         "pt-BR" : {
@@ -389,6 +445,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La vie éternelle"
+          }
+        }
+      }
+    },
+    "Abra Ajustes › Acessibilidade › Conteúdo Falado › Vozes, escolha Português (Brasil) e baixe uma voz “Aprimorada” ou “Premium”. Depois volte ao Catecismo e escolha a voz em Opções de leitura › Voz." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra Ajustes › Acessibilidade › Conteúdo Falado › Vozes, escolha Português (Brasil) e baixe uma voz “Aprimorada” ou “Premium”. Depois volte ao Catecismo e escolha a voz em Opções de leitura › Voz."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings › Accessibility › Spoken Content › Voices, choose Portuguese (Brazil) and download an “Enhanced” or “Premium” voice. Then return to Catecismo and pick it under Reading options › Voice."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Ajustes › Accesibilidad › Contenido leído › Voces, elige portugués (Brasil) y descarga una voz “Mejorada” o “Premium”. Luego vuelve a Catecismo y elígela en Opciones de lectura › Voz."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Réglages › Accessibilité › Contenu énoncé › Voix, choisissez le portugais (Brésil) et téléchargez une voix « Améliorée » ou « Premium ». Revenez ensuite à Catecismo et choisissez-la dans Options de lecture › Voix."
           }
         }
       }
@@ -1485,6 +1569,34 @@
         }
       }
     },
+    "Como baixar vozes melhores" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como baixar vozes melhores"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to download better voices"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo descargar voces mejores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment télécharger de meilleures voix"
+          }
+        }
+      }
+    },
     "Compacto" : {
       "localizations" : {
         "pt-BR" : {
@@ -1849,6 +1961,34 @@
         }
       }
     },
+    "Continuar no próximo capítulo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar no próximo capítulo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue to the next chapter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir con el siguiente capítulo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer au chapitre suivant"
+          }
+        }
+      }
+    },
     "Continue sua leitura" : {
       "localizations" : {
         "pt-BR" : {
@@ -1901,6 +2041,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copier"
+          }
+        }
+      }
+    },
+    "Desligado" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligado"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
           }
         }
       }
@@ -2461,6 +2629,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        }
+      }
+    },
+    "Fim do capítulo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fim do capítulo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End of chapter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin del capítulo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin du chapitre"
           }
         }
       }
@@ -5065,6 +5261,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rosaire terminé"
+          }
+        }
+      }
+    },
+    "Timer de sono" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer de sono"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporizador de sueño"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuterie de sommeil"
+          }
+        }
+      }
+    },
+    "Timer de sono: %lld min restantes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer de sono: %lld min restantes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer: %lld min remaining"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporizador de sueño: %lld min restantes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuterie de sommeil : %lld min restantes"
           }
         }
       }

@@ -18,6 +18,55 @@ enum SpeechRate: Double, CaseIterable, Identifiable {
     }
 }
 
+/// Sleep timer choices. Timed options pause narration when they run out; "end of chapter" applies where the chapter ends.
+enum SleepTimerOption: CaseIterable, Identifiable {
+    case off
+    case minutes5
+    case minutes15
+    case minutes30
+    case minutes45
+    case minutes60
+    case endOfChapter
+
+    var id: String {
+        switch self {
+        case .off: return "off"
+        case .minutes5: return "5"
+        case .minutes15: return "15"
+        case .minutes30: return "30"
+        case .minutes45: return "45"
+        case .minutes60: return "60"
+        case .endOfChapter: return "end-of-chapter"
+        }
+    }
+
+    /// nil for the options that do not count down.
+    var minutes: Int? {
+        switch self {
+        case .off, .endOfChapter: return nil
+        case .minutes5: return 5
+        case .minutes15: return 15
+        case .minutes30: return 30
+        case .minutes45: return 45
+        case .minutes60: return 60
+        }
+    }
+
+    /// Portuguese source text, which is also the catalog key. Timed options hold a `%lld` for the minutes.
+    var labelKey: String {
+        switch self {
+        case .off: return "Desligado"
+        case .endOfChapter: return "Fim do capítulo"
+        case .minutes5, .minutes15, .minutes30, .minutes45, .minutes60: return "%lld minutos"
+        }
+    }
+
+    func title(_ locale: Locale) -> String {
+        if let minutes { return L10n.format(labelKey, locale, minutes) }
+        return L10n.string(labelKey, locale)
+    }
+}
+
 final class SpeechReader: NSObject, ObservableObject {
     @Published private(set) var isSpeaking = false
     @Published private(set) var isPaused = false
@@ -28,9 +77,15 @@ final class SpeechReader: NSObject, ObservableObject {
     @Published private(set) var rate: SpeechRate = .normal
     /// Identifies what is being read (guide and chapter), so the reader can tell whether the player belongs to the visible chapter.
     @Published private(set) var sourceKey: String?
+    @Published private(set) var sleepTimer: SleepTimerOption = .off
+    /// When the running sleep timer pauses narration. nil when no countdown is running.
+    @Published private(set) var sleepDeadline: Date?
 
     var isActive: Bool { isSpeaking || isPaused }
     var selectedVoiceName: String? { voices.first(where: { $0.identifier == selectedVoiceIdentifier })?.name }
+
+    /// Asked when the last paragraph of the text ends. Return true after starting more narration (the next chapter); otherwise narration stops.
+    var onFinishedAll: (() -> Bool)?
 
     private let synthesizer = AVSpeechSynthesizer()
     private let defaults: UserDefaults
@@ -40,8 +95,10 @@ final class SpeechReader: NSObject, ObservableObject {
     private var nowPlayingTitle = ""
     private var nowPlayingSubtitle = ""
     private var remoteCommandTargets: [(MPRemoteCommand, Any)] = []
+    private var sleepWorkItem: DispatchWorkItem?
 
     private static let rateKey = "catecismo.voice.rate"
+    static let autoAdvanceKey = "catecismo.speech.autoAdvance"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -54,6 +111,7 @@ final class SpeechReader: NSObject, ObservableObject {
 
     deinit {
         NotificationCenter.default.removeObserver(self)
+        sleepWorkItem?.cancel()
         synthesizer.stopSpeaking(at: .immediate)
         unregisterRemoteCommands()
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
@@ -90,6 +148,7 @@ final class SpeechReader: NSObject, ObservableObject {
     }
 
     func speak(_ paragraphs: [String], startAt: Int = 0, sourceKey: String, title: String, subtitle: String) {
+        let wasActive = isActive
         cancelCurrentUtterance()
         self.paragraphs = paragraphs
         self.sourceKey = sourceKey
@@ -100,6 +159,8 @@ final class SpeechReader: NSObject, ObservableObject {
         activateSession()
         registerRemoteCommands()
         speakParagraph(at: min(max(startAt, 0), paragraphs.count - 1))
+        // Moving on to the next chapter keeps the countdown already running; a new session starts it.
+        if !wasActive { armSleepTimer() }
     }
 
     func resume() {
@@ -127,6 +188,8 @@ final class SpeechReader: NSObject, ObservableObject {
 
     func stop() {
         cancelCurrentUtterance()
+        cancelSleepCountdown()
+        sleepTimer = .off
         isSpeaking = false
         isPaused = false
         currentParagraphIndex = -1
@@ -154,6 +217,23 @@ final class SpeechReader: NSObject, ObservableObject {
         rate = newRate
         defaults.set(newRate.rawValue, forKey: Self.rateKey)
         restartCurrentParagraphIfNeeded()
+    }
+
+    /// Outside narration the choice is kept and its countdown starts with the next `speak`.
+    func setSleepTimer(_ option: SleepTimerOption) {
+        sleepTimer = option
+        armSleepTimer()
+    }
+
+    /// The end time of a timed option, counted from `now`. nil for options that do not count down.
+    static func deadline(for option: SleepTimerOption, from now: Date) -> Date? {
+        guard let minutes = option.minutes else { return nil }
+        return now.addingTimeInterval(TimeInterval(minutes) * 60)
+    }
+
+    /// Whether narration moves on to the next chapter when a paragraph ends. "End of chapter" always stops there.
+    static func shouldAutoAdvance(isLastParagraph: Bool, hasNextChapter: Bool, autoAdvance: Bool, timer: SleepTimerOption) -> Bool {
+        isLastParagraph && hasNextChapter && autoAdvance && timer != .endOfChapter
     }
 
     func next() {
@@ -191,6 +271,31 @@ final class SpeechReader: NSObject, ObservableObject {
         if synthesizer.isSpeaking || synthesizer.isPaused {
             synthesizer.stopSpeaking(at: .immediate)
         }
+    }
+
+    /// Starts the countdown for the selected timed option while narration is active.
+    private func armSleepTimer() {
+        cancelSleepCountdown()
+        let now = Date()
+        guard isActive, let deadline = Self.deadline(for: sleepTimer, from: now) else { return }
+        sleepDeadline = deadline
+        let item = DispatchWorkItem { [weak self] in self?.sleepTimerFired() }
+        sleepWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + deadline.timeIntervalSince(now), execute: item)
+    }
+
+    private func cancelSleepCountdown() {
+        sleepWorkItem?.cancel()
+        sleepWorkItem = nil
+        sleepDeadline = nil
+    }
+
+    /// Pauses rather than stops, so the listener can resume where they were. The timer is spent after it fires.
+    private func sleepTimerFired() {
+        sleepWorkItem = nil
+        sleepDeadline = nil
+        sleepTimer = .off
+        pause()
     }
 
     private func activateSession() {
@@ -277,7 +382,8 @@ extension SpeechReader: AVSpeechSynthesizerDelegate {
             let nextIndex = self.currentParagraphIndex + 1
             if self.paragraphs.indices.contains(nextIndex) {
                 self.speakParagraph(at: nextIndex)
-            } else {
+            } else if self.onFinishedAll?() != true {
+                // Nothing follows: no next chapter, the setting is off, or the sleep timer ends with this chapter.
                 self.stop()
             }
         }
