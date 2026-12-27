@@ -2,6 +2,12 @@
 
 ## Versões
 
+- iOS **2.3.0 (build 54)**: em preparação na branch `release/2.3.0`. CI verde (143 testes unitários, 8 de interface).
+  Feita por 5 agentes Haiku em paralelo; detalhes em `RELATORIO_2.3.0.md`.
+  App: notas pessoais nos parágrafos; busca com singular e plural, relevância e buscas recentes; timer de sono e narração que segue para o próximo capítulo; tempo litúrgico no início; links `catecismo://`; Atalhos e Siri ("Parágrafo do dia", "Rezar o terço"); guias, orações e temas no Spotlight.
+  Loja: notas da versão e descrição atualizadas nos 4 idiomas.
+  Pendente: teste no aparelho e revisão das traduções novas.
+
 - iOS **2.2.0 (build 53)**: publicada na App Store (`READY_FOR_SALE`), tag `v2.2.0`. Integrada à `main` pelo PR #2.
   Feita por 6 agentes Haiku em paralelo; detalhes em `RELATORIO_2.2.0.md`.
   App: lembrete diário opcional (notificação local); "Sua semana" com meta semanal; Temas do Catecismo (24 temas); espaçamento entre linhas e letras e margens ajustáveis; cores fortes com "Aumentar contraste"; telas que se reorganizam nos maiores tamanhos de texto; marca discreta na imagem de citação.
