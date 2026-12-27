@@ -16,10 +16,11 @@ GUIAS DE FÉ
 • Em português, inglês, espanhol e francês.
 
 LEITURA CONFORTÁVEL
-• Narração com a voz do aparelho, sem internet, com controles na tela bloqueada.
+• Narração com a voz do aparelho, sem internet, com controles na tela bloqueada e timer de sono.
 • Modo claro e escuro, tamanho do texto, espaçamento e margens ajustáveis.
-• Favoritos, citações para compartilhar como imagem, progresso e sequência de dias de leitura.
+• Favoritos, notas pessoais nos parágrafos, citações para compartilhar como imagem, progresso e sequência de dias de leitura.
 • Meta semanal opcional e lembrete diário opcional, feito no próprio aparelho.
+• Tempo litúrgico na tela inicial e atalhos para a Siri: "Parágrafo do dia" e "Rezar o terço".
 
 PRIVACIDADE
 • Sem conta, anúncios ou rastreamento. Todo o conteúdo fica no aparelho.

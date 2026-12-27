@@ -16,10 +16,11 @@ GUIDES DE LA FOI
 • En français, anglais, espagnol et portugais.
 
 LECTURE CONFORTABLE
-• Lecture audio avec la voix de l’appareil, hors ligne, avec commandes sur l’écran verrouillé.
+• Lecture audio avec la voix de l’appareil, hors ligne, avec commandes sur l’écran verrouillé et minuterie de sommeil.
 • Mode clair et sombre, taille du texte, espacement et marges réglables.
-• Favoris, citations à partager en image, progression et série de jours de lecture.
+• Favoris, notes personnelles sur les paragraphes, citations à partager en image, progression et série de jours de lecture.
 • Objectif hebdomadaire et rappel quotidien facultatifs, programmés sur votre appareil.
+• Le temps liturgique à l’accueil et des raccourcis Siri : « Paragraphe du jour » et « Réciter le chapelet ».
 
 CONFIDENTIALITÉ
 • Sans compte, publicité ni suivi. Tout le contenu est dans l’app et vos données restent sur votre appareil.

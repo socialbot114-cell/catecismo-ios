@@ -16,10 +16,11 @@ GUÍAS DE FE
 • En español, inglés, francés y portugués.
 
 LECTURA CÓMODA
-• Narración con la voz del dispositivo, sin conexión y con controles en la pantalla bloqueada.
+• Narración con la voz del dispositivo, sin conexión, con controles en la pantalla bloqueada y temporizador para dormir.
 • Modo claro y oscuro, con tamaño de texto, espaciado y márgenes ajustables.
-• Favoritos, citas para compartir como imagen, progreso y racha de días de lectura.
+• Favoritos, notas personales en los párrafos, citas para compartir como imagen, progreso y racha de días de lectura.
 • Meta semanal opcional y recordatorio diario opcional, programado en tu dispositivo.
+• Tiempo litúrgico en el inicio y atajos de Siri: "Párrafo del día" y "Rezar el rosario".
 
 PRIVACIDAD
 • Sin cuenta, anuncios ni rastreo. Todo el contenido está en la app y tus datos quedan en tu dispositivo.

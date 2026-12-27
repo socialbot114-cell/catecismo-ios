@@ -16,10 +16,11 @@ FAITH GUIDES
 • Available in English, Spanish, French and Portuguese.
 
 COMFORTABLE READING
-• Narration with the device voice, offline, with lock screen controls.
+• Narration with the device voice, offline, with lock screen controls and a sleep timer.
 • Light and dark mode, with adjustable text size, spacing and margins.
-• Favorites, quotes you can share as an image, and reading progress with a daily streak.
+• Favorites, personal notes on paragraphs, quotes you can share as an image, and reading progress with a daily streak.
 • An optional weekly goal and an optional daily reminder, scheduled on your device.
+• The liturgical season on the home screen, and Siri shortcuts: "Paragraph of the day" and "Pray the Rosary".
 
 PRIVACY
 • No account, ads or tracking. All the content is in the app and your data stays on your device.

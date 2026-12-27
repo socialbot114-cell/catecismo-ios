@@ -1,8 +1,8 @@
-Catecismo 2.2.0 ajuda a criar o hábito da leitura, sem pressa e sem pressão.
+Catecismo 2.3.0 traz recursos para quem estuda e reza todos os dias.
 
-• Lembrete diário opcional: uma notificação local com o parágrafo do dia, no horário que você escolher. Ligue em Ajustes.
-• Temas do Catecismo: sacramentos, mandamentos, oração e outros temas levam direto aos parágrafos.
-• Sua semana: veja os dias de leitura e, se quiser, defina uma meta semanal.
-• Leitura mais confortável: espaçamento entre linhas e letras e margens ajustáveis, e cores mais fortes com "Aumentar contraste" do iPhone.
-• Textos grandes: início, orações e cartões se reorganizam nos maiores tamanhos de texto.
-• Citações compartilhadas como imagem trazem o nome do app.
+• Notas pessoais: escreva uma nota em qualquer parágrafo. Elas ficam em Minha biblioteca, guardadas só no aparelho.
+• Busca melhor: encontra singular e plural ("sacramentos" acha "sacramento"), mostra primeiro os trechos mais relevantes e guarda as buscas recentes.
+• Tempo litúrgico: o início mostra o tempo e a semana do ano litúrgico, com a cor do dia.
+• Narração: timer de sono, continuação no próximo capítulo e dicas para baixar vozes melhores.
+• Atalhos e Siri: "Parágrafo do dia" e "Rezar o terço". Guias, orações e temas aparecem na busca do iPhone.
+• Links como catecismo://paragrafo/27 abrem o parágrafo direto no app.

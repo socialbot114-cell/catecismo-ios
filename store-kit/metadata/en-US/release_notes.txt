@@ -1,8 +1,8 @@
-Catechism 2.2.0 helps you build a reading habit, at your own pace.
+Catechism 2.3.0 brings new tools for daily study and prayer.
 
-• Optional daily reminder: a local notification with the paragraph of the day, at the time you choose. Turn it on in Settings.
-• Catechism themes: sacraments, commandments, prayer and other themes take you straight to the paragraphs.
-• Your week: see your reading days and, if you like, set a weekly goal.
-• More comfortable reading: adjustable line spacing, letter spacing and margins, and stronger colours with the iPhone's Increase Contrast setting.
-• Large text: the home screen, prayers and cards rearrange at the largest text sizes.
-• Quotes shared as an image now carry the app's name.
+• Personal notes: write a note on any paragraph. Notes are listed in My Library and stay on your device.
+• Better search: singular and plural forms match ("sacraments" finds "sacrament"), the most relevant passages come first, and recent searches are kept.
+• Liturgical season: the home screen shows the season and week of the liturgical year, with the colour of the day.
+• Narration: sleep timer, continuation into the next chapter, and tips for downloading better voices.
+• Shortcuts and Siri: "Paragraph of the day" and "Pray the Rosary". Guides, prayers and themes appear in iPhone search.
+• Links such as catecismo://paragraph/27 open the paragraph directly in the app.
