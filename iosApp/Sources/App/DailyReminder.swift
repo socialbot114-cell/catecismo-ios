@@ -92,13 +92,11 @@ enum DailyReminder {
     }
 }
 
-/// Owns the reminder's permission state, its scheduled requests and the route opened by a tap.
+/// Owns the reminder's permission state and its scheduled requests. A tapped reminder hands its route to RouteInbox.
 @MainActor
 final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
     static let shared = ReminderCenter()
 
-    /// Set by a tapped reminder; RootView consumes it once the library is loaded.
-    @Published private(set) var pendingRoute: Route?
     /// True when iOS refuses notifications for the app, so Settings explains how to turn them on.
     @Published private(set) var isDenied = false
 
@@ -130,13 +128,6 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
         for request in requests {
             center.add(request) { _ in }
         }
-    }
-
-    /// Returns the pending route once and clears it.
-    func consumePendingRoute() -> Route? {
-        let route = pendingRoute
-        pendingRoute = nil
-        return route
     }
 
     private static func requests(from library: LibraryViewModel, locale: Locale) -> [UNNotificationRequest] {
@@ -196,7 +187,7 @@ final class ReminderCenter: NSObject, ObservableObject, UNUserNotificationCenter
     ) {
         if let route = DailyReminder.route(from: response.notification.request.content.userInfo) {
             Task { @MainActor in
-                ReminderCenter.shared.pendingRoute = route
+                RouteInbox.shared.post(route)
             }
         }
         completionHandler()

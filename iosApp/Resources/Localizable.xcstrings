@@ -393,6 +393,90 @@
         }
       }
     },
+    "Abre o parágrafo de hoje do Catecismo." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o parágrafo de hoje do Catecismo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens today’s paragraph of the Catechism."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el párrafo de hoy del Catecismo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le paragraphe du jour du Catéchisme."
+          }
+        }
+      }
+    },
+    "Abre o terço." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o terço."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Rosary."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el rosario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le chapelet."
+          }
+        }
+      }
+    },
+    "Abre um parágrafo do Catecismo pelo número." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre um parágrafo do Catecismo pelo número."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens a paragraph of the Catechism by its number."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre un párrafo del Catecismo según su número."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre un paragraphe du Catéchisme à partir de son numéro."
+          }
+        }
+      }
+    },
     "Abrir Ajustes" : {
       "localizations" : {
         "pt-BR" : {
@@ -445,6 +529,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir le passage dans le lecteur"
+          }
+        }
+      }
+    },
+    "Abrir parágrafo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir parágrafo"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open paragraph"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir párrafo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir un paragraphe"
           }
         }
       }
@@ -1961,6 +2073,34 @@
         }
       }
     },
+    "Escolha um parágrafo entre 1 e 2865." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um parágrafo entre 1 e 2865."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a paragraph between 1 and 2865."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un párrafo entre el 1 y el 2865."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un paragraphe entre 1 et 2865."
+          }
+        }
+      }
+    },
     "Escolher capítulo" : {
       "localizations" : {
         "pt-BR" : {
@@ -3249,6 +3389,34 @@
         }
       }
     },
+    "Número" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numéro"
+          }
+        }
+      }
+    },
     "O Catecismo é a edição em português (Libreria Editrice Vaticana), transcrita do PDF publicado pela Diocese de Miracema." : {
       "localizations" : {
         "pt-BR" : {
@@ -3753,6 +3921,34 @@
         }
       }
     },
+    "Parágrafo do dia" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parágrafo do dia"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraph of the day"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Párrafo del día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paragraphe du jour"
+          }
+        }
+      }
+    },
     "Pausar" : {
       "localizations" : {
         "pt-BR" : {
@@ -4253,6 +4449,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prier à nouveau"
+          }
+        }
+      }
+    },
+    "Rezar o terço" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezar o terço"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pray the Rosary"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezar el rosario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réciter le chapelet"
           }
         }
       }

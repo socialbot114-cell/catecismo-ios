@@ -1,3 +1,4 @@
+import CoreSpotlight
 import SwiftUI
 import UIKit
 
@@ -37,12 +38,15 @@ enum Route: Hashable {
 struct RootView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @EnvironmentObject private var reminders: ReminderCenter
+    @EnvironmentObject private var routes: RouteInbox
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.preferenceKey) private var languageSelection = AppLanguageChoice.system.rawValue
     @AppStorage(AppAppearance.preferenceKey) private var appearance = AppAppearance.system.rawValue
     @State private var selectedSection = AppSection.home
     @State private var homePath: [Route] = []
+    /// The language and content version that were last sent to Spotlight, so each pair is indexed once per launch.
+    @State private var spotlightKey: String?
 
     private var locale: Locale { AppLanguage.locale(for: languageSelection) }
 
@@ -78,15 +82,22 @@ struct RootView: View {
         .onChange(of: appearance, initial: true) { _, value in
             (AppAppearance(rawValue: value) ?? .system).apply()
         }
-        // contentVersion also changes after a language change, so the reminder follows the new text.
+        // contentVersion also changes after a language change, so the reminder and Spotlight follow the new text.
         .onChange(of: library.contentVersion) { _, _ in
             scheduleReminders()
-            openReminderRoute()
+            openPendingRoute()
+            indexSpotlight()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { scheduleReminders() }
         }
-        .onChange(of: reminders.pendingRoute) { _, _ in openReminderRoute() }
+        .onChange(of: routes.pendingRoute) { _, _ in openPendingRoute() }
+        .onOpenURL { url in
+            if let route = DeepLink.route(from: url) { routes.post(route) }
+        }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            if let route = SpotlightIndexer.route(from: activity) { routes.post(route) }
+        }
         .onChange(of: selectedSection) { _, section in
             // The iPad split view rebuilds the detail when the section changes, so a pushed screen must not outlive it.
             if horizontalSizeClass == .regular, section != .home { homePath = [] }
@@ -102,11 +113,20 @@ struct RootView: View {
         Task { await reminders.reschedule(from: library, locale: locale) }
     }
 
-    /// Opens the paragraph or reflection that a tapped reminder points to, once the library can resolve it.
-    private func openReminderRoute() {
-        guard library.loadState == .loaded, let route = reminders.consumePendingRoute() else { return }
+    /// Opens the route of a link, intent, Spotlight result or tapped reminder, once the library can resolve it.
+    private func openPendingRoute() {
+        guard library.loadState == .loaded, let route = routes.consume() else { return }
+        guard route.isAvailable(in: library) else { return }
         selectedSection = .home
         homePath = [route]
+    }
+
+    private func indexSpotlight() {
+        guard library.loadState == .loaded else { return }
+        let key = "\(AppLanguage.contentTag(for: locale))-\(library.contentVersion)"
+        guard spotlightKey != key else { return }
+        spotlightKey = key
+        SpotlightIndexer.reindex(guides: library.guides, prayerBook: library.prayerBook, locale: locale)
     }
 
     private var loading: some View {

@@ -33,12 +33,19 @@ targets:
         buildPhase: resources
       - path: Resources/Localizable.xcstrings
         buildPhase: resources
+      # Siri and Spotlight phrases; the App Intents build step reads this exact file name.
+      - path: Resources/AppShortcuts.xcstrings
+        buildPhase: resources
       - path: Resources/PrivacyInfo.xcprivacy
         buildPhase: resources
     info:
       path: Info.plist
       properties:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        # catecismo://paragrafo/27 and the other links in DeepLink.swift.
+        CFBundleURLTypes:
+          - CFBundleURLName: br.com.CATECISMO.DAIGREJACAToLICA
+            CFBundleURLSchemes: [catecismo]
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Catecismo
         CFBundleIconName: AppIcon

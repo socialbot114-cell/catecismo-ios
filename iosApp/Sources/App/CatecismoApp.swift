@@ -15,6 +15,7 @@ struct CatecismoApp: App {
             RootView()
                 .environmentObject(library)
                 .environmentObject(ReminderCenter.shared)
+                .environmentObject(RouteInbox.shared)
         }
     }
 }
