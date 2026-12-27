@@ -4,6 +4,7 @@ struct MyLibraryView: View {
     @EnvironmentObject private var library: LibraryViewModel
     @Environment(\.locale) private var locale
     @State private var quotePendingRemoval: Quote?
+    @State private var notePendingRemoval: ParagraphNote?
     @State private var sharedPassage: SharedPassage?
     @State private var showsSettings = false
     /// Days per week the reader wants to read; 0 means no goal.
@@ -110,6 +111,27 @@ struct MyLibraryView: View {
                     }
                 }
             }
+
+            VStack(alignment: .leading, spacing: 12) {
+                SectionHeading(title: "Notas")
+                    .accessibilityIdentifier("my-library-notes-heading")
+                if library.notes.isEmpty {
+                    EmptyStateCard(symbol: "note.text", title: "Suas notas aparecerão aqui", message: "No leitor, toque em ··· para escrever uma nota sobre um parágrafo.")
+                } else {
+                    ForEach(library.sortedNotes) { note in
+                        noteRow(note)
+                    }
+                }
+            }
+            .confirmationDialog(
+                L10n.string("Excluir esta nota?", locale),
+                isPresented: Binding(get: { notePendingRemoval != nil }, set: { if !$0 { notePendingRemoval = nil } }),
+                titleVisibility: .visible,
+                presenting: notePendingRemoval
+            ) { note in
+                Button("Excluir nota", role: .destructive) { library.removeNote(note) }
+                Button("Cancelar", role: .cancel) {}
+            }
         }
         .accessibilityIdentifier("screen-saved")
         .toolbar {
@@ -143,6 +165,49 @@ struct MyLibraryView: View {
             parts.append(guide.chapters[position.chapter].title)
         }
         return SharedPassage(text: quote.text, source: parts.compactMap { $0 }.joined(separator: " · "))
+    }
+
+    /// "Catecismo §N" for a Catechism paragraph, otherwise the guide and chapter titles.
+    private func noteSource(_ note: ParagraphNote, in guide: Guide) -> String {
+        guard guide.chapters.indices.contains(note.chapter) else { return guide.title }
+        let chapter = guide.chapters[note.chapter]
+        if guide.isCatechism, chapter.paragraphs.indices.contains(note.paragraph),
+           let number = CatechismText.number(of: chapter.paragraphs[note.paragraph]) {
+            return "\(L10n.string("Catecismo", locale)) §\(number)"
+        }
+        return [guide.title, chapter.title].joined(separator: " · ")
+    }
+
+    private func noteRow(_ note: ParagraphNote) -> some View {
+        let guide = library.guide(withID: note.guideID)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: note.text)
+                .font(.system(.body, design: .serif))
+                .lineSpacing(5)
+                .foregroundStyle(CatecismoTheme.ink)
+            HStack(spacing: 4) {
+                if let guide {
+                    NavigationLink(value: Route.guide(guide.id, ReadingPosition(chapter: note.chapter, paragraph: note.paragraph))) {
+                        Label(noteSource(note, in: guide), systemImage: "arrow.up.right")
+                            .labelStyle(TrailingIconLabelStyle())
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(CatecismoTheme.goldText)
+                            .multilineTextAlignment(.leading)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(Text("Abrir o trecho no leitor"))
+                    .accessibilityIdentifier("note-open-source")
+                }
+                Spacer(minLength: 8)
+                Button(role: .destructive) { notePendingRemoval = note } label: {
+                    Image(systemName: "trash")
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(Text("Excluir nota"))
+            }
+        }
+        .card()
+        .accessibilityIdentifier("note-row")
     }
 
     private func quoteRow(_ quote: Quote) -> some View {

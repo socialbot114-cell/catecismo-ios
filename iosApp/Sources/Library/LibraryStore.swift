@@ -14,6 +14,8 @@ final class LibraryViewModel: ObservableObject {
     @Published private(set) var completedChapters: [String: Set<Int>] = [:]
     @Published private(set) var favorites: Set<String> = []
     @Published private(set) var quotes: [Quote] = []
+    /// Keyed by `ParagraphNote.id`.
+    @Published private(set) var notes: [String: ParagraphNote] = [:]
     @Published private(set) var positions: [String: ReadingPosition] = [:]
     @Published private(set) var readingSeconds: TimeInterval = 0
     @Published private(set) var readingDays: Set<String> = []
@@ -34,6 +36,7 @@ final class LibraryViewModel: ObservableObject {
         static let completedChapters = "catecismo.completedChapters"
         static let favorites = "catecismo.favorites"
         static let quotes = "catecismo.quotes"
+        static let notes = "catecismo.notes"
         static let positions = "catecismo.positions"
         static let readingSeconds = "catecismo.readingSeconds"
         static let readingDays = "catecismo.readingDays"
@@ -250,6 +253,39 @@ final class LibraryViewModel: ObservableObject {
         return nil
     }
 
+    // MARK: - Paragraph notes
+
+    func note(guideID: String, chapter: Int, paragraph: Int) -> ParagraphNote? {
+        notes[ParagraphNote.key(guideID: guideID, chapter: chapter, paragraph: paragraph)]
+    }
+
+    /// Saves the note on a paragraph. Blank text removes it; the text is trimmed and limited to `ParagraphNote.maxLength` characters.
+    func setNote(_ text: String, guideID: String, chapter: Int, paragraph: Int, on date: Date = Date()) {
+        let key = ParagraphNote.key(guideID: guideID, chapter: chapter, paragraph: paragraph)
+        let cleaned = ParagraphNote.cleaned(text)
+        if cleaned.isEmpty {
+            guard notes[key] != nil else { return }
+            notes[key] = nil
+        } else {
+            // Saving the same text again keeps its original date, so the list order does not change.
+            guard notes[key]?.text != cleaned else { return }
+            notes[key] = ParagraphNote(guideID: guideID, chapter: chapter, paragraph: paragraph, text: cleaned, updatedAt: date)
+        }
+        save()
+    }
+
+    func removeNote(_ note: ParagraphNote) {
+        notes[note.id] = nil
+        save()
+    }
+
+    /// Newest first; notes saved at the same moment keep a stable order.
+    var sortedNotes: [ParagraphNote] {
+        notes.values.sorted { lhs, rhs in
+            lhs.updatedAt != rhs.updatedAt ? lhs.updatedAt > rhs.updatedAt : lhs.id < rhs.id
+        }
+    }
+
     // MARK: - Persistence
 
     private func restoreUserData() {
@@ -258,6 +294,7 @@ final class LibraryViewModel: ObservableObject {
         completedChapters = decodeEntries(Set<Int>.self, Keys.completedChapters)
         favorites = Set(defaults.stringArray(forKey: Keys.favorites) ?? [])
         quotes = decodeQuotes()
+        notes = decodeEntries(ParagraphNote.self, Keys.notes)
         positions = decodeEntries(ReadingPosition.self, Keys.positions)
         readingSeconds = max(defaults.double(forKey: Keys.readingSeconds), 0)
         readingDays = Set(defaults.stringArray(forKey: Keys.readingDays) ?? [])
@@ -294,6 +331,7 @@ final class LibraryViewModel: ObservableObject {
         defaults.set(try? JSONEncoder().encode(completedChapters), forKey: Keys.completedChapters)
         defaults.set(Array(favorites), forKey: Keys.favorites)
         defaults.set(try? JSONEncoder().encode(quotes), forKey: Keys.quotes)
+        defaults.set(try? JSONEncoder().encode(notes), forKey: Keys.notes)
         defaults.set(try? JSONEncoder().encode(positions), forKey: Keys.positions)
         defaults.set(readingSeconds, forKey: Keys.readingSeconds)
         defaults.set(Array(readingDays), forKey: Keys.readingDays)

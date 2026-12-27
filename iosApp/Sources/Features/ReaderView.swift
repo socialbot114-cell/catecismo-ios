@@ -24,6 +24,7 @@ struct ReaderView: View {
     @State private var quoteSavedCount = 0
     @State private var showsChapters = false
     @State private var sharedPassage: SharedPassage?
+    @State private var editedNote: NoteTarget?
     @State private var showsGuideCompleted = false
 
     let guide: Guide
@@ -78,6 +79,10 @@ struct ReaderView: View {
             .sheet(isPresented: $showsChapters) { chapterList }
             .sheet(item: $sharedPassage) { passage in
                 QuoteShareView(passage: passage)
+                    .environment(\.locale, locale)
+            }
+            .sheet(item: $editedNote) { target in
+                NoteEditorView(target: target)
                     .environment(\.locale, locale)
             }
             .alert(L10n.string("Guia concluído", locale), isPresented: $showsGuideCompleted) {
@@ -324,8 +329,15 @@ struct ReaderView: View {
         let isQuoted = library.hasQuote(guideID: guide.id, text: paragraph)
         let isHighlighted = (isSpeechForThisChapter && speech.currentParagraphIndex == offset) || highlightedParagraph == offset
         let passage = SharedPassage(text: text, source: source(number: number))
+        let noteTarget = NoteTarget(
+            guideID: guide.id,
+            chapter: selectedChapter,
+            paragraph: offset,
+            paragraphText: text,
+            note: library.note(guideID: guide.id, chapter: selectedChapter, paragraph: offset)
+        )
 
-        let actions = paragraphActions(paragraph, offset: offset, passage: passage, isQuoted: isQuoted)
+        let actions = paragraphActions(paragraph, offset: offset, passage: passage, isQuoted: isQuoted, noteTarget: noteTarget)
         let paragraphText = Text(verbatim: text)
             .font(textSize.font)
             .tracking(letterSpacing.tracking)
@@ -343,6 +355,7 @@ struct ReaderView: View {
                     saveQuote(paragraph, offset: offset)
                 }
             }
+            .accessibilityAction(named: Text(noteTarget.note == nil ? "Adicionar nota" : "Editar nota")) { editedNote = noteTarget }
             .accessibilityAction(named: Text("Compartilhar como imagem")) { sharedPassage = passage }
             .accessibilityAction(named: Text("Copiar")) { UIPasteboard.general.string = passage.plainText }
 
@@ -364,6 +377,10 @@ struct ReaderView: View {
                 }
             }
 
+            if let note = noteTarget.note {
+                InlineParagraphNote(note: note) { editedNote = noteTarget }
+            }
+
             if !references.isEmpty {
                 ReferenceChips(references: references)
             }
@@ -376,7 +393,7 @@ struct ReaderView: View {
     }
 
     /// The icon doubles as the "already saved" marker.
-    private func paragraphActions(_ paragraph: String, offset: Int, passage: SharedPassage, isQuoted: Bool) -> some View {
+    private func paragraphActions(_ paragraph: String, offset: Int, passage: SharedPassage, isQuoted: Bool, noteTarget: NoteTarget) -> some View {
         Menu {
             if isQuoted {
                 Button(role: .destructive) { library.removeQuote(guideID: guide.id, text: paragraph) } label: {
@@ -386,6 +403,9 @@ struct ReaderView: View {
                 Button { saveQuote(paragraph, offset: offset) } label: {
                     Label("Salvar como citação", systemImage: "bookmark")
                 }
+            }
+            Button { editedNote = noteTarget } label: {
+                Label(noteTarget.note == nil ? "Adicionar nota" : "Editar nota", systemImage: "note.text")
             }
             Button { sharedPassage = passage } label: {
                 Label("Compartilhar como imagem", systemImage: "photo")
