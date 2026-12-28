@@ -92,10 +92,12 @@ struct HomeView: View {
         let label = detail.map { L10n.format("Tempo litúrgico: %@, %@", locale, title, $0) }
             ?? L10n.format("Tempo litúrgico: %@", locale, title)
         return HStack(spacing: 12) {
-            Circle()
+            // A bar rather than a dot, so the mark is not mistaken for a selection control.
+            Capsule()
                 .fill(CatecismoTheme.liturgical(day.color))
-                .overlay { Circle().stroke(CatecismoTheme.muted.opacity(0.5), lineWidth: 1) }
-                .frame(width: 14, height: 14)
+                .overlay { Capsule().stroke(CatecismoTheme.muted.opacity(0.5), lineWidth: 1) }
+                .frame(width: 6)
+                .frame(minHeight: 28, maxHeight: .infinity)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: title)
                     .font(.system(.subheadline, design: .serif).weight(.semibold))
@@ -108,6 +110,8 @@ struct HomeView: View {
             }
             Spacer(minLength: 0)
         }
+        // The bar takes the height of the text beside it.
+        .fixedSize(horizontal: false, vertical: true)
         .card(padding: 14, radius: 18)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: label))

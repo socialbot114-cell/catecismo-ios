@@ -98,7 +98,9 @@ enum LiturgicalCalendar {
             case christmas: specialKey = "Natal do Senhor"
             case epiphany: specialKey = "Epifania do Senhor"
             case baptism: specialKey = "Batismo do Senhor"
-            default: specialKey = nil
+            // January 1, five days before the Epiphany.
+            case epiphany - 5: specialKey = "Santa Maria, Mãe de Deus"
+            default: specialKey = today > christmas && today <= christmas + 6 ? "Oitava do Natal" : nil
             }
             return LiturgicalDay(season: .christmas, color: .white, week: nil, specialKey: specialKey)
         }

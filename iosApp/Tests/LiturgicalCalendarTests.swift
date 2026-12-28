@@ -51,6 +51,10 @@ final class LiturgicalCalendarTests: XCTestCase {
     func testBaptismOfTheLordEndsChristmasTime() {
         XCTAssertEqual(liturgical(2026, 12, 25), LiturgicalDay(season: .christmas, color: .white, week: nil, specialKey: "Natal do Senhor"))
         XCTAssertEqual(liturgical(2026, 1, 6).specialKey, "Epifania do Senhor")
+        XCTAssertEqual(liturgical(2026, 12, 27).specialKey, "Oitava do Natal")
+        XCTAssertEqual(liturgical(2026, 12, 31).specialKey, "Oitava do Natal")
+        XCTAssertEqual(liturgical(2027, 1, 1).specialKey, "Santa Maria, Mãe de Deus")
+        XCTAssertNil(liturgical(2027, 1, 2).specialKey)
         XCTAssertEqual(liturgical(2026, 1, 11), LiturgicalDay(season: .christmas, color: .white, week: nil, specialKey: "Batismo do Senhor"))
         XCTAssertEqual(liturgical(2026, 1, 12), LiturgicalDay(season: .ordinaryTime, color: .green, week: 1, specialKey: nil))
         XCTAssertEqual(liturgical(2027, 1, 10).specialKey, "Batismo do Senhor")

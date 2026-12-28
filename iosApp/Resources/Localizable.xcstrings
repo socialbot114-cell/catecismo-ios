@@ -4089,6 +4089,34 @@
         }
       }
     },
+    "Oitava do Natal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oitava do Natal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octave of Christmas"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octava de Navidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Octave de Noël"
+          }
+        }
+      }
+    },
     "Opções de leitura" : {
       "localizations" : {
         "pt-BR" : {
@@ -5289,6 +5317,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistré uniquement sur cet appareil"
+          }
+        }
+      }
+    },
+    "Santa Maria, Mãe de Deus" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Santa Maria, Mãe de Deus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mary, the Holy Mother of God"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Santa María, Madre de Dios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sainte Marie, Mère de Dieu"
           }
         }
       }
